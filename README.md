@@ -10,3 +10,8 @@ AI 助理技能庫：每個資料夾是一個技能，SKILL.md 內含何時用�
 - `game-balance-analysis/` — 遊戲數值平衡分析（Yuki001/game-dev-skills）
 - `game-economy-designer/` — 遊戲經濟系統設計（NVlabs/Skill2Env SkillHub）
 - `mobile-ux-conventions/` — 行動 UX 慣例 15 條（bogaja/mobile-ux-conventions）
+- `agent-sprite-forge/` — 角色精靈鍛造（0x0funky/agent-sprite-forge）
+- `spritecook-skills/` — SpriteCook 精靈工作流（SpriteCook/skills）
+- `pixelforge/` — PixelForge 像素引擎（ervareza/agent-skill-pixel-art）
+- `pixel-art-studio/` — 逐像素手繪工作室（Gamezxz/pixel-art-studio）
+- `pixelcore/` — Pixelcore 像素光影引擎（xikhar/pixelcore）
