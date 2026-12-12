@@ -15,3 +15,5 @@ AI 助理技能庫：每個資料夾是一個技能，SKILL.md 內含何時用�
 - `pixelforge/` — PixelForge 像素引擎（ervareza/agent-skill-pixel-art）
 - `pixel-art-studio/` — 逐像素手繪工作室（Gamezxz/pixel-art-studio）
 - `pixelcore/` — Pixelcore 像素光影引擎（xikhar/pixelcore）
+- `game-feel/` — 打擊感 Juice 調校（gamedev-skills/awesome-gamedev-agent-skills）
+- `game-audio/` — Web Audio 遊戲音效（PlayableIntelligence/game-creator）
