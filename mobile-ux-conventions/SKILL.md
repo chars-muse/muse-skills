@@ -1,0 +1,44 @@
+# Mobile UX Conventions（行動 UX 慣例 15 條）
+
+來源：github.com/bogaja/mobile-ux-conventions（0 stars，MIT，2026-11-12 建立，2026-12-12 查證；星數低但內容對 Apple HIG/Android/WCAG/NN/g 逐條查證過，只學方法）。核心是 Jakob 定律：使用者大部分時間在別的 app，他們期待你的 app 用他們已經習慣的方式運作。
+
+與既有技能的定位差異：mobile-design-system 是「硬門檻工程規則」（安全區/鍵盤/抽屜穿透），本技能是「慣例層」——哪些做法是平台標準、哪些是研究支持、哪些只是社群習慣。兩者互補：先用本技能判斷「該不該這樣設計」，再用 hard rules 落地。
+
+## When to Use
+
+- 設計或審查手機畫面、導覽、tab bar、空狀態、權限請求、登入流程時。
+- 技能庫 MMORPG 模式的操作便利性：一鍵領取任務獎勵、一鍵強化、常用操作放拇指好按處、減少操作步驟。
+- 判斷某個「大家都這樣做」的設計到底是標準、研究還是習慣，避免把習慣當鐵律。
+
+## Prerequisites
+
+- 每條規則先標等級：STANDARD（HIG/Android/WCAG/商店政策明文）、RESEARCH（可用性研究支持）、CONVENTION（無規範要求，使用者從 IG/TikTok/YouTube 學來的習慣）。等級說的是來源，嚴重度另依對使用者的影響判斷。
+
+## Procedure（15 條慣例）
+
+- 下拉刷新要有，但永遠再給一個替代方式（STANDARD＋CONVENTION）。
+- 永遠不要破壞系統返回手勢（STANDARD； iOS 是 leading edge、Android 雙邊）。
+- 中間「建立」tab 是社群 app 習慣不是規則；tab bar 是導覽不是動作，Android 用 FAB（CONVENTION）。
+- 首頁放第一個 tab、個人頁放最後（CONVENTION）。
+- Tab bar 短而穩定，設定很少值得一個 tab（STANDARD＋CONVENTION）。
+- X 是關閉整個流程，箭頭是回上一頁（iOS STANDARD、Android CONVENTION）。
+- 永遠不要出現空白畫面：載入、空狀態、錯誤都要有畫面（STANDARD＋RESEARCH）。
+- 常用操作放容易按到的地方；拇指熱區圖被誇大了，後續研究顯示使用者會換握法、中央最好按（RESEARCH）。
+- 觸控目標：iOS 44pt（Apple 預設值，最小 28pt）、Android 48dp、Web WCAG AA 24px（STANDARD）。
+- 點目前的 tab 回到該頁頂部（CONVENTION）。
+- 用大家認識的圖示並加文字標籤（STANDARD＋CONVENTION）。
+- 每個操作立刻有回應（0.1s 內有反應感，RESEARCH）。
+- 紅色代表破壞性操作；刪除要能復原（STANDARD）。
+- 權限在情境中請求，並用一句話說明為什麼（STANDARD＋RESEARCH）。
+- 登入放最後、放輕（STANDARD；iOS 用 Google 主登入時注意 App Store 4.8 需等效隱私選項）。
+
+## Pitfalls
+
+- 把 CONVENTION 當 STANDARD 會做出錯誤建議（例：硬加中間 + 按鈕、把拇指熱區圖當聖經）。
+- 15 條是地板不是完整審查；只看清單會縮小注意力，要主動看清單外的問題。
+- 遊戲/相機類 app 可以違反慣例，但要寫明理由；這套不是法律或商店審查建議。
+
+## Verification
+
+- 審查輸出成一張表（嚴重度排序）：Severity / Rule / Grade / Location / Finding / Fix，並註明哪些沒檢查到（程式碼審查看不到 runtime 行為）。
+- 每條引用能回溯到 HIG/Android/WCAG/NN/g 來源；平台規範會變，過時就修正。

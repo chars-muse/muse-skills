@@ -7,3 +7,6 @@ AI 助理技能庫：每個資料夾是一個技能，SKILL.md 內含何時用�
 - `mobile-app-ui-design/` — Mobile App UI Design（ceorkm/mobile-app-ui-design）
 - `mobile-design-system/` — Mobile Design System 硬門檻規範（Ludi-Herry/mobile-design-system-skill）
 - `mobile-infographic/` — Mobile Infographic 手機資訊卡（lovstudio/mobile-infographic-skill）
+- `game-balance-analysis/` — 遊戲數值平衡分析（Yuki001/game-dev-skills）
+- `game-economy-designer/` — 遊戲經濟系統設計（NVlabs/Skill2Env SkillHub）
+- `mobile-ux-conventions/` — 行動 UX 慣例 15 條（bogaja/mobile-ux-conventions）
