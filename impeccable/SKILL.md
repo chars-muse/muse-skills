@@ -1,11 +1,11 @@
 ---
 name: impeccable
-description: Anti-slop UI critique/audit/polish workflow for 使用者's spaces (粉絲空間, 角色房間空間, games) when reviewing or refining an existing interface — heuristic critique, a11y/performance/responsive audit ranked P0-P3, and targeted moves (bolder/quieter/distill/typeset/layout) instead of generic redesign. Complements frontend-design (new builds) and ui-ux-pro-max (reference data).
+description: Anti-slop UI critique/audit/polish workflow for Shin's spaces (TWICELAND, Lovely 的房間, games) when reviewing or refining an existing interface — heuristic critique, a11y/performance/responsive audit ranked P0-P3, and targeted moves (bolder/quieter/distill/typeset/layout) instead of generic redesign. Complements frontend-design (new builds) and ui-ux-pro-max (reference data).
 ---
 
 # Impeccable（摘要整理版）
 
-來源：Paul Bakaus https://github.com/pbakaus/impeccable （Apache-2.0），2026-12-12 每日自主學習查證：125,472 stars、最近 push 2026-12-12。安全檢查：上游含 npx 安裝器與首次執行時下載的 launcher binary——**未執行、未安裝**，只學方法；真要用其 CLI/detector 前須先經 使用者 同意並審腳本。無憑證存取需求（detector 宣稱 no API key）。此為摘要版，實際使用時先讀上游 skill/SKILL.src.md 與 reference/。
+來源：Paul Bakaus https://github.com/pbakaus/impeccable （Apache-2.0），2026-12-12 每日自主學習查證：125,472 stars、最近 push 2026-12-12。安全檢查：上游含 npx 安裝器與首次執行時下載的 launcher binary——**未執行、未安裝**，只學方法；真要用其 CLI/detector 前須先經 Shin 同意並審腳本。無憑證存取需求（detector 宣稱 no API key）。此為摘要版，實際使用時先讀上游 skill/SKILL.src.md 與 reference/。
 
 ## 核心方法
 - **先有脈絡再動手**：先確認產品給誰、做什麼、限制（PRODUCT.md 概念），並記錄既有視覺系統（DESIGN.md：字體/色票/間距/元件），之後每個改動都對照它，避免越改越不像自己。
@@ -27,8 +27,9 @@ description: Anti-slop UI critique/audit/polish workflow for 使用者's spaces 
 - **漸層底對比量尾端**：漸層尾端最亮處白字常只有 3.2–3.7:1，只量中段會漏。尾端加深一階到 ≥4.5:1；彩色數值字（如淺黃）在漸層不同位置逐位置算，邊界值（如 4.48:1）改白字或加深底色。
 - **數字分隔檢查**：數字與單位/百分比要有分隔（「102/141 · 72%」），數字與前後字之間也要空格（「剩 21/30」「失效連結 ×2」），黏連成「剩21/30」一樣算數字黏連。
 - **邊界狀態必拍**：徽章列滑到最右、技能橫列捲到底、設定頁捲到底、人物卡預覽開啟、商店分類滑開、戰場展開——問題幾乎都藏在這些狀態，只看首屏不算巡檢完成。拍不到的狀態要誠實列出，不要用首屏截圖充數。
+- **點按灰色方塊根治（2026-12-15，TWICE 相簿重複發生後新增）**：手機 WebView 按下元素會閃灰色方塊（tap highlight＋預設按鈕底色），宣稱「已寫 -webkit-tap-highlight-color: transparent」不算修好——必須全域套用且驗證按下狀態。硬規格：`* { -webkit-tap-highlight-color: transparent !important; }`；button/a/[role=button]/img 全部 background:transparent、outline:none、border:none（要邊框用 box-shadow 或明確 class）；:active/:focus 不得出現灰底（focus-visible 用主題色光暈）；img 加 -webkit-user-drag:none、user-select:none。驗證：模擬 touchstart/:active 狀態截圖確認無灰方塊，或在真機 WebView 實測；只查原始碼有該行 CSS 不算通過。所有新空間與改版預設套用，巡檢時逐一檢查頂部按鈕列、底部導航、卡片格子。
 
-## 對 使用者 的應用
-- 粉絲空間/ZONE、角色房間空間、遊戲 UI 改版前先 critique+audit 分級，P0/P1 先修，報告給 使用者 時附分級清單而非「我覺得更好看」。
+## 對 Shin 的應用
+- TWICELAND/ZONE、Lovely 的房間、遊戲 UI 改版前先 critique+audit 分級，P0/P1 先修，報告給 Shin 時附分級清單而非「我覺得更好看」。
 - 與 verify_production_delivery 搭配：impeccable 管設計品質，production verification 管功能/資料/入口是否真的上線。
-- 不取代 使用者 的審美裁決：他說原版比較好就停（頭像事件教訓）。
+- 不取代 Shin 的審美裁決：他說原版比較好就停（頭像事件教訓）。
