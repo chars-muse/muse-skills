@@ -28,6 +28,17 @@
 - Keep only Playwright logic in your automation script because the helper manages server lifecycle.
 - Run scripts with `--help` first and do not read large helper source files into context unless a custom solution is truly necessary.
 
+## Verify touch drag and pressed states
+
+- Probe tools often lack swipe and drag operations, so gesture smoothness and press feedback end up unverified. Verify them with real touch events in headless Chromium instead of claiming smoothness from code review.
+- Run the bundled verifier: `python3 scripts/touch_drag_verify.py --url <url> --track-selector <pager-track> --indicator-selector <tab-indicator> --press-selector <press-targets> --out-dir <dir>`. It dispatches CDP touch events in fixed steps and records positions per step.
+- Finger-follow check: the tracked element must move 1:1 with the finger at every step (within 2px). A jump at direction lock or a discrete page switch fails.
+- Indicator check: a tab indicator must interpolate proportionally during the drag and slide on tap switches. A snapping indicator reads as jumpy even when pages move smoothly.
+- Settle check: on release the track springs exactly onto a page boundary; a short drag springs back to the original page. Record the settled transform, not just a screenshot.
+- Pressed-state check: hold touchstart on each press target and screenshot the active frame. Grey tap-highlight boxes only appear mid-press, so resting screenshots cannot prove the fix. Require `* { -webkit-tap-highlight-color: transparent !important; }` plus transparent button bodies when a grey box appears.
+- Frame timing caveat: headless screenshot capture starves frames and inflates per-frame deltas. Judge continuity from recorded positions (monotonic, proportional), and drive spring animations from real elapsed time so settle duration is frame-rate independent.
+- Screenshots land in the output dir: mid-drag (two pages side by side), settled, and one pressed frame per target. Attach them as the verification evidence.
+
 ## Safety
 
 - Source the method from the webapp testing skill in the Anthropic skills repo at https://github.com/anthropics/skills/tree/main/skills/webapp-testing
