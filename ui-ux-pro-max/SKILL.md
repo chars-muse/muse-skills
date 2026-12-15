@@ -1,8 +1,9 @@
 # UI UX Pro Max
 
-> 技能版本：2026-12-16（指紋機制導入版）｜版本指紋：`2e8b8658`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
+> 技能版本：2026-12-16（UX 判準補強版）｜版本指紋：`f7faf879`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
 
 ## 本次更新（2026-12-16）
+- 新增「Choose selection controls by option count」與「Progressive disclosure and settings structure」兩節：依選項數選控制項（2–5 分段、6+ 下拉、30+ 加搜尋）、漸進揭露兩層上限、同功能單一入口、設定頁分組與搜尋、三狀態、捲到底完整可見、手勢可發現性。依據 Material 3、Apple HIG、NN/g 研究。
 - 導入技能版本指紋與更新檢查機制：版本行＋指紋＋文末「版本指紋與更新檢查」流程（防 CDN 快取取檔、宣稱已是最新須貼版本行原文＋雙指紋＋commit SHA）。
 
 
@@ -36,6 +37,25 @@
 - Add `--persist` with `--output-dir` pointed at the project root to save a MASTER file and page overrides.
 - Add `--tokens dtcg` or `--tokens css` with `--design-system` to export machine readable design tokens.
 - Read an existing MASTER file before you regenerate it and never use `--force` without explicit user authorization.
+
+## Choose selection controls by option count
+
+- 2 to 5 short, fixed single-choice options: segmented control or one row of buttons, every choice visible at a glance.
+- 6 or more options, long labels, or counts that can grow (names, dates, tallies): a select menu or dropdown. Mark single selection with a trailing checkmark, multi-select with leading checkboxes. Past roughly 30 options, add search at the top of the menu with a clear no-results state.
+- A select holds a value and shows the chosen value in the field; a dropdown menu holds commands that fire immediately. Do not mix the two intents in one control.
+- Binary settings: switch when the change applies immediately, checkbox when it applies on submit. Never fake a toggle with two buttons.
+- Filter chips (Material 3) suit zero-or-many filtering above a list and apply immediately; for exactly-one-of-a-few, a segmented control is clearer. Selected state needs a checkmark, fill, or outline change, never color alone.
+- Tabs switch content pages and set nothing; a segmented control sets a value or switches the view of the same content.
+
+## Progressive disclosure and settings structure
+
+- Keep frequently used options on the first layer; defer advanced or rare ones behind one clearly labeled reveal. The label must say what is inside (information scent), not just "More".
+- Limit disclosure to two levels. Needing a third level means the feature set should be simplified or regrouped, not nested deeper.
+- One entry point per function per screen. The same action appearing in a group header, a toolbar, and an overflow panel is a layout defect; keep one and remove the rest.
+- Settings pages: group by the user's mental model (aim for 7 or fewer items per group), frequent settings first, destructive or irreversible actions in their own clearly separated group, search once the total passes roughly 20 items. Every row shows its current value; instant-apply settings get no save button, saved settings say so.
+- Every list or data region ships three non-happy-path states: empty (why it is empty plus a next action), loading (skeleton or progress past about 1 second), error (plain-language cause plus retry). Never a blank screen or an endless spinner.
+- Every scrollable region must scroll fully to its end: last item completely visible with at least safe-area plus 16px of clearance, a visible scroll affordance, and fixed headers or footers that never cover content.
+- Gesture-only actions (long press, swipe, double tap) need a visible alternative entry or a first-use hint. Every tap gets visual feedback within 100ms; async actions show progress and a success or failure result.
 
 ## Supplement a focused concern
 

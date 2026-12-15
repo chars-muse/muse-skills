@@ -1,17 +1,18 @@
 ---
 name: impeccable
-description: Anti-slop UI critique/audit/polish workflow for the user's spaces (TWICELAND, Lovely 的房間, games) when reviewing or refining an existing interface — heuristic critique, a11y/performance/responsive audit ranked P0-P3, and targeted moves (bolder/quieter/distill/typeset/layout) instead of generic redesign. Complements frontend-design (new builds) and ui-ux-pro-max (reference data).
+description: Anti-slop UI critique/audit/polish workflow for Shin's spaces (TWICELAND, Lovely 的房間, games) when reviewing or refining an existing interface — heuristic critique, a11y/performance/responsive audit ranked P0-P3, and targeted moves (bolder/quieter/distill/typeset/layout) instead of generic redesign. Complements frontend-design (new builds) and ui-ux-pro-max (reference data).
 ---
 
 # Impeccable（摘要整理版）
 
-> 技能版本：2026-12-16（指紋機制導入版）｜版本指紋：`6becd333`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
+> 技能版本：2026-12-16（UX 判準補強版）｜版本指紋：`303cc709`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
 
 ## 本次更新（2026-12-16）
+- 視覺巡檢量測協議新增七項可量測判準：選項控制項收斂（>5 選項用下拉）、同功能單一入口、漸進揭露兩層上限、設定頁資訊架構、空/載入/錯誤三狀態必拍、捲到底完整可見、手勢可發現性與微互動回饋。依據：Material 3 選取控制項指引、Apple HIG（settings/pickers/segmented controls）、NN/g progressive disclosure 研究；來源 repo 見文末。
 - 導入技能版本指紋與更新檢查機制：版本行＋指紋＋文末「版本指紋與更新檢查」流程（防 CDN 快取取檔、宣稱已是最新須貼版本行原文＋雙指紋＋commit SHA）。
 
 
-來源：Paul Bakaus https://github.com/pbakaus/impeccable （Apache-2.0），2026-12-12 每日自主學習查證：125,472 stars、最近 push 2026-12-12。安全檢查：上游含 npx 安裝器與首次執行時下載的 launcher binary——**未執行、未安裝**，只學方法；真要用其 CLI/detector 前須先經 使用者 同意並審腳本。無憑證存取需求（detector 宣稱 no API key）。此為摘要版，實際使用時先讀上游 skill/SKILL.src.md 與 reference/。
+來源：Paul Bakaus https://github.com/pbakaus/impeccable （Apache-2.0），2026-12-12 每日自主學習查證：125,472 stars、最近 push 2026-12-12。安全檢查：上游含 npx 安裝器與首次執行時下載的 launcher binary——**未執行、未安裝**，只學方法；真要用其 CLI/detector 前須先經 Shin 同意並審腳本。無憑證存取需求（detector 宣稱 no API key）。此為摘要版，實際使用時先讀上游 skill/SKILL.src.md 與 reference/。
 
 ## 核心方法
 - **先有脈絡再動手**：先確認產品給誰、做什麼、限制（PRODUCT.md 概念），並記錄既有視覺系統（DESIGN.md：字體/色票/間距/元件），之後每個改動都對照它，避免越改越不像自己。
@@ -33,13 +34,21 @@ description: Anti-slop UI critique/audit/polish workflow for the user's spaces (
 - **漸層底對比量尾端**：漸層尾端最亮處白字常只有 3.2–3.7:1，只量中段會漏。尾端加深一階到 ≥4.5:1；彩色數值字（如淺黃）在漸層不同位置逐位置算，邊界值（如 4.48:1）改白字或加深底色。
 - **數字分隔檢查**：數字與單位/百分比要有分隔（「102/141 · 72%」），數字與前後字之間也要空格（「剩 21/30」「失效連結 ×2」），黏連成「剩21/30」一樣算數字黏連。
 - **邊界狀態必拍**：徽章列滑到最右、技能橫列捲到底、設定頁捲到底、人物卡預覽開啟、商店分類滑開、戰場展開——問題幾乎都藏在這些狀態，只看首屏不算巡檢完成。拍不到的狀態要誠實列出，不要用首屏截圖充數。
-- **點按灰色方塊根治（2026-12-15，相簿重複發生後新增）**：手機 WebView 按下元素會閃灰色方塊（tap highlight＋預設按鈕底色），宣稱「已寫 -webkit-tap-highlight-color: transparent」不算修好——必須全域套用且驗證按下狀態。硬規格：`* { -webkit-tap-highlight-color: transparent !important; }`；button/a/[role=button]/img 全部 background:transparent、outline:none、border:none（要邊框用 box-shadow 或明確 class）；:active/:focus 不得出現灰底（focus-visible 用主題色光暈）；img 加 -webkit-user-drag:none、user-select:none。驗證：模擬 touchstart/:active 狀態截圖確認無灰方塊，或在真機 WebView 實測；只查原始碼有該行 CSS 不算通過。所有新空間與改版預設套用，巡檢時逐一檢查頂部按鈕列、底部導航、卡片格子。
+- **點按灰色方塊根治（2026-12-15，TWICE 相簿重複發生後新增）**：手機 WebView 按下元素會閃灰色方塊（tap highlight＋預設按鈕底色），宣稱「已寫 -webkit-tap-highlight-color: transparent」不算修好——必須全域套用且驗證按下狀態。硬規格：`* { -webkit-tap-highlight-color: transparent !important; }`；button/a/[role=button]/img 全部 background:transparent、outline:none、border:none（要邊框用 box-shadow 或明確 class）；:active/:focus 不得出現灰底（focus-visible 用主題色光暈）；img 加 -webkit-user-drag:none、user-select:none。驗證：模擬 touchstart/:active 狀態截圖確認無灰方塊，或在真機 WebView 實測；只查原始碼有該行 CSS 不算通過。所有新空間與改版預設套用，巡檢時逐一檢查頂部按鈕列、底部導航、卡片格子。
+- **動畫圖層互斥（2026-12-15，技能庫點商店老闆底圖露出後新增）**：角色/精靈動畫播放時，底層靜態圖與動畫層同一時刻只能顯示一層——動畫開始即隱藏底圖（visibility/opacity 切換與動畫啟動同一幀），按下瞬間、動畫中段、結束回復三個時點都不可出現雙層疊影或底圖露出。常見根源：動畫層與底圖是兩個元素、切換時機錯開一幀，或動畫結束未還原狀態。驗證：在按下狀態與動畫中段各截一張圖，確認只有一層角色；只看靜止畫面不算通過。所有帶點按動畫的角色（商店老闆、頭像、怪物）一律適用。
 - **清單分頁硬門檻（2026-12-15，相簿一次全載卡骨架屏後新增）**：清單/相簿/照片牆超過約 60 項，一律分頁或虛擬捲動，禁止一次全載。首屏只載第一頁（約 40–60 項），捲動以 IntersectionObserver 觸發下一頁；後端查詢支援 limit/offset 或 cursor，篩選與搜尋在後端做，前端不得撈全部再過濾；總數用聚合查詢，不撈全部列來數。圖片 loading="lazy"＋decoding="async"，首屏外不預載；影片維持目錄索引、點開才載，不預載。實作細節見 list-virtualization。驗證：量首屏請求數、首屏傳輸量、清單 API 回應大小、首屏可見時間，附修前/修後數字；只宣稱「已分頁」不算通過，要有量測證據。反例：清單 API 一次回傳近 5,000 筆、約 3MB，前端渲染上千節點，4G 下開啟卡在骨架屏。
+- **選項控制項收斂（2026-12-16，技能庫檢查間隔一排按鈕被指出後新增；依據 Material 3 與 Apple HIG 的選取控制項指引）**：單選控制項依選項數選型——2–5 個短標籤用分段控制（segmented）或單列按鈕；6 個以上、標籤長或數量會變動（人名、日期、計數）用下拉選單（select/menu），選單內單選打勾、多選用核取方塊；超過約 30 個加搜尋欄。禁止把 6 個以上選項做成按鈕排滿版面或換行成按鈕牆。二元開關用 switch（即時生效）或 checkbox（表單送出才生效），不要用兩顆按鈕假裝開關。驗證：逐一盤點畫面所有單選群組，記錄選項數與控制型別，>5 用按鈕列者列 P2；下拉選單要拍展開狀態截圖，確認選中打勾與觸控目標 ≥44px。
+- **同功能單一入口（2026-12-16，技能庫「分享類別」在分組標題列與更多面板各一份被指出後新增）**：同一功能在同一畫面只留一個入口；分組標題列、工具列、更多面板、設定頁出現同一動作的第二份入口，視為排版錯誤（使用者不知道哪個是正牌、維護時兩邊不一致）。例外：高頻動作可在情境列與選單各留一份，但標籤與行為必須完全一致且寫明理由。驗證：巡檢時列出畫面全部可點入口並依功能分組，同功能出現 ≥2 處且無理由者列 P2；截圖附兩處位置。
+- **漸進揭露兩層上限（2026-12-16 新增；依據 NN/g progressive disclosure 研究）**：次要功能收進面板/摺疊/進階區時遵守三條——(1) 揭露層級 ≤2 層（首層→次層），需要第三層代表功能該刪減或重新分組，不要再套一層；(2) 常用功能必須留在首層，若使用者每次都要展開次層就是切分錯誤；(3) 展開入口的標籤要寫明裡面有什麼（資訊氣味），禁止只寫「更多」卻不說明內容類別（可用「更多：健康檢查、推薦、候選」式標籤或圖示＋文字）。收起的內容不得藏後果性資訊（金額、權限、刪除範圍要在首層可見）。驗證：數揭露深度（>2 列 P2）、拍次層展開截圖確認標籤與內容相符、檢查高頻動作是否在首層（首屏可達、步數 ≤2）。
+- **設定頁資訊架構（2026-12-16 新增；依據 Apple HIG settings pattern 與 NN/g 設定頁研究）**：設定項依使用者心智模型分組（每組有組名、組內項目 ≤7 為宜），常用設定靠前、破壞性/不可逆操作獨立成組並用紅色標示且與一般設定分開；設定總數超過約 20 項加搜尋欄；每個設定列顯示目前值（下拉顯示選中值、開關顯示開/關），改完即時生效的不要再加儲存鈕，需要儲存的要明說。說明文字一句話講「開＝什麼、關＝什麼」，不要寫成操作手冊。驗證：數設定項與分組（無分組平鋪 >12 項列 P2）、拍設定頁捲到底截圖、逐列確認目前值可見、破壞性操作與一般設定距離（不同組）。
+- **空/載入/錯誤三狀態必拍（2026-12-16 補強邊界狀態條目）**：每個清單與資料區都要有三種非 happy-path 畫面——空狀態（說明為什麼空＋下一步動作按鈕，如「還沒有收藏，去逛逛」）、載入狀態（骨架屏或進度指示，超過約 1 秒必須有回饋）、錯誤狀態（人話說明＋重試按鈕，不要只丟錯誤碼）。禁止空白畫面與無限轉圈。驗證：巡檢時以空資料、慢網路、斷線三種情境各截一張，缺任一狀態列 P2。
+- **捲到底完整可見（2026-12-16，技能庫更多面板下方被切被指出後新增）**：所有可捲區（頁面、抽屜、面板、彈窗）捲到底時，最後一項必須完整可見，下方留白 ≥ safe-area＋16px，不得被底部導航、漸層遮罩、Home Indicator 或 app 介面切掉；捲動區要有可捲提示（捲軸、漸層＋箭頭、或內容在邊緣被切的視覺暗示至少一項）。固定標題/按鈕列不得跟著捲走或遮住內容。驗證：每個捲動區拍捲到底截圖，量最後一項底部與可視區底部的間隙 px（<16px 列 P2）。
+- **手勢可發現性與微互動回饋（2026-12-16 新增）**：只靠手勢（長按、左右滑、雙擊）觸發的動作，必須同時有可見的替代入口（按鈕/選單項），或首次使用有手勢提示；純手勢無提示視為隱藏功能。所有可點元素按下後 100ms 內要有視覺回饋（按下態、波紋、狀態變化），非同步操作要有進行中指示與完成/失敗回饋，禁止點了沒反應。驗證：盤點手勢動作逐一確認替代入口或提示截圖；拍按下狀態截圖確認回饋存在（與點按灰色方塊條目一起驗）。
 
-## 應用
-- TWICELAND/ZONE、Lovely 的房間、遊戲 UI 改版前先 critique+audit 分級，P0/P1 先修，報告給 使用者 時附分級清單而非「我覺得更好看」。
+## 對 Shin 的應用
+- TWICELAND/ZONE、Lovely 的房間、遊戲 UI 改版前先 critique+audit 分級，P0/P1 先修，報告給 Shin 時附分級清單而非「我覺得更好看」。
 - 與 verify_production_delivery 搭配：impeccable 管設計品質，production verification 管功能/資料/入口是否真的上線。
-- 不取代 使用者 的審美裁決：他說原版比較好就停（頭像事件教訓）。
+- 不取代 Shin 的審美裁決：他說原版比較好就停（頭像事件教訓）。
 
 ## 版本指紋與更新檢查
 
