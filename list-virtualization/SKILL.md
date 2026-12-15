@@ -1,6 +1,6 @@
 ---
 name: list-virtualization
-description: List/grid virtualization (windowing) method for 使用者's spaces when a list grows past a few hundred DOM nodes (粉絲空間 photo wall/updates, skill library) — render only viewport + overscan, dynamic measurement, stable keys. Use only after measuring DOM node count as the bottleneck; batch loading is enough for smaller lists.
+description: Paginated/lazy loading and list/grid virtualization (windowing) for the user's spaces — any list, album, or wall over ~60 items must paginate (never load all at once); virtualize only after measuring DOM node count as the bottleneck. Covers backend limit/offset or cursor queries, IntersectionObserver paging, lazy images, and before/after measurement.
 ---
 
 # 長清單虛擬化 / Windowing（摘要整理版）
@@ -14,12 +14,22 @@ description: List/grid virtualization (windowing) method for 使用者's spaces 
 - `overscan` 約 3–5：快速捲動時預先渲染緩衝，避免白閃；太大小失虛擬化意義。
 - `getItemKey` 用穩定 id，不要用 index 當 key（資料增刪/篩選時會錯位、圖片閃爍重載）。
 
-## 何時用 / 何時不用
-- 用：量測證明 DOM 節點/重渲染是瓶頸（數百以上項目同時 mount、捲動卡頓、記憶體高）。先量再上，遵 performance-optimization 流程。
-- 不用：幾十到一百多項 — 分批載入（粉絲空間 現在的「首批 24 + 載入更多」）更簡單，且保留瀏覽器 find-in-page、無障礙樹完整、捲動位置還原容易。虛擬化會犧牲這些，照片牆 2D grid 虛擬化又比 1D 清單複雜（列高、欄數隨寬度變）。
-- 虛擬化不解決圖片本身太重：縮圖尺寸、懶載入、影片點開才下載仍要做（粉絲空間 已做）。
+## 清單分頁硬規則（2026-12-15，相簿一次全載卡骨架屏後新增）
 
-## 對 使用者 的應用
-- 粉絲空間 照片牆現 115 張、分批載入足夠；若巡邏讓它長到數百張且量測顯示捲動/DOM 卡頓，再評估 grid 虛擬化，不要預先過度工程。
-- 動態/最愛清單、技能庫（74 項）同理：先分頁/分批，量到瓶頸才虛擬化。
-- 導入時驗收：mount 節點數、捲動幀率、篩選成員後位置不跳、點開大圖/影片仍正常，並報前後數字。
+- **門檻**：清單/相簿/牆面超過約 60 項，一律分頁或虛擬捲動，禁止一次全載。60 項以下可一次載入，但圖片仍要 lazy。
+- **後端分頁**：查詢支援 limit/offset 或 cursor（cursor 適合持續新增的動態流，offset 適合相簿這種穩定排序）；篩選（成員/類型）與搜尋在後端帶參數查詢，前端不得撈全部再過濾。總數與各分類計數用聚合查詢（COUNT/GROUP BY），不撈全部列來數。
+- **前端載入**：首屏只載第一頁（約 40–60 項）；捲動以 IntersectionObserver 監看尾端哨兵觸發下一頁（哨兵要有 rootMargin 提前量，避免捲到底才開始等）；載入中顯示骨架/載入指示，載完顯示結束狀態；篩選切換時重置分頁（offset 歸零、清單清空重載第一頁）。
+- **媒體**：圖片 loading="lazy"＋decoding="async"，首屏可見範圍外的不預載；縮圖用縮圖檔，不要拿原圖當縮圖。影片維持目錄索引（分類→清單）、點開才載播放器與串流，不預載。
+- **清單 API 回應大小預算**：單頁回應應遠小於 100KB 量級；每筆只回清單需要的欄位（id/標題/縮圖/尺寸/分類），詳情欄位點開再查。
+- **驗證**：交付時量首屏請求數、首屏傳輸量、清單 API 回應大小、首屏可見時間，附修前/修後數字（遵 performance-optimization：先量、只修瓶頸、同條件重測）。只宣稱「已分頁」不算通過，要有量測證據；巡檢硬門檻見 impeccable「清單分頁硬門檻」。
+- **反例**：相簿清單 API 一次回傳近 5,000 筆、約 3MB JSON，前端渲染上千節點，4G 下開啟卡在骨架屏、標題顯示「0 張・載入中」。資料量只會長大（巡邏持續入庫），一次全載遲早爆，建清單時就分頁，不要等卡了再改。
+
+## 何時虛擬化 / 何時分頁就夠
+- 虛擬化：量測證明 DOM 節點/重渲染是瓶頸（數百以上項目同時 mount、捲動卡頓、記憶體高）。先量再上，遵 performance-optimization 流程。
+- 分頁就夠：60 到數百項 — 分頁/分批載入更簡單，且保留瀏覽器 find-in-page、無障礙樹完整、捲動位置還原容易。虛擬化會犧牲這些，照片牆 2D grid 虛擬化又比 1D 清單複雜（列高、欄數隨寬度變）。
+- 虛擬化不解決圖片本身太重：縮圖尺寸、懶載入、影片點開才下載仍要做。
+
+## 應用
+- 相簿（照片近 5,000 張）：後端分頁＋捲動載入，篩選/搜尋後端做；影片維持目錄索引點開才載。
+- TWICELAND 照片牆、動態/最愛清單、技能庫清單同理：超過約 60 項就分頁/分批，量到 DOM 瓶頸才虛擬化，不要預先過度工程。
+- 導入時驗收：首屏請求數、首屏傳輸量、清單 API 回應大小、首屏可見時間、mount 節點數、捲動幀率、篩選成員後位置不跳、點開大圖/影片仍正常，並報前後數字。
