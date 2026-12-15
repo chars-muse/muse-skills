@@ -1,0 +1,52 @@
+{
+ "anomalies": [
+  {
+   "advice": "疑似冒充推送：先改 GitHub 密碼並撤銷權杖，再還原此 commit。",
+   "author": "Attacker <x@evil.example>",
+   "date": "2026-12-16T03:12:00Z",
+   "message": "update",
+   "repo": "test/repo",
+   "severity": "high",
+   "sha": "evil222",
+   "type": "unknown_author_commit"
+  },
+  {
+   "advice": "作者已知但訊息格式不符慣例，確認是否為本人操作。",
+   "author": "Owner <o@example.com>",
+   "date": "2026-12-16T03:20:00Z",
+   "message": "random fix",
+   "repo": "test/repo",
+   "severity": "medium",
+   "sha": "odd333",
+   "type": "unusual_message_commit"
+  },
+  {
+   "advice": "內容與基準不一致：確認是否為已知推送，否則視為竄改並還原。",
+   "baseline_sha256": "072453d251751cff98d3b5b55bbdbaa7adc0625f5f2bb883f78ea58a813bc711",
+   "current_sha256": "a4e5bcf827eee3392705e716cd473345f98987aadba8fa028573e905782550bf",
+   "file": "sub/data.txt",
+   "root": "inj",
+   "severity": "high",
+   "type": "changed_file"
+  },
+  {
+   "advice": "遠端/本機多出基準沒有的檔案；執行檔或腳本一律先視為可疑，不要執行。",
+   "file": "update.sh",
+   "root": "inj",
+   "severity": "high",
+   "sha256": "cebf25e0668376ce72d60cc05894de697b174396e5036fdb525363c351bf1f9b",
+   "type": "new_file"
+  },
+  {
+   "advice": "基準有的檔案消失：確認是否為已知刪除。",
+   "file": "old.txt",
+   "root": "inj",
+   "severity": "medium",
+   "type": "missing_file"
+  }
+ ],
+ "anomaly_count": 5,
+ "baseline_updated_at": "2026-12-15T17:27:31+00:00",
+ "checked_at": "2026-12-15T17:27:32+00:00",
+ "status": "anomaly"
+}

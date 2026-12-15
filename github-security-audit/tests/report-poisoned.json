@@ -1,0 +1,18 @@
+{
+ "anomalies": [
+  {
+   "advice": "疑似冒充推送：先改 GitHub 密碼並撤銷權杖，再還原此 commit。",
+   "author": "Attacker <x@evil.example>",
+   "date": "2026-12-16T03:12:00Z",
+   "message": "update",
+   "repo": "chars-muse/muse-skills",
+   "severity": "high",
+   "sha": "deadbeef",
+   "type": "unknown_author_commit"
+  }
+ ],
+ "anomaly_count": 1,
+ "baseline_updated_at": "2026-12-15T17:27:15+00:00",
+ "checked_at": "2026-12-15T17:27:35+00:00",
+ "status": "anomaly"
+}
