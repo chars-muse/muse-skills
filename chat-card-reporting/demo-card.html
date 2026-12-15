@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工作報告卡示範（chat-card-reporting）</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; padding:12px; font-family: -apple-system, "Noto Sans TC", sans-serif; background:#f4f1fa; }
+  .card { max-width:520px; margin:0 auto; color:#1f1633; }
+  .head { background:#5b21b6; color:#fff; border-radius:14px 14px 0 0; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .head .t { font-weight:800; font-size:16px; }
+  .head .disk { font-size:11px; opacity:.92; white-space:nowrap; }
+  .body { border:1px solid #e5def5; border-top:none; border-radius:0 0 14px 14px; overflow:hidden; background:#fff; }
+  .band { color:#fff; font-weight:700; font-size:13px; padding:7px 12px; }
+  .band.blue { background:#2563eb; } .band.green { background:#059669; }
+  .band.cyan { background:#0891b2; } .band.amber { background:#d97706; }
+  .sec { padding:10px 12px; font-size:13px; line-height:1.75; }
+  .stats { display:flex; gap:8px; padding:10px 12px 2px; }
+  .stat { flex:1 1 0; min-width:0; background:#f6f2fd; border:1px solid #e5def5; border-radius:10px; padding:8px 6px; text-align:center; }
+  .stat .n { font-weight:800; color:#5b21b6; }
+  .stat .n.date { font-size:clamp(10px,3.3vw,12.5px); letter-spacing:-.02em; }
+  .stat .n.num { font-size:clamp(14px,4.5vw,18px); }
+  .stat .l { font-size:11px; color:#6b5b95; margin-top:2px; }
+  .opts { display:flex; flex-direction:column; gap:8px; }
+  .opt { min-height:44px; display:flex; align-items:center; gap:8px; border:1px solid #d9cdf2; border-radius:10px; padding:8px 10px; font-size:13px; background:#fff; }
+  .opt.sel { border-color:#5b21b6; background:#efe9fd; font-weight:700; }
+  .opt .dot { flex:0 0 auto; width:16px; height:16px; border-radius:50%; border:2px solid #b7a6e3; }
+  .opt.sel .dot { background:#5b21b6; border-color:#5b21b6; }
+  .foot { padding:8px 12px; font-size:11px; color:#8a7bb5; border-top:1px solid #efe9fb; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="head">
+    <div class="t">工作進度</div>
+    <div class="disk">硬碟可用 113G / 150G</div>
+  </div>
+  <div class="body">
+    <div class="stats">
+      <div class="stat"><div class="n date">2026-12-15</div><div class="l">報告日期</div></div>
+      <div class="stat"><div class="n num">5,076</div><div class="l">已歸檔檔案</div></div>
+      <div class="stat"><div class="n num">124</div><div class="l">技能總數</div></div>
+    </div>
+    <div class="band green">已完成</div>
+    <div class="sec">
+      ・示範項目一：資料匯入完成並驗證筆數<br>
+      ・示範項目二：連結檢查通過（200）
+    </div>
+    <div class="band blue">進行中</div>
+    <div class="sec">
+      ・示範項目三：背景處理中，完成後自動回報
+    </div>
+    <div class="band cyan">已交付・等你確認</div>
+    <div class="sec">
+      ・示範項目四：新版面已上線，請在手機上看一次
+    </div>
+    <div class="band amber">需要你決定的</div>
+    <div class="sec">
+      <div class="opts">
+        <div class="opt sel"><span class="dot"></span>選項一（已選取示範）</div>
+        <div class="opt"><span class="dot"></span>選項二</div>
+      </div>
+      <div style="font-size:11px;color:#8a7bb5;margin-top:6px">選好後按卡片下方的「確認送出決定」；沒選＝先不管。</div>
+    </div>
+    <div class="foot">2026-12-15 19:37 台北・chat-card-reporting 示範卡</div>
+  </div>
+</div>
+</body>
+</html>
