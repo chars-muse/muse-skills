@@ -5,6 +5,12 @@ description: Near-duplicate photo detection for fan-photo walls and media ingest
 
 # Perceptual Image Dedupe（摘要整理版）
 
+> 技能版本：2026-12-16（指紋機制導入版）｜版本指紋：`76f1fb8a`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
+
+## 本次更新（2026-12-16）
+- 導入技能版本指紋與更新檢查機制：版本行＋指紋＋文末「版本指紋與更新檢查」流程（防 CDN 快取取檔、宣稱已是最新須貼版本行原文＋雙指紋＋commit SHA）。
+
+
 來源：jenssegers/imagehash https://github.com/jenssegers/imagehash （MIT，感知雜湊實作集合，官方推薦 DifferenceHash 為預設；2026-12-14 查證 2,059 stars、最近 commit 2026-09-17）＋ aetilius/pHash https://github.com/aetilius/pHash （感知雜湊原始函式庫，DCT/Radish/MH 等雜湊家族與 Hamming 距離定義；查證 665 stars、最近 commit 2026-06-09）。授權限制：pHash 為 GPL v3——只學演算法方法，不複製、不打包其程式碼進空間或腳本；實作走 clean-room 自行撰寫（dHash/DCT 步驟為公開演算法）並以 sharp（見 responsive-image-pipeline）做灰階縮圖前處理。安全檢查：未執行任何 install/build（pHash 的 sudo make install 未執行）；兩者皆不存取憑證。未評估為錨點的同類 repo：corona10/goimagehash（841 stars 但 2024-01 後未更新）、btd/sharp-phash（67 stars、2024-10）——星數或維護不足，不作為方法依據。
 
 ## When to Use
@@ -45,3 +51,10 @@ description: Near-duplicate photo detection for fan-photo walls and media ingest
 - 拿同一張照片做縮放 50%、JPEG 重壓、亮度 ±10% 三種變化：三者都應被判近重複。
 - 入庫跑兩次同一批：第二次新增 0、合併計數正確、主圖選擇為最高解析度那張。
 - 抽查複核佇列 10 筆：確認模糊區真的需要人看（不是門檻太嚴把明顯重複都丟進來）。
+
+## 版本指紋與更新檢查
+
+- **指紋算法**：對本檔全文計算 SHA-256，計算時把版本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算，即可驗證手上的副本是不是最新版，不需要問作者。
+- **更新檢查（硬規則）**：先用 GitHub API 取本技能路徑的最新 commit SHA（`https://api.github.com/repos/<owner>/<repo>/commits?path=<技能路徑>/SKILL.md&per_page=1`），再抓 commit 固定連結原文（`https://raw.githubusercontent.com/<owner>/<repo>/<SHA>/<技能路徑>/SKILL.md`）；禁止只抓 main 的 raw 就判定（CDN 快取可能回舊版，會把「有新版」誤判成「完全相同」）。API 不通（逾時、限流）才退用加時間戳參數的 main raw，且必須連續兩次抓取、兩次算出的指紋一致才可判定；兩次不一致就標「檢查未完成」稍後重抓，不能因此宣稱已是最新。
+- **判定證據（硬要求）**：回報必須貼出抓到文字裡的版本行原文＋兩個指紋值（手上副本的指紋、這次抓到的指紋）＋取檔用的 commit SHA（退用 main raw 時改附兩次抓取時間戳與兩次指紋）；只說「已是最新／完全相同」沒貼證據視同未檢查，必須重做。日期不是判定依據，指紋才是。
+- **套用更新**：指紋不同時列出章節差異逐項套用，保留使用者本地改動；本地已進化的「·改」版以本地版為準，只合併新規則並在改進紀錄註明合併了什麼。套用後更新版本行與「本次更新」、重算指紋，並附驗證證據（舊指紋、新指紋、差異清單）；缺證據視同未完成。

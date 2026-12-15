@@ -5,6 +5,12 @@ description: Procedural GLSL（Shadertoy mainImage / WebGL2 GLSL ES 3.00）寫�
 
 # Shader Art Coding（摘要整理版）
 
+> 技能版本：2026-12-16（指紋機制導入版）｜版本指紋：`cc3edde8`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
+
+## 本次更新（2026-12-16）
+- 導入技能版本指紋與更新檢查機制：版本行＋指紋＋文末「版本指紋與更新檢查」流程（防 CDN 快取取檔、宣稱已是最新須貼版本行原文＋雙指紋＋commit SHA）。
+
+
 來源：gokayfem/shader-skills（MIT，1,124 星）。本機副本 `~/workspace/shader-skills/skills/shader-art-coding/`：275 個 GLSL 函式、25 個模組、bundler＋checker（`scripts/glsl_tools.py`，純 Python 標準庫）、43 個互動研究與離線檢視器。
 
 ## When to Use
@@ -55,3 +61,10 @@ description: Procedural GLSL（Shadertoy mainImage / WebGL2 GLSL ES 3.00）寫�
   - **預覽渲染通過**：`build_viewer.py` 產單檔 HTML；本機 headless Firefox 無 GL 驅動（FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS）、meta-chromium 被 Hatch WebGL domain policy 擋，改用 Xvfb＋Mesa 軟體渲染（`LIBGL_ALWAYS_SOFTWARE=1`、Camoufox headful）取得 WebGL 2.0 並截圖：raymarch-sdf 模板正確渲染（SDF 平滑融合雕塑＋金環＋軟陰影，`raymarch-shot3.png`）。
   - **自寫片段驗證**：像素風天空 `pixel-sky.glsl`（函式庫 `fbm` 雙層雲＋`r2Dither` 有序抖動＋6 色階海報化＋90 列像素格）bundle/check 通過並渲染出雲塊與太陽（`pixel-sky-final.png`）。實測教訓：函式庫 `fbm` 回傳有正負號的梯度噪聲範圍，門檻前須先 `* 0.5 + 0.5` 重映射（debug 欄位圖 `pixel-sky-debug-shot.png` 證實）；viewer 會覆寫 `#define DEBUG_MODE`，自訂 debug 開關要改名（如 `SKY_DEBUG`）。
   - 結論：工具鏈在本機可用；缺 glslangValidator 時以 WebGL2 實機編譯＋截圖作為編譯證據。
+
+## 版本指紋與更新檢查
+
+- **指紋算法**：對本檔全文計算 SHA-256，計算時把版本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算，即可驗證手上的副本是不是最新版，不需要問作者。
+- **更新檢查（硬規則）**：先用 GitHub API 取本技能路徑的最新 commit SHA（`https://api.github.com/repos/<owner>/<repo>/commits?path=<技能路徑>/SKILL.md&per_page=1`），再抓 commit 固定連結原文（`https://raw.githubusercontent.com/<owner>/<repo>/<SHA>/<技能路徑>/SKILL.md`）；禁止只抓 main 的 raw 就判定（CDN 快取可能回舊版，會把「有新版」誤判成「完全相同」）。API 不通（逾時、限流）才退用加時間戳參數的 main raw，且必須連續兩次抓取、兩次算出的指紋一致才可判定；兩次不一致就標「檢查未完成」稍後重抓，不能因此宣稱已是最新。
+- **判定證據（硬要求）**：回報必須貼出抓到文字裡的版本行原文＋兩個指紋值（手上副本的指紋、這次抓到的指紋）＋取檔用的 commit SHA（退用 main raw 時改附兩次抓取時間戳與兩次指紋）；只說「已是最新／完全相同」沒貼證據視同未檢查，必須重做。日期不是判定依據，指紋才是。
+- **套用更新**：指紋不同時列出章節差異逐項套用，保留使用者本地改動；本地已進化的「·改」版以本地版為準，只合併新規則並在改進紀錄註明合併了什麼。套用後更新版本行與「本次更新」、重算指紋，並附驗證證據（舊指紋、新指紋、差異清單）；缺證據視同未完成。

@@ -5,6 +5,12 @@ description: "客製化 HTML5 影音播放器：Plyr/Artplayer/Video.js 選型�
 
 # 客製化影音播放器（Video Player Customization）
 
+> 技能版本：2026-12-16（指紋機制導入版）｜版本指紋：`0d2da912`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
+
+## 本次更新（2026-12-16）
+- 導入技能版本指紋與更新檢查機制：版本行＋指紋＋文末「版本指紋與更新檢查」流程（防 CDN 快取取檔、宣稱已是最新須貼版本行原文＋雙指紋＋commit SHA）。
+
+
 來源：Plyr 官方 README（sampotts/plyr，MIT）、ArtPlayer 官方文件與 README（zhw2590582/ArtPlayer，MIT）、Video.js 官方文件（Apache-2.0）、ffmpeg/ffprobe 字幕抽取實測。適用情境：自架影音串流網頁（後端以 HTTP Range 餵原生 `<video>`），需要換掉瀏覽器或雲端硬碟內建播放器的陽春介面。
 
 ## When to Use
@@ -190,3 +196,10 @@ function saveProgress(id, sec) {
 4. mov_text copy 失敗驗證：`-c:s copy` 出 .srt 報 `Unsupported subtitles codec: mov_text`，證實 Pitfalls 的轉碼要求。
 5. 無字幕軌檔案：ffprobe `-select_streams s` 回 0 軌，證實「列不到軌 = 燒錄或無字幕」的判定方式。
 6. 專案一致性：Drive 串流專案（Node+Express+Plyr 3.7.8 CDN）的 Plyr 設定與本 skill 範例一致（controls 含 rewind/fast-forward/captions/pip、speed options 0.5–2、seekTime 10、keyboard global、captions active）；後端 `/api/subtitles/:fileId` 與 `/:streamIndex.vtt` 端點以本機 Range 串流 URL 當 ffprobe/ffmpeg 輸入、VTT 落盤快取，與第 4 節管線相同。Range 串流本身實測 206 + 中段 seek 正常（0–1023 與 1MB 處 Range 皆 206）。
+
+## 版本指紋與更新檢查
+
+- **指紋算法**：對本檔全文計算 SHA-256，計算時把版本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算，即可驗證手上的副本是不是最新版，不需要問作者。
+- **更新檢查（硬規則）**：先用 GitHub API 取本技能路徑的最新 commit SHA（`https://api.github.com/repos/<owner>/<repo>/commits?path=<技能路徑>/SKILL.md&per_page=1`），再抓 commit 固定連結原文（`https://raw.githubusercontent.com/<owner>/<repo>/<SHA>/<技能路徑>/SKILL.md`）；禁止只抓 main 的 raw 就判定（CDN 快取可能回舊版，會把「有新版」誤判成「完全相同」）。API 不通（逾時、限流）才退用加時間戳參數的 main raw，且必須連續兩次抓取、兩次算出的指紋一致才可判定；兩次不一致就標「檢查未完成」稍後重抓，不能因此宣稱已是最新。
+- **判定證據（硬要求）**：回報必須貼出抓到文字裡的版本行原文＋兩個指紋值（手上副本的指紋、這次抓到的指紋）＋取檔用的 commit SHA（退用 main raw 時改附兩次抓取時間戳與兩次指紋）；只說「已是最新／完全相同」沒貼證據視同未檢查，必須重做。日期不是判定依據，指紋才是。
+- **套用更新**：指紋不同時列出章節差異逐項套用，保留使用者本地改動；本地已進化的「·改」版以本地版為準，只合併新規則並在改進紀錄註明合併了什麼。套用後更新版本行與「本次更新」、重算指紋，並附驗證證據（舊指紋、新指紋、差異清單）；缺證據視同未完成。

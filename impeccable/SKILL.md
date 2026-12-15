@@ -5,6 +5,12 @@ description: Anti-slop UI critique/audit/polish workflow for the user's spaces (
 
 # Impeccable（摘要整理版）
 
+> 技能版本：2026-12-16（指紋機制導入版）｜版本指紋：`6becd333`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
+
+## 本次更新（2026-12-16）
+- 導入技能版本指紋與更新檢查機制：版本行＋指紋＋文末「版本指紋與更新檢查」流程（防 CDN 快取取檔、宣稱已是最新須貼版本行原文＋雙指紋＋commit SHA）。
+
+
 來源：Paul Bakaus https://github.com/pbakaus/impeccable （Apache-2.0），2026-12-12 每日自主學習查證：125,472 stars、最近 push 2026-12-12。安全檢查：上游含 npx 安裝器與首次執行時下載的 launcher binary——**未執行、未安裝**，只學方法；真要用其 CLI/detector 前須先經 使用者 同意並審腳本。無憑證存取需求（detector 宣稱 no API key）。此為摘要版，實際使用時先讀上游 skill/SKILL.src.md 與 reference/。
 
 ## 核心方法
@@ -34,3 +40,10 @@ description: Anti-slop UI critique/audit/polish workflow for the user's spaces (
 - TWICELAND/ZONE、Lovely 的房間、遊戲 UI 改版前先 critique+audit 分級，P0/P1 先修，報告給 使用者 時附分級清單而非「我覺得更好看」。
 - 與 verify_production_delivery 搭配：impeccable 管設計品質，production verification 管功能/資料/入口是否真的上線。
 - 不取代 使用者 的審美裁決：他說原版比較好就停（頭像事件教訓）。
+
+## 版本指紋與更新檢查
+
+- **指紋算法**：對本檔全文計算 SHA-256，計算時把版本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算，即可驗證手上的副本是不是最新版，不需要問作者。
+- **更新檢查（硬規則）**：先用 GitHub API 取本技能路徑的最新 commit SHA（`https://api.github.com/repos/<owner>/<repo>/commits?path=<技能路徑>/SKILL.md&per_page=1`），再抓 commit 固定連結原文（`https://raw.githubusercontent.com/<owner>/<repo>/<SHA>/<技能路徑>/SKILL.md`）；禁止只抓 main 的 raw 就判定（CDN 快取可能回舊版，會把「有新版」誤判成「完全相同」）。API 不通（逾時、限流）才退用加時間戳參數的 main raw，且必須連續兩次抓取、兩次算出的指紋一致才可判定；兩次不一致就標「檢查未完成」稍後重抓，不能因此宣稱已是最新。
+- **判定證據（硬要求）**：回報必須貼出抓到文字裡的版本行原文＋兩個指紋值（手上副本的指紋、這次抓到的指紋）＋取檔用的 commit SHA（退用 main raw 時改附兩次抓取時間戳與兩次指紋）；只說「已是最新／完全相同」沒貼證據視同未檢查，必須重做。日期不是判定依據，指紋才是。
+- **套用更新**：指紋不同時列出章節差異逐項套用，保留使用者本地改動；本地已進化的「·改」版以本地版為準，只合併新規則並在改進紀錄註明合併了什麼。套用後更新版本行與「本次更新」、重算指紋，並附驗證證據（舊指紋、新指紋、差異清單）；缺證據視同未完成。
