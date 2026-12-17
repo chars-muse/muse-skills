@@ -17,3 +17,6 @@ AI 助理技能庫：每個資料夾是一個技能，SKILL.md 內含何時用�
 - `pixelcore/` — Pixelcore 像素光影引擎（xikhar/pixelcore）
 - `game-feel/` — 打擊感 Juice 調校（gamedev-skills/awesome-gamedev-agent-skills）
 - `game-audio/` — Web Audio 遊戲音效（PlayableIntelligence/game-creator）
+- `xstate-statecharts/` — XState 狀態圖：回合與流程狀態機（statelyai/xstate）
+- `react-compiler/` — React Compiler 自動 memo 化導入（facebook/react compiler）
+- `rotjs-roguelike-toolkit/` — rot.js 地城工具箱：隨機地城演算法（ondras/rot.js）
