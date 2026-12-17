@@ -1,8 +1,14 @@
+---
+name: spritecook-skills
+description: "Use when 已連接 SpriteCook MCP 要生成像素精靈、維持風格一致、給角色或動畫換裝換色，或借用其生成工作流（查額度、非同步輪詢、去背拋光）：SpriteCook 精靈生成與匯出 Godot。"
+---
+
 # SpriteCook Skills（SpriteCook 精靈生成工作流）
 
-> 技能版本：2026-12-16（指紋機制導入版）｜版本指紋：`b4ac345b`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
+> 技能版本：2026-12-17（frontmatter 觸發修復版）｜版本指紋：`6aed9fea`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
 
 ## 本次更新（2026-12-16）
+- 補 YAML frontmatter（name＋觸發情境 description，Superpowers 技能寫法）：修復自然問法搜不到本技能的問題（2026-12-17 實測 verify_production_delivery、remotion 等以自然問法查無結果）。
 - 導入技能版本指紋與更新檢查機制：版本行＋指紋＋文末「版本指紋與更新檢查」流程（防 CDN 快取取檔、宣稱已是最新須貼版本行原文＋雙指紋＋commit SHA）。
 
 
@@ -24,7 +30,7 @@
 - 非同步生成遵守輪詢契約：拿到 asset_id 後輪詢完成，不要重複送出。
 - 用 canonical sprite_url（與選用 spritesheet_url）輸出；把可重用的 asset_id 存進本機清單（manifest），之後用 reference_asset_id 鎖風格、edit_asset_id 只改既有素材。
 - 模型選擇：新像素精靈/角色用 Nano Banana 2.1；精確尺寸（16–128px）單精靈用 Pixel Engine Image（純文字、已去背）。
-- reskin：reskin_character 給動畫角色換色/材質/服裝（同身體不重動畫）；reskin_animation 把成品動畫換外觀存新資產。技能庫 MMORPG 可用來給 助理角色 像素小人換階段服裝（新手→大師）。
+- reskin：reskin_character 給動畫角色換色/材質/服裝（同身體不重動畫）；reskin_animation 把成品動畫換外觀存新資產。技能庫 MMORPG 可用來給 다현 像素小人換階段服裝（新手→大師）。
 - 拋光：去背後輪廓破損先看已存的 alpha cutoff 設定，用本機 Pillow 小工具比較門檻，選好後經 MCP 存回（不重跑生成、不花點數）；精靈表先拋光再切片，動畫逐幀檢查邊緣閃爍。
 - UI 套件：先定概念圖，再生成透明元件表、抽出命名控制項與狀態、定 9-slice 中繼資料。
 - 動畫：上傳本機圖拿 asset_id 後動畫化；去背用 remove_background；edge_margin=6 防出框；簡單動作可用 auto_enhance_prompt。

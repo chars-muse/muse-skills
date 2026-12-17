@@ -1,10 +1,16 @@
+---
+name: github-security-audit
+description: "Use when 要巡檢 GitHub repo 有沒有被竄改、冒充推送或塞入不明檔案，或做每日資安檢查：基準比對式稽核（commit 作者、檔案雜湊、分支保護、2FA），異常分級附證據、只報告不處置。"
+---
+
 # GitHub Security Audit（GitHub 資安稽核）
 
 description: 對 GitHub repo 做基準比對式資安稽核——首次全面稽核建立本機基準，之後每日比對 commit 作者、檔案清單與雜湊、帳號設定與本機狀態，異常分級附證據報告、只報告不處置。
 
-版本：2026-12-16（首版）｜版本指紋：`0ef7405b`
+版本：2026-12-17（frontmatter 觸發修復版）｜版本指紋：`3e5db1c0`
 
 ## 本次更新
+- 補 YAML frontmatter（name＋觸發情境 description，Superpowers 技能寫法）：修復自然問法搜不到本技能的問題（2026-12-17 實測 verify_production_delivery、remotion 等以自然問法查無結果）。
 
 - 首版：威脅模型、首次基準建立、每日比對、異常分級、報告格式、基準更新規則全套流程。
 - 附 helper script `scripts/audit.py`（snapshot / baseline / compare / accept 四個子命令，只讀位元組算雜湊、不執行目標目錄任何程式碼、不連網）。

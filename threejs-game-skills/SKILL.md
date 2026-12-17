@@ -1,16 +1,22 @@
+---
+name: threejs-game-skills
+description: "Use when 要用 Three.js 做、升級、打磨或發佈可玩的瀏覽器 3D 遊戲，從小原型到可發佈成品：遊戲總監路由玩法、AAA 圖形與 VFX、UI、除錯與 QA 發佈。"
+---
+
 # Three.js Game Skills
 
-> 技能版本：2026-12-16（指紋機制導入版）｜版本指紋：`4d4fff41`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
+> 技能版本：2026-12-17（frontmatter 觸發修復版）｜版本指紋：`30e7f8ae`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
 
 ## 本次更新（2026-12-16）
+- 補 YAML frontmatter（name＋觸發情境 description，Superpowers 技能寫法）：修復自然問法搜不到本技能的問題（2026-12-17 實測 verify_production_delivery、remotion 等以自然問法查無結果）。
 - 導入技能版本指紋與更新檢查機制：版本行＋指紋＋文末「版本指紋與更新檢查」流程（防 CDN 快取取檔、宣稱已是最新須貼版本行原文＋雙指紋＋commit SHA）。
 
 
 ## Use this first
 
-- Use this skill when 使用者 asks to build, upgrade, polish, debug, or ship a playable 3D game in the browser with Three.js — from a small arcade prototype to a premium, release-ready game.
+- Use this skill when Shin asks to build, upgrade, polish, debug, or ship a playable 3D game in the browser with Three.js — from a small arcade prototype to a premium, release-ready game.
 - Start with the director role (`threejs-game-director`): it owns the end-to-end outcome and pulls in specialist modules phase by phase. Do not load every module up front.
-- Respect the scope in 使用者's own words. "A small arcade game" means build the good version of that, and stop. "Premium", "AAA", "polished", "high-fidelity", "showcase", "release-ready", or "less basic" means the full pipeline: a first playable slice alone is not done, and "less basic" means the current visuals were rejected.
+- Respect the scope in Shin's own words. "A small arcade game" means build the good version of that, and stop. "Premium", "AAA", "polished", "high-fidelity", "showcase", "release-ready", or "less basic" means the full pipeline: a first playable slice alone is not done, and "less basic" means the current visuals were rejected.
 - A narrow edit stays a narrow edit, even on a premium game: load only the affected specialist(s).
 
 ## Director workflow
@@ -39,7 +45,7 @@
 | Asset: Audio | `threejs-audio-generator` | ElevenLabs SFX, music tracks/loops, ambience, UI sounds, announcer lines, dialogue TTS, voice conversion, cleanup |
 
 - Phase-gated loading: complete games load gameplay first (kick off asset generation early when external assets are in scope), then graphics, then VFX when combat/ability/impact work enters scope, UI once game state is stable, debug on defects or bottlenecks, and QA for browser/release verification. Read each module's reference files only when that task begins.
-- Premium bar: every visible surface is authored, not just the hero — player, enemies, interactables, ground/world kit, HUD and menu states, lighting, materials, feel, and target-device performance. Unrefined primitives, empty arenas, box skylines, generic stat-card HUDs, and glow-or-fog-only detail are prototype placeholders unless 使用者 explicitly chose that style.
+- Premium bar: every visible surface is authored, not just the hero — player, enemies, interactables, ground/world kit, HUD and menu states, lighting, materials, feel, and target-device performance. Unrefined primitives, empty arenas, box skylines, generic stat-card HUDs, and glow-or-fog-only detail are prototype placeholders unless Shin explicitly chose that style.
 - Premium scorecard: 10 categories from the graphics builder's visual scorecard, judged with its calibration anchors and measured inspector metrics, not a personal rubric. Premium means no category below 2 and an average of at least 2.3.
 
 ## Verification before claiming done
@@ -53,7 +59,7 @@
 ## Assets: procedural first, generated only when wanted
 
 - The core skills work with no paid API key. If keys are missing or credits are exhausted, continue with procedural/local assets and report the limitation; do not silently downgrade a paid job or submit duplicate paid jobs. Explicitly procedural or no-external-service requests stay procedural.
-- Optional generation keys (only when 使用者 wants AI-generated assets):
+- Optional generation keys (only when Shin wants AI-generated assets):
   - `TRIPO_API_KEY` — Tripo, for 3D models (text/image-to-3D, GLB/FBX, rigging, retexturing)
   - `GEMINI_API_KEY` — Gemini image API, for concepts, textures, skies, icons, GUI art
   - `ELEVENLABS_API_KEY` — ElevenLabs, for SFX, music, ambience, UI sounds, voice/TTS
@@ -71,7 +77,7 @@
 - Only the README and the director module's SKILL.md were read in full. The nine specialist SKILL.md files, their `references/`, `scripts/`, and `assets/` were not copied: when a specialist phase begins, fetch that module's SKILL.md from the source repo (under `skills/<module>/SKILL.md`) and follow it, rather than assuming this summary covers its detail.
 - Not copied: the Vite + TypeScript + Three.js scaffold (`threejs-gameplay-systems/assets/threejs-vite-game/`, with deterministic test hooks, seeded RNG, and Playwright smoke/visual/bot-playtest templates), the drop-in TypeScript VFX starter kit (`threejs-aaa-vfx-builder/assets/vfx-kit/`), the visual-scorecard calibration screenshots, and the helper scripts (`create_threejs_game.py`, `inspect-threejs-canvas.mjs`, `check_evidence.py`, `probe_asset_credentials.sh`). Fetch them from the source repo when actually needed; do not invent their contents.
 - Upstream install/test scripts were not run and nothing was executed from this repo, so no helper script has been verified locally. The evidence-checker only verifies artifact coverage and run ID, not aesthetic quality or gameplay correctness.
-- The three generation providers need 使用者's own keys and (paid) credits; without them, only procedural/local assets are available. Key setup is 使用者's choice — do not request or store keys in chat.
+- The three generation providers need Shin's own keys and (paid) credits; without them, only procedural/local assets are available. Key setup is Shin's choice — do not request or store keys in chat.
 - Note: the task brief said "nine modules"; the repo actually ships ten skills — the director plus nine specialists. This summary follows the repo.
 
 ## Available connectors

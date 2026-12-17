@@ -1,8 +1,14 @@
+---
+name: hermes-evolution
+description: "Use when 完成複雜任務後要把經驗變成可重用技能、定期檢視技能庫決定保留或封存、寫新技能或改舊技能：Hermes 閉環學習、Curator 技能生命週期、技能撰寫標準與軌跡壓縮。技能進化、自我學習。"
+---
+
 # Hermes Evolution Skill
 
-> 技能版本：2026-12-16（指紋機制導入版）｜版本指紋：`ac45b033`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
+> 技能版本：2026-12-17（frontmatter 觸發修復版）｜版本指紋：`c6fbe154`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
 
 ## 本次更新（2026-12-16）
+- 補 YAML frontmatter（name＋觸發情境 description，Superpowers 技能寫法）：修復自然問法搜不到本技能的問題（2026-12-17 實測 verify_production_delivery、remotion 等以自然問法查無結果）。
 - 導入技能版本指紋與更新檢查機制：版本行＋指紋＋文末「版本指紋與更新檢查」流程（防 CDN 快取取檔、宣稱已是最新須貼版本行原文＋雙指紋＋commit SHA）。
 
 
@@ -17,8 +23,8 @@
 
 ## Prerequisites
 
-- 技能庫位置：`工作區檔案`，使用紀錄在 `技能使用紀錄檔`。
-- 使用者家規（AGENTS.md）：方法驗證 5 次以上 + 2 次改進才提議升級為永久 skill，且需 使用者 同意；不存任何金鑰或私人文件進記憶。
+- 技能庫位置：`~/workspace/custom-skills/<skill>/SKILL.md`，使用紀錄在 `~/workspace/custom-skills/usage.json`。
+- 使用者家規（AGENTS.md）：方法驗證 5 次以上 + 2 次改進才提議升級為永久 skill，且需 chars 同意；不存任何金鑰或私人文件進記憶。
 
 ## Procedure
 
@@ -26,7 +32,7 @@
 
 1. 複雜任務完成後，花一分鐘自問：這次有什麼方法下次還會用到？
 2. 有 → 先記進記憶或技能候選（usage.json 的 candidates），標註適用範圍（通用或專案限定）。
-3. 同一方法驗證使用累計達門檻（家規：5 次 + 2 次改進）→ 提議升級為正式 skill，經 使用者 同意後建立。
+3. 同一方法驗證使用累計達門檻（家規：5 次 + 2 次改進）→ 提議升級為正式 skill，經 chars 同意後建立。
 4. skill 在使用中發現錯誤或更好的做法 → 當場修訂 SKILL.md，並在 usage.json 記 patch_count +1 與日期。
 
 ### 2. Curator 技能生命週期
@@ -34,7 +40,7 @@
 - usage.json 每個技能記錄：`use_count`、`patch_count`、`last_activity_at`、`state`（active/stale/archived）、`pinned`。
 - 每次實際使用某個 custom skill 後，更新 use_count 與 last_activity_at。
 - 長期未用（stale）不刪除，只標記；確定不用了移到封存（state=archived，檔案保留可還原）。永遠不直接刪技能檔案。
-- 使用者 明確要留的技能設 `pinned: true`，不受任何自動封存影響。
+- chars 明確要留的技能設 `pinned: true`，不受任何自動封存影響。
 - 檢視時先看使用數據再判斷，不憑印象淘汰。
 
 ### 3. 技能撰寫標準（改編自 Hermes authoring standards）
@@ -61,11 +67,11 @@
 - 不要把 Hermes 的工具名稱（terminal、web_extract 等）照抄進 Muse 的技能；用 Muse 自己的工具名。
 - 不要為了「進化」而安裝或執行 Hermes 本體或其 install script；只學方法。
 - usage 數據不要捏造：沒記錄到的使用就從 0 開始算，last_activity 用實際學習/使用日期。
-- 封存不是刪除；使用者 說過不要排技能刪除檢查，Curator 檢視只在 使用者 同意或每日學習回報時順帶呈現數據。
+- 封存不是刪除；chars 說過不要排技能刪除檢查，Curator 檢視只在 chars 同意或每日學習回報時順帶呈現數據。
 
 ## Verification
 
-- 新 skill 建立後：SKILL.md 存在、章節齊全、usage.json 有對應條目、技能庫（技能庫）已同步新增。
+- 新 skill 建立後：SKILL.md 存在、章節齊全、usage.json 有對應條目、技能庫（다현的技能庫）已同步新增。
 - 每次宣稱「已進化/已學會」前，實際讀回寫入的檔案確認內容，不憑記憶宣稱。
 
 ## 版本指紋與更新檢查

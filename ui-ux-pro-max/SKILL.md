@@ -1,8 +1,14 @@
+---
+name: ui-ux-pro-max
+description: "Use when the task involves UI structure, visual design decisions, interaction patterns, or UX quality control: new pages, components, design systems, color, typography, accessibility, responsive layout, charts. UI/UX 設計指導與查詢。"
+---
+
 # UI UX Pro Max
 
-> 技能版本：2026-12-16（UX 判準補強版）｜版本指紋：`f7faf879`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
+> 技能版本：2026-12-17（frontmatter 觸發修復版）｜版本指紋：`90d9056a`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
 
 ## 本次更新（2026-12-16）
+- 補 YAML frontmatter（name＋觸發情境 description，Superpowers 技能寫法）：修復自然問法搜不到本技能的問題（2026-12-17 實測 verify_production_delivery、remotion 等以自然問法查無結果）。
 - 新增「Choose selection controls by option count」與「Progressive disclosure and settings structure」兩節：依選項數選控制項（2–5 分段、6+ 下拉、30+ 加搜尋）、漸進揭露兩層上限、同功能單一入口、設定頁分組與搜尋、三狀態、捲到底完整可見、手勢可發現性。依據 Material 3、Apple HIG、NN/g 研究。
 - 導入技能版本指紋與更新檢查機制：版本行＋指紋＋文末「版本指紋與更新檢查」流程（防 CDN 快取取檔、宣稱已是最新須貼版本行原文＋雙指紋＋commit SHA）。
 

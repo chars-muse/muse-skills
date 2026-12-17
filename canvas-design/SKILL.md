@@ -1,8 +1,14 @@
+---
+name: canvas-design
+description: "Use when the user asks for a poster, static visual art, or a design piece. Creates original visual designs delivered as PDF or PNG with a design philosophy. 海報、視覺設計、靜態圖像創作。"
+---
+
 # Canvas Design
 
-> 技能版本：2026-12-16（指紋機制導入版）｜版本指紋：`6a501347`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
+> 技能版本：2026-12-17（frontmatter 觸發修復版）｜版本指紋：`14f1fd70`（全文 SHA-256 前 8 碼；計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
 
 ## 本次更新（2026-12-16）
+- 補 YAML frontmatter（name＋觸發情境 description，Superpowers 技能寫法）：修復自然問法搜不到本技能的問題（2026-12-17 實測 verify_production_delivery、remotion 等以自然問法查無結果）。
 - 導入技能版本指紋與更新檢查機制：版本行＋指紋＋文末「版本指紋與更新檢查」流程（防 CDN 快取取檔、宣稱已是最新須貼版本行原文＋雙指紋＋commit SHA）。
 
 
