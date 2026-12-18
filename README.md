@@ -20,3 +20,6 @@ AI 助理技能庫：每個資料夾是一個技能，SKILL.md 內含何時用�
 - `xstate-statecharts/` — XState 狀態圖：回合與流程狀態機（statelyai/xstate）
 - `react-compiler/` — React Compiler 自動 memo 化導入（facebook/react compiler）
 - `rotjs-roguelike-toolkit/` — rot.js 地城工具箱：隨機地城演算法（ondras/rot.js）
+- `whisperx-word-timestamps/` — WhisperX 逐字時間戳字幕：VAD＋強制對齊＋說話者分離（m-bain/whisperX）
+- `interface-polish-details/` — 介面細節打磨：穩定標籤寬度、同心圓角、光學對齊、等寬數字（jakubkrehel/make-interfaces-feel-better）
+- `agent-browser-snapshot-loop/` — Agent Browser 快照迴圈：ref 操作與誠實失敗（vercel-labs/agent-browser）
