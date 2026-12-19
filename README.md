@@ -23,3 +23,6 @@ AI 助理技能庫：每個資料夾是一個技能，SKILL.md 內含何時用�
 - `whisperx-word-timestamps/` — WhisperX 逐字時間戳字幕：VAD＋強制對齊＋說話者分離（m-bain/whisperX）
 - `interface-polish-details/` — 介面細節打磨：穩定標籤寬度、同心圓角、光學對齊、等寬數字（jakubkrehel/make-interfaces-feel-better）
 - `agent-browser-snapshot-loop/` — Agent Browser 快照迴圈：ref 操作與誠實失敗（vercel-labs/agent-browser）
+- `motion-performance-audit/` — 動畫效能稽核：渲染步驟分級、禁止模式、FLIP 改寫與幀量測（ibelick/skills fixing-motion-performance）
+- `icon-system-design/` — Icon 系統設計：證據掃描、風格表、校準樣本與光學審查（sergiobanhos/generate-icons＋Jaksenc/icon-design）
+- `wave-function-collapse/` — Wave Function Collapse 程序生成：從範例學局部風格生成地圖（mxgmn/WaveFunctionCollapse＋kchapelier JS port）
