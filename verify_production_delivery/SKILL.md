@@ -1,13 +1,11 @@
 ---
 name: verify_production_delivery
-description: "Use when 工作做完要交付或宣稱完成前，驗證真的在生產環境生效：空間、公開連結、檔案與排程的實際狀態檢查——完整性、篩選、入口、手機版面、按下與動畫狀態、媒體音軌、公開連結實測。交付驗證、上線檢查、完成確認。"
+description: "Use when 工作做完要交付或宣稱完成前，驗證真的在生產環境生效：空間、公開連結、檔案、更新套用、交給別人建置的規格與排程的實際狀態檢查——完整性、篩選、入口、手機版面與短高度、按下與動畫狀態、點按回應時間、動畫與卡片時序、媒體音軌、跨副本同步、排程運行紀錄與稽核強制進交付報告、欄位覆蓋與正向對照、刪除不復活、欄位對齊與重複入口、問卷逐題讀回、公開連結實測、動態方向推導與抽幀驗證、截圖範本對照、語言條件等同、統計口徑一致、成本口徑與異常門檻、分類端到端驗證、跨副本申請生命週期、指紋多副本同步、技能新鮮度檢查、抓取順序與候選優先、貼上與點按範圍、示範截圖組完整性、量測式打碼、改版後全畫面複查、複刻卡與原卡一致。交付驗證、上線檢查、完成確認、更新有沒有真的套用、技能版本有沒有更新、分類判定對不對、異常門檻、抽屜滑不滑、已決定的不要再問、貼上不能用、截圖有重複、單位沒有進位、截圖打碼沒碼乾淨、單個字跑出來、通知卡跟原卡不一樣、篩選排序錯誤、圖示在抖、兩頁同名數字不一樣、通知卡還沒同步、字幕沒檢查全部、明細沒有、明細沒補完、光bar滑不動、公寓少人、人物變另一隻、量測太吃算力、1730沒提醒。"
 ---
 
 # Verify Production Delivery
 
-> 技能版本：2026-12-17（frontmatter 觸發修復版）｜版本指紋：`970ddeb5`（全文 SHA-256 前 8 碼。計算時把本行指紋欄位視為佔位字串 `________`，取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者）
-
-> 本次更新（2026-12-17）：補 YAML frontmatter（name＋觸發情境 description，Superpowers 技能寫法），修復自然問法搜不到本技能的問題。
+> 技能版本：2026-12-24（全集稽核、明細門檻與同步順序版）｜版本指紋：`154ef8bf`（算法見文末「版本指紋」，更新檢查流程見參考檔）
 
 ## Define done before you build
 
@@ -15,7 +13,23 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Confirm the container before you build when a short instruction could mean a tab, a full page, a popup or a separate section. Offer the choices as tappable options and build only after the user picks, because a wrong container wastes the whole build.
 
+- Confirm the work type the same way when a short instruction could mean editing existing text or building a new artifact or skill. When a draft is already on the table, treat the instruction as an edit to that draft unless the user says to build, because building a skill out of a copy edit wastes the turn and loses the draft.
+
 - Write the interactive states into the definition of done when the work has them. Name the pressed state, the selected state, the mid gesture state, the animation in motion, each expected audio segment and the lifecycle states of leaving, returning, switching pages and entering or exiting fullscreen, so verification later checks those states and not only the resting page.
+
+- Approve the still before you animate when the work generates media. Show the keyframe or still first, discuss style and composition, and animate only after the user approves that still, because animating an unapproved still spends the whole generation on the wrong image.
+
+- State the metered balance and the cost before a paid or credit based generation batch, and verify the first output before the batch continues. A batch that runs to completion on a wrong first clip wastes every credit after it.
+
+- Treat a pasted link as content to read, not as an action request. Read and report what it contains, and run a scan, purchase or other action on it only when the user names that action.
+
+- Read cadence, interval and similar settings from the settings surface that holds them before you state them. A stated interval the settings do not hold, such as hourly where the user selects the interval, is a wrong claim even when the work itself runs.
+
+- Carry settled decisions forward instead of offering them again. Before you present options, check whether the user or the source already fixed the choice, such as a stated order of sessions or a chosen interval, and act on that choice. An options prompt for a settled question makes the user decide the same thing twice.
+
+- Decide the full design before you build, and deliver complete screens for confirmation. Settle layout, controls and states against the criteria already established, then present the whole result. Assembling the design round by round from the user's screenshots makes the user the designer and stretches one delivery into many correction rounds.
+
+- State the denominator before an audit or backfill and audit the whole named set, queueing every failing item. Report total, covered, queued and failed counts summing to the denominator, because a subset audit leaves most gaps undiscovered.
 
 - Treat a test run, a local preview and a successful background task as evidence about that environment only. None of them proves the production result changed.
 
@@ -23,11 +37,13 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Read back the production data after the change and compare the count and the newest items against the state before the change.
 
-- Re-read scaling totals instead of assuming they are stable. A party total changed from 648 to 749 between two same day checks, so verify a total through at least two independent reads, such as party state and character card, and report the value each surface showed.
+- Verify scaling totals through at least two independent reads from surfaces that should agree, and report the value each surface showed. Totals move between same day checks, so one read is not a stable number.
 
 - Check that the items the user asked for are present by name or date, not only that some items arrived. A rising count can still hide the wrong items.
 
 - Verify an inserted item in the destination store by its record id or exact title before you say it was added. A notification about an item, a successful fetch and a rising total are not proof the item is stored and rendered.
+
+- Carry the media location in the source record handed to a mirror, so it never searches again for a photo the source already located. Verify the item present with media on the mirror before announcing it in chat, and state the measured worst lag when a lag is unavoidable.
 
 - Treat each store as separate until you prove otherwise. The space preview, the internal database, an exported data file, a hosted copy and the public link can each hold a different state, so check every store your claim names.
 
@@ -45,13 +61,39 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Treat empty seeded data and missing navigation as proof a specification was not applied, whatever a badge or a report claims. Confirm the data was really seeded from the named source and that navigation reaches it before you accept an applied update.
 
-- Audit counters before you report them. Version markers and fingerprint only patches are not improvements or uses, so exclude batch metadata changes from improvement counts and show the corrected total when a count was inflated.
+- Measure field coverage for every key field before you report a list complete. Count how many records have an empty or missing value for fields the work depends on, such as location, and treat a large empty share as a pipeline defect to investigate, not as data.
+
+- Run one positive control through the exact ingestion path before you trust its output. Pick an entity whose value is already known and confirm the pipeline returns that value, because a scan that returns hundreds of empty locations while a known case also comes back empty used the wrong source or tool.
+
+- Recompute reported counters from their source records on a schedule and before any report that cites them. Accumulated counters drift from the records they count, so reconcile usage, improvement and similar totals against the underlying log, exclude version markers, fingerprint only patches and batch metadata changes, classify batch fixes and trigger fixes as corrections, and count as an improvement only a verified error found through actual use and then fixed. Report the reconciled value and the source you recomputed it from.
+
+- Verify a deletion stays deleted across the next sync, backfill or reimport. Delete one item, run the ingestion path that could bring it back, and confirm the item stays gone, with a tombstone or exclusion record the ingestion checks before inserting. A deleted item that reappears after the next run was never deleted from the pipeline, only from the screen.
+
+- Verify category and filter semantics against their stated definition with edge cases. A category named not X must include everything except X, including unknown and unshared values, unless the definition says otherwise in plain words. Test one record from each edge, unknown, unshared and clearly inside X, and confirm each lands where the definition puts it.
+
+- Name counts and tags in words a first time reader understands and give every tag a one line explanation. Document each tag detection method in the specification, because a label the user has to ask about and a method the specification never recorded both fail at handoff.
+
+- Verify every statistics field shares the scope its label states. Recompute each field independently from the source records, confirm fields presented together use one scope such as the selected batch, keep cumulative totals in separately labeled fields, and test each field definition on edge values such as zero. A field computed on a different scope or a different condition than its neighbours reports a number no source supports.
+
+- Verify and report parallel work streams one at a time from their own sources. When several streams run together, finish one stream verification and report before assembling the next, and never carry a number, link or line from a neighbouring stream or field into a report.
+
+- Recompute every number on a report card field by field from its source record before you send the card. Confirm each field holds its own value rather than a copied neighbour, the card carries exactly the link buttons its item type calls for with labels naming that type, waiting and next run information is present, and no account identifier the card should hide appears on it.
+
+- Show the derivation behind every percentage, estimate and measured total you report. Name the numerator, the denominator, the source and the window, adjust a measurement series for additions made mid window such as a top up, and state the resolution limit of the measurement. A percentage with no derivation is a guess presented as a measurement.
+
+- Run the full metric and classification checks in `references/metrics-and-classification.md` whenever the work reports cost or usage totals, anomaly flags, or classification and scoring results. Open it with `muse.read` before delivery. It holds the cost basis and unit checks, anomaly floors with near zero baseline tests, and the end to end classification checks inside the consuming system, and a skipped check there is a failed delivery.
 
 ## Verify the effective surface
 
 - Re-read every file you hand over after you write it. Confirm the new version markers are present and search for the old text you replaced, because a write that never landed leaves the user copying a stale version.
 
-- Read back the remote or published copy after a push or share update. Confirm the change landed there before you report it, and name the revision or sync time you saw on that copy.
+- Read back the remote or published copy after a push or share update. Confirm the change landed there before you report it, and name the revision or sync time you saw on that copy. When the copy carries a fingerprint or version marker, fetch the pushed copy and confirm its fingerprint equals the local one before you report either value, and report both values with the revision you fetched. A fingerprint read only from the local file proves nothing about the copy the receiver will open.
+
+- Update every copy of a fingerprint in the same pass as the sync that changes it, and read the value back from the display itself. Enumerate the copies first, such as the registered settings value, the frontend expected fingerprint constant, the displayed panel value and the published copy, because updating the registration alone leaves the panel comparing against a stale constant and reporting a false mismatch.
+
+- Confirm the fingerprint line itself renders on the panel before you report a sync. Open that surface, read its value and probe the panel to a full pass, because a panel still showing the old fingerprint or no fingerprint after a correct push reads to the user as a failed update.
+
+- Confirm the client is not serving a cached old build after an update. Reopen the surface fresh, read its displayed version or fingerprint, and confirm it equals the new build before you report the update visible. A screen the user calls old or stuck is evidence about the served build, not about the user.
 
 - Read an edited document from the start after a structural change. Remove legacy passages that contradict the new flow, especially older instructions placed before the new section, and confirm zero residue before you call the edit done.
 
@@ -67,77 +109,89 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Prove a version or update badge from an actual version comparison. A failed or skipped check must never display as latest, and a current build must never display as update available.
 
+- Confirm a skill or document you wrote can be found the way it will be asked for. Search it with the user's natural phrasing and confirm it surfaces, because a skill whose description names only its function and not its trigger situation is invisible to later sessions even though the file exists. When a catalog or library lists skills, learning or updating one is not done until that listing shows it in the same pass. Read the listing back and confirm the entry, its number and the catalog fingerprint all reflect the new skill, and carry the number on any card or report about it, because a learned skill the catalog never shows is invisible to the user too.
+
+- Check handed over copy against its format requirements item by item before you send it. Confirm the form the user asked for, such as article form with short lines, the part split with its continuation markers, one distinct image per part with no repeats, the skill or product name and fingerprint stated where required, and every link opening the exact target the copy names. A draft missing a marker, repeating an image or linking the wrong library fails even when the text reads well.
+
+- Read handed over copy as a first time reader and replace internal terms with plain words. A label only the builder understands, or a foreign technical word where a plain local word exists, fails the copy however accurate it is, and when the user supplied the draft, edit that draft instead of rewriting its structure. Update copy starts from what actually changed, in the user's own framing of the change, and leaves out internal gates, title talk and process language the reader never asked about.
+
+- Inspect the target copy before you answer why something is missing in it. Read that copy's schedule registry, settings or specification text and answer from what the inspection shows, because an explanation given before the check can name the wrong cause and send the repair to the wrong place.
+
+## Verify updates and handed over builds
+
+- Run the full update and handoff checks in `references/updates-and-handoffs.md` whenever the work applies an update, publishes a specification or hands a build to another builder. Open it with `muse.read` before the handoff. It holds the required skill freshness check, the build read test, evidence gating, asset and questionnaire checks, screenshot templates, language invariance, completion panel false pass and false fail checks, publish before test ordering, schedule creation and removal checks, and a skipped check there is a failed delivery.
+
 ## Exercise every entry point
 
-- Open every tab, card type and button that should reach the new behavior, not only the one path you built first. A detail view wired to one list and missing from another is a common miss.
-
-- Dismiss first run overlays before judging a first screen. An onboarding modal can cover the main panel in a fresh capture and look like missing content, so capture again after skipping it and treat DOM text as supporting evidence until the unobstructed screen is seen.
-
-- Inspect the phone layout at real device width before delivery. Confirm nothing is clipped by fixed buttons or safe areas, labels and their numbers do not break apart, long text splits into lines instead of being cut off at an edge, and no stretched cards, oversized gaps, repeated headers or controls cover the content. Measure numeric grids at narrow width too, requiring scrollWidth no greater than clientWidth at 320 to 360 pixels for dates and long numbers in multi column cards, with clamp sized text or a break at a hyphen.
-
-- Check every scrolling row, popup, sheet, panel and page region in both directions for a visible affordance such as a peek of the next item or an arrow. Scroll each one to the end, confirm the last item is reachable and not hidden under a fixed bar, and confirm a visible way back such as a floating back to top control or persistent navigation, then use it. A detail page must also offer a working route back to its list, because a scrollable region with no hint reads as fixed to the user.
-
-- Confirm new content does not push the primary element below the fold. A speech bubble, heading or main control squeezed under other content fails the layout even when nothing is clipped.
-
-- Open every popup, sheet and modal on the phone layout. Confirm it is centered or anchored as intended, its top is not clipped, and it closes or stays open with a reason exactly as the action outcome requires.
-
-- Compare previews with the real rendered output when both exist. A preview card and the chat card it predicts must match in content and layout, and any difference you find is a defect to fix before delivery.
-
-- Exercise empty, long, duplicate and already done states, not only the happy path. Confirm one shot popups fire once and unavailable actions are visibly disabled with a reason.
-
-- Dedupe repeated items by their content, such as the same text with the same media, and not only by id or link. Read the rendered feed or list after the change and confirm no exact duplicate entries remain.
-
-- Test scroll and hide behaviors on the element that actually scrolls in the built page. Listening on the wrong container passes a quick check and fails for the user.
-
-- Watch every loading state through to completion in the real page. A refresh that finishes on the server while the page keeps spinning is not finished for the user, and a loading spinner must clear once a video starts instead of spinning over playing video, so measure how long subtitle or media preparation takes, prewarm or cache it when it runs long, and surface a timeout instead of an endless extraction state.
-
-- Cap repeated work such as translation or download retries and reuse stored results for unchanged items.
-
-- Measure the first screen of any list, album or wall past roughly sixty items before delivery. Record the first page request count, the transferred size and the time to first visible content, paginate on the backend instead of loading everything at once, and report the before and after numbers.
-
-- Open every link you hand over and confirm it lands on the intended entry point. A link to a folder with no index, a wrong target or a dead page is a failed delivery, and links go out as tappable links rather than text the user must copy unless copying is the task.
-
-- Exercise filter and category controls with their real option count. More than four options belong in one dropdown or selector rather than a row of buttons, a long category strip must stay findable without a long sideways slide, and each function keeps one entry point.
+- Run the full entry point and layout checks in `references/entry-points-and-layout.md` whenever the work has a user interface. Open it with `muse.read` before delivery. It holds the tab and button coverage, phone layout at real and reduced heights, scroll affordances, touch drag sheet scrolling, navigation visibility, popup placement, loading states, link checks, filter controls, duplicate entry points, column alignment, batch grouping by request and completion panel discoverability checks, and a skipped check there is a failed delivery.
 
 ## Exercise interactive, motion and media states
 
-- Capture the pressed state of every button, selector and tappable image as screenshot evidence before delivery. Reading the style code is not evidence, because a resting screenshot can pass while the moment of the tap flashes a grey square or a square edged glow.
+- Capture the pressed state of every button, selector and tappable image as screenshot evidence before delivery. Reading the style code is not evidence, because a resting screenshot can pass while the moment of the tap flashes a grey square, a square edged glow or a white frame.
 
 - Check the selected state and the unselected state in the same capture set. Confirm the selected glow is round or radial with no square edge or hard top boundary, confirm unselected items carry no square tint, and confirm the unselected option border stays clearly visible on a phone in both light and dark themes.
 
-- Tap every card option and button and confirm a visible response. A tap that changes nothing on screen fails, and an in card selection is not a submission until a working submit path carries the choice to the agent.
+- Tap every card option and button and confirm a visible response. A tap that changes nothing on screen fails, and an in card selection is not a submission until a working submit path carries the choice to the agent. When taps inside a card cannot notify the agent, put the decision controls in the platform option controls below and outside the card and keep the card for display only. Verify the path by tapping, reading back the choice the agent received in the same turn and stating it, and confirm the controls hold their position across states instead of drifting when selected.
+
+- Tap the primary actions under real latency, with the backend round trip in the path, and measure the time from tap to first visible response and from tap to settled effect. One tap must produce one effect. Show optimistic feedback on the first tap at once, queue taps made while an action is pending or lock the stage visibly until it settles, and never drop a tap silently, because an action that needs many presses before anything happens reads as broken even when the logic eventually runs. Report the measured times with the delivery.
+
+- Sequence dependent interface on animation completion, and verify the sequence with timestamps. A control for the next stage lights only after the current movement finishes, and an event card appears only after the movement it belongs to ends, as a large readable card rather than a message flash. Record when the animation ended, when the control enabled and when the card showed, state the card dwell time, and confirm the card stays readable at real size for its full dwell and the movement runs at a pace a person can follow. A card that flashes past unread, or a control that enables mid movement, fails even when every state renders correctly.
+
+- Retest the core interaction after resizing a selector or sheet, capped at the original height when adaptation would break sliding, snapping or tap to select. Verify by dragging at phone size, not layout alone.
+
+- Count every scene roster member on the rendered surface: none clipped or duplicated, scale and seat contact correct, every promised facing present, walking frames keeping the same character, and any notice board visible where the user looks.
 
 - Exercise the middle of each gesture, not only its end state. Confirm swipe paging follows the finger, the page indicator moves continuously instead of jumping, drag moves the item, and a lightbox closes by the gestures the design promises.
 
-- Play every animation in motion at its real display size and inspect frames during transitions such as a jump, a swing or a cast. A clean contact sheet does not prove clean motion, so confirm the figure stays whole, keeps one scale across frames and rows, and keeps its dark parts after background removal. For an animated chat card, capture two moments and confirm the scene actually painted and changed, because a card whose animation never renders still looks finished in code.
+- Play every animation in motion at its real display size and inspect frames during transitions such as a jump, a swing or a cast. A clean contact sheet does not prove clean motion, so confirm the figure stays whole, keeps one scale across frames and rows, and keeps its dark parts after background removal. For an animated chat card, capture two moments and confirm the scene actually painted and changed, because a card whose animation never renders still looks finished in code. Animated icons and selector images must move smoothly at display size, not jitter in place, freeze on one frame or move only for some options, compared against the reference motion they copy.
+
+- Derive the motion physically before you generate or accept it, and verify the derivation in extracted frames. Write down the subject direction, the background direction opposite it and the camera position, then extract frames at the start, middle and end and confirm the background moves against the subject, the loop seam shows no break, and blinks are present with a duration that fits the scene. An animation whose scenery runs the wrong way or whose loop breaks reads as broken however clean each frame looks.
+
+- Verify character invariants on enlarged frames, including side and back views. Confirm no extra tail, limb or part the reference does not have, the face identity stays locked to the reference, ears and eyes stay intact, the body stays inside the frame, clothing and texture match the approved still, and between variants only the intended layer changed. A variant that changes the character while changing the weather fails both changes.
+
+- Clip weather and effect overlays to the surface they belong to. Confirm rain, snow or similar effects appear only on the window glass with mask edges flush to the glass boundary, never inside the room or vehicle interior, and check overlay position, scale and density at phone size against a reference image when one exists. An effect the viewer cannot feel, or one falling indoors, fails at the mask rather than at the effect.
+
+- Test each sound layer alone and combined before delivery. Confirm every layer is audible at its intended level, categories such as light rain, heavy rain and thunder are distinguishable from each other, no layer bleeds into a scene or weather state it does not belong to, intermittent sounds such as birdsong, insects and wind chimes sound intermittently rather than continuously, and timed events such as thunder arrive on their stated schedule with other layers ducking under them.
+
+- Exercise every audio control and confirm it changes its layer audibly. Turn background music and each effect off and on and listen for the change, because a mute or volume control that changes nothing on the audible layer is a broken control however correct its state looks.
 
 - Exercise leaving and returning. Start the audio and animation, leave the page or space, and confirm every sound stops instead of playing on in the background. Switch tabs or pages several times and confirm animated images keep moving after each switch and switching to a GIF does not freeze its frame.
 
 - Enter and exit fullscreen on the phone layout. Confirm fullscreen does not crash, a landscape video rotates or offers a rotate control, the promised exit gesture works, subtitles default to the language the user set without a manual switch, and any subtitle hint stays small or outside the video instead of covering it.
 
-- Test multi client flows with two independent clients or copies. Confirm a second player can join by room code from the other copy, the game can start at the minimum player count, and a host leaving or reconnecting does not silently end the room for everyone.
+- Test multi client flows with two independent clients or copies. Confirm a second player can join by room code from the other copy, the game can start at the minimum player count, and a host leaving or reconnecting does not silently end the room for everyone. Play at least two full rounds across the copies and confirm the shared fields stay identical on both sides, including names, avatars, money, positions and turn sequence, so an ended turn on one side is never still waiting on the other. Leave mid game and confirm a return entry appears in the lobby without a manual refresh, then clear stored state and confirm the return path still restores the seat or says plainly why it cannot. Re-entering the same room code must reclaim the seat, and leaving for good must clear the room and presence on the other client. Copies built separately must exchange one identical data format for every shared field.
+
+- Exercise the automated custody path end to end. When an AI or system actor takes over a seat, it must emit the same visible cards and events a human turn emits, confirmed on the other client, because a custody turn that settles silently looks like nothing happened.
+
+- Exercise the full membership lifecycle in both directions with two clients. Apply with the required fields filled and with them empty, confirm the captain side shows the application with a visible notice, accept it and confirm the member side leaves the applying state and shows joined, including after leaving and re-entering. Cancel an application and confirm it disappears on the captain side, leave a team and confirm the member disappears on the captain side, and tap apply repeatedly to confirm exactly one application per person reaches the shared store. A lifecycle verified from one side only hides every failure the other side sees.
+
+- Verify invite and room codes against their specification on both copies. Confirm the code format and length match, the entry control accepts the code at phone width, and the lobby keeps usable room for the roster and the code entry together. A code one copy issues and the other copy rejects is a failed join however correct each copy looks alone.
+
+- Map every completion panel item to a named feature in the specification before you trust the panel. List the user facing features and options the specification promises, including secondary options such as handing control to an AI or returning to a room, and confirm each one has a panel item measured from the live surface. A feature with no panel item is a panel defect, and a panel that passes while a promised option is missing has verified nothing about that option.
+
+- Compare an edited image or asset against its reference at real display size before you claim the edit. Confirm the background is actually removed, the angle or shape actually changed and the detail the user named is actually present. An edit reported from code or from a thumbnail can leave the visible asset unchanged.
 
 - Verify a delivered video or audio file by its tracks, not by a successful render. Probe or listen to the final file and confirm each expected voice and music segment is present, any segment the user supplied as the main point is intact and uncut, and the duration matches the expectation you stated.
+
+- Verify a downloaded or generated file exists where the user can reach it before you say it is ready. List the destination folder, confirm each expected file by name and size, and probe media files there. A download complete notice, a generation success message or a file in a folder only you can see is not delivery, and reporting files the user then cannot find on phone or computer fails the handoff.
 
 - Give an interim file or a plain time estimate when a media render runs long. Repeated merging updates with no file and no time leave the user waiting blind, and a silent file delivered after a long wait fails twice.
 
 ## Verify scheduled and background actions
 
-- Run a new or changed schedule, keepalive or background action once for real and read its run result before you call it set. A created schedule proves nothing about whether the action accepts its arguments or finishes.
-
-- Derive required arguments from the action schema at call time and supply every one. Compute date arguments such as today at runtime in the user's timezone instead of omitting them or hardcoding a stale date.
-
-- Stop a repeating identical failure instead of letting it fire on schedule. When the same error repeats, repair the cause or disable the job, then report how many runs failed and what changed.
-
-- Split a heavy background job into small single purpose jobs and size each run to finish well inside the worker time limit. Measure the per item time, checkpoint progress as items complete, and resume from the checkpoint so a terminated run continues instead of restarting or losing its place. A job that ends mid run with no result is a failed delivery, not a partial success.
-
-- Verify committed effects before retrying a run whose outcome is uncertain. Read back the rows, files or counts the run may have written, and make inserts idempotent so a retry neither duplicates records nor fails on a conflict.
-
-- Treat a worker report that the work is not finished as not done. Read the remaining queue count and finish or reschedule the remainder before you report completion.
+- Run the full scheduled action checks in `references/scheduled-actions.md` whenever the work creates, changes or relies on a schedule, keepalive or background action. Open it with `muse.read` before reporting anything set. It holds the real run read back, exact invocation path, argument contract, run history audit, identical failure disable, paired audit for direct action schedules, delivery report audit list, consent, invocation economy, interrupted run progress and resume, sign in session checks, staggering, rate limit, job sizing, resumable transfers and watchdog checks, and a skipped check there is a failed delivery.
 
 ## Publish a public mirror
 
 - Scan the mirror before the first share for the user's name and identifiers, third party account handles and captions, and external social links. Publish only after the scan returns zero hits, and say the scan result when you report the publish.
+
+- Seed demonstration data for screenshots that leave the user's hands, and scan each screenshot before it goes out. A shareable screenshot shows demo records rather than the user's real schedules, accounts or totals, so no masking is needed and no real identifier rides along. Copy promoting a shareable artifact carries its access or blueprint link.
+
+- Inventory a shareable screenshot set before sending it. List the intended images by section and order, confirm each one is distinct, shows the page its slot names and still contains every chart that page carries, and recheck the whole set after any regeneration, because a redo can drop a chart or swap in a neighbouring page while fixing one image.
+
+- Keep demonstration proportions plausible and crops clean. Demo shares and totals stay near the measured real proportions instead of an alarming invented split, phone status bars are cropped out without cutting into headings.
+
+- Redact by measurement, never by eyeballing a block over text. Measure the actual glyph bounds of every name or identifier to hide, including faded background rows, names inside body text and the avatar beside the name, and extend the mask past those bounds on every side. Start a redo from the original image instead of patching the last mask, then inspect each masked spot enlarged before sending, because a mask sitting slightly low leaves the tops of the characters readable and five patched versions still leak the name.
 
 - Edit only the mirror when the task is about the mirror. Read back the original after the edit and confirm it is unchanged before you report.
 
@@ -155,9 +209,21 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Report each store separately when more than one is involved, such as the internal count, the exported file count and the public link sync time you saw on the public link itself.
 
-- Name the exact surface you verified for every claim, such as the live build version, the file revision you re-read, the schedule run that consumed a setting, the tap capture you took, the transition frames you inspected, the tracks you probed, the leave and return test you ran, the scheduled run result you read, the link target you opened or the first screen numbers you measured. A claim without a named verified surface is not ready to report, and a resting screenshot does not support a claim about a tap, an animation or a soundtrack.
+- Name the exact surface you verified for every claim, such as the live build version, the file revision you re-read, the tap capture you took, the frames you inspected, the tracks you probed, the scheduled run result you read, the link target you opened, the measured times and counts, or the schedule audit list you produced. A claim without a named verified surface is not ready to report, and a resting screenshot does not support a claim about a tap, an animation or a soundtrack.
+
+- Report an update with its evidence attached. Name the fingerprint or version applied as the local and pushed values you compared, each changed part with its old and new hash, the verification artifacts collected and the surface where the fixed defect was re-checked. A completion report without those items leaves the user unable to tell an applied update from a claimed one.
+
+- Emit the report for every specification publish or update in the same turn, unprompted. Name the specification, its new fingerprint, what changed and the verification result, in the channel the user reads for that work. A publish the user has to ask about, or discovers days later, is an unreported delivery however correct the sync was.
+
+- Send each stream report to the channel designated for that stream. When the user has given a stream its own chat or channel, deliver its cards and detail there and keep other channels to the agreed one line, because a correct report in the wrong channel buries the channel the user actually reads.
+
+- Gate every work report on its itemised breakdown: plain names, never internal identifiers, lines summing to the total, long detail collapsed by default. No breakdown means the work cannot close and no update copy may run. The rule and each number's source method must live in the handed specification, verified by searching its text.
+
+- Check the sent surface for format regressions. A plain text post where automated cards were established is a defect to repost as a card, not a completed notification.
 
 - Name anything still unconfirmed, such as a check that only the user's phone can settle, and ask for that check instead of presenting the work as fully done.
+
+- Present every pending decision and every phone confirmation as tappable options the user can answer in one tap, placed below and outside any display card. A text list of decisions the user must type answers to is a failed report format, and an unanswered decision stays listed until it is handled.
 
 - Say queued, running or landed in plain words after any overload or failed build, and repost the corrected version for the user to see instead of only saying it is fixed.
 
@@ -175,14 +241,26 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Pair this check with the webapp testing skill when a local page needs scripted browser tests and screenshots before it ships.
 
+- Pair the motion checks with the relative motion and frame sampling skills the catalog holds when a scene moves. Derive direction with the motion method, sample key poses with the frame method, then verify the delivered frames against both.
+
+- Pair the membership lifecycle checks with the cross copy multiplayer sync skill when two copies share state, and the screenshot template checks with the blueprint self verification skill when a specification is handed over.
+
 - Keep a short before and after snapshot of counts and newest items for recurring jobs, so each run can prove what it added.
 
-## 版本指紋與更新檢查
+## 版本指紋
 
-- 計算指紋時對本檔全文取 SHA-256，把版本行指紋欄位視為佔位字串 `________`，再取前 8 碼。任何讀者照同樣算法重算即可驗證手上的副本是不是最新版，不需要問作者。
+- 版本指紋是本檔全文取 SHA-256、把版本行指紋欄位視為佔位字串 `________` 後的前 8 碼。更新檢查的完整流程見參考檔，判定更新時先開啟它。
 
-- 判定更新前先用 GitHub API 取本技能路徑的最新 commit SHA（`https://api.github.com/repos/<owner>/<repo>/commits?path=<技能路徑>/SKILL.md&per_page=1`），再抓 commit 固定連結原文（`https://raw.githubusercontent.com/<owner>/<repo>/<SHA>/<技能路徑>/SKILL.md`）。不要只抓 main 的 raw 就判定，因為 CDN 快取可能回舊版，把有新版誤判成完全相同。API 不通時才退用加時間戳參數的 main raw，連續抓兩次且兩次指紋一致才可判定。兩次不一致就標檢查未完成並稍後重抓，不能因此宣稱已是最新。
+- 參考檔是本技能的一部分，指紋只涵蓋本檔。檢查或套用副本時，把下面列出的參考檔一併抓取核對，缺任何一個都視同副本不完整。
 
-- 回報更新檢查時貼出證據：抓到文字裡的版本行原文、兩個指紋值（手上副本的指紋和這次抓到的指紋）、取檔用的 commit SHA。退用 main raw 時改附兩次抓取時間戳與兩次指紋。只說已是最新或完全相同而沒貼證據，視同未檢查，必須重做。日期不是判定依據，指紋才是。
+## Reference files
 
-- 指紋不同時列出章節差異並逐項套用，保留使用者本地改動。本地已進化的「·改」版以本地版為準，只合併新規則並在改進紀錄註明合併了什麼。套用後更新版本行並重算指紋，附上舊指紋、新指紋與差異清單作為證據。缺證據視同未完成。
+- `references/updates-and-handoffs.md`：更新與交接建置的完整檢查（技能新鮮度、build read test、證據門檻、素材與問卷、截圖範本、語言等同、面板假通過與假失敗、排程雙向驗證、先發布後測試、移除清單、接收端同步路徑與通知位置確認、派工給連結不丟問卷、學技能前先學安全）。套用更新、發布規格或把建置交給別人之前，用 `muse.read` 開啟。
+
+- `references/entry-points-and-layout.md`：入口與版面的完整檢查（分頁與按鈕覆蓋、手機寬度與短高度、捲動提示、觸控拖曳抽屜、導覽可見性、彈窗位置、載入狀態、連結、篩選控制、重複入口、欄位對齊、批次依請求分組、完成度面板可發現性、貼上與點按範圍、返回捲動位置、多來源清單去重、改版後全畫面複查、複刻與原卡一致、篩選順序與標籤長度、選擇器改高後滑動、場景成員全員可見）。交付任何有介面的成果之前，用 `muse.read` 開啟。
+
+- `references/scheduled-actions.md`：排程與背景工作的完整檢查（真實運行讀回、確切觸發路徑、參數合約、運行紀錄稽核、相同失敗停用、直接排程的配對稽核、交付報告稽核清單、同意與背景核准實測、呼叫經濟、中斷進度與續跑、登入 session、錯開、限流、任務切分、續傳驗證、看門狗、相對日期提醒絕對化、巡邏未完成要改切分）。建立、修改或依賴任何排程之前，用 `muse.read` 開啟。
+
+- `references/metrics-and-classification.md`：指標與分類的完整檢查（成本口徑與單位、異常門檻下限與近零基線測試、分類在消費系統內端到端驗證、比率分母、特徵適用子群、標籤邊界樣本驗證、單位進位邊界、來源回傳順序與候選優先抓取、跨頁同名數字口徑一致、量測本身成本與間隔、數值來源表）。報告成本或用量總額、異常標記、分類或判定結果之前，用 `muse.read` 開啟。
+
+- `references/fingerprint-update-check.md`：版本指紋算法與更新檢查流程（用 GitHub API 取 commit、抓固定連結原文、回報證據、套用差異）。當需要驗證技能副本是否最新或套用新版時，用 `muse.read` 開啟。
