@@ -1,11 +1,11 @@
 ---
 name: verify_production_delivery
-description: "Use when 工作做完要交付或宣稱完成前，驗證真的在生產環境生效：空間、公開連結、檔案、更新套用、交給別人建置的規格與排程的實際狀態檢查——完整性、篩選、入口、手機版面與短高度、按下與動畫狀態、點按回應時間、動畫與卡片時序、媒體音軌、跨副本同步、排程運行紀錄與稽核強制進交付報告、欄位覆蓋與正向對照、刪除不復活、欄位對齊與重複入口、問卷逐題讀回、公開連結實測、動態方向推導與抽幀驗證、截圖範本對照、語言條件等同、統計口徑一致、成本口徑與異常門檻、分類端到端驗證、跨副本申請生命週期、指紋多副本同步、技能新鮮度檢查、抓取順序與候選優先、貼上與點按範圍、示範截圖組完整性、量測式打碼、改版後全畫面複查、複刻卡與原卡一致。交付驗證、上線檢查、完成確認、更新有沒有真的套用、技能版本有沒有更新、分類判定對不對、異常門檻、抽屜滑不滑、已決定的不要再問、貼上不能用、截圖有重複、單位沒有進位、截圖打碼沒碼乾淨、單個字跑出來、通知卡跟原卡不一樣、篩選排序錯誤、圖示在抖、兩頁同名數字不一樣、通知卡還沒同步、字幕沒檢查全部、明細沒有、明細沒補完、光bar滑不動、公寓少人、人物變另一隻、量測太吃算力、1730沒提醒。"
+description: "Use when 工作做完要交付或宣稱完成前，驗證真的在生產環境生效：空間、公開連結、檔案、更新套用、交給別人建置的規格與排程的實際狀態檢查——完整性、篩選、入口、手機版面與短高度、按下與動畫狀態、點按回應時間、動畫與卡片時序、媒體音軌、跨副本同步、排程運行紀錄與稽核強制進交付報告、欄位覆蓋與正向對照、刪除不復活、欄位對齊與重複入口、問卷逐題讀回、公開連結實測、動態方向推導與抽幀驗證、截圖範本對照、語言條件等同、統計口徑一致、成本口徑與異常門檻、分類端到端驗證、跨副本申請生命週期、指紋多副本同步、技能新鮮度檢查、抓取順序與候選優先、貼上與點按範圍、示範截圖組完整性、量測式打碼、改版後全畫面複查、複刻卡與原卡一致。交付驗證、上線檢查、完成確認、更新有沒有真的套用、技能版本有沒有更新、分類判定對不對、異常門檻、抽屜滑不滑、已決定的不要再問、貼上不能用、截圖有重複、單位沒有進位、截圖打碼沒碼乾淨、單個字跑出來、通知卡跟原卡不一樣、篩選排序錯誤、圖示在抖、兩頁同名數字不一樣、通知卡還沒同步、字幕沒檢查全部、明細沒有、明細沒補完、光bar滑不動、公寓少人、人物變另一隻、量測太吃算力、1730沒提醒、流程圖先檢查、通知卡沒更新、點a跑到d、椅子一起呼吸、小人變巨人、排程沒跟著改、免費額度重置了、傳整包算力、vm不要留照片、沒日期沒卡片、今天回報又是0、空間是透過api還是直接連結。"
 ---
 
 # Verify Production Delivery
 
-> 技能版本：2026-12-24（全集稽核、明細門檻與同步順序版）｜版本指紋：`154ef8bf`（算法見文末「版本指紋」，更新檢查流程見參考檔）
+> 技能版本：2026-12-25（流程圖、座位回歸與媒體外存版）｜版本指紋：`be0a1585`（算法見文末「版本指紋」，更新檢查流程見參考檔）
 
 ## Define done before you build
 
@@ -31,6 +31,8 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - State the denominator before an audit or backfill and audit the whole named set, queueing every failing item. Report total, covered, queued and failed counts summing to the denominator, because a subset audit leaves most gaps undiscovered.
 
+- Draw the pipeline before you build or change one. Show source, processing and destination as a flowchart with each step's schedule and compute cost, and get the user's check before implementing. Verify each hop reads the nearest authoritative source, because a mirror syncing from a distant public copy while the source sits beside it lags and drops media the source already holds, and surfaces fed from one source must show the same items.
+
 - Treat a test run, a local preview and a successful background task as evidence about that environment only. None of them proves the production result changed.
 
 ## Verify the production state
@@ -44,6 +46,10 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 - Verify an inserted item in the destination store by its record id or exact title before you say it was added. A notification about an item, a successful fetch and a rising total are not proof the item is stored and rendered.
 
 - Carry the media location in the source record handed to a mirror, so it never searches again for a photo the source already located. Verify the item present with media on the mirror before announcing it in chat, and state the measured worst lag when a lag is unavoidable.
+
+- Audit storage footprint by category before media accumulates. When collected media belongs in remote storage, write it there directly, replace links only after the destination count and hash verify and the rendered link loads, then delete the local copy and re-measure free space. A patrol that keeps landing photos and video on the local disk grows without bound however correct each item is.
+
+- Answer an architecture route question in the first sentence in plain words. Name whether the surface reads a direct link, an API or a proxy, who can see the address or key, and what the sharing setting exposes, because circling the route leaves the user unable to judge the risk they asked about.
 
 - Treat each store as separate until you prove otherwise. The space preview, the internal database, an exported data file, a hosted copy and the public link can each hold a different state, so check every store your claim names.
 
@@ -75,7 +81,7 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Verify every statistics field shares the scope its label states. Recompute each field independently from the source records, confirm fields presented together use one scope such as the selected batch, keep cumulative totals in separately labeled fields, and test each field definition on edge values such as zero. A field computed on a different scope or a different condition than its neighbours reports a number no source supports.
 
-- Verify and report parallel work streams one at a time from their own sources. When several streams run together, finish one stream verification and report before assembling the next, and never carry a number, link or line from a neighbouring stream or field into a report.
+- Verify and report parallel work streams one at a time from their own sources. When several streams run together, finish one stream verification and report before assembling the next, and never carry a number, link or line from a neighbouring stream or field into a report. Run one main stream at a time and queue the rest by name, because parallel streams cross contaminate numbers, seats and decisions.
 
 - Recompute every number on a report card field by field from its source record before you send the card. Confirm each field holds its own value rather than a copied neighbour, the card carries exactly the link buttons its item type calls for with labels naming that type, waiting and next run information is present, and no account identifier the card should hide appears on it.
 
@@ -140,6 +146,8 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 - Retest the core interaction after resizing a selector or sheet, capped at the original height when adaptation would break sliding, snapping or tap to select. Verify by dragging at phone size, not layout alone.
 
 - Count every scene roster member on the rendered surface: none clipped or duplicated, scale and seat contact correct, every promised facing present, walking frames keeping the same character, and any notice board visible where the user looks.
+
+- Fix scene seats one at a time against a labelled seat map, with facing and anchor owned by the seat, confirmed seats snapshotted and diffed, taps landing on the named seat at once, and idle animation never moving furniture. Set 3D scale from a reference figure and capture both the zoomed out exterior and zoomed in cutaway. Detail in `references/entry-points-and-layout.md`.
 
 - Exercise the middle of each gesture, not only its end state. Confirm swipe paging follows the finger, the page indicator moves continuously instead of jumping, drag moves the item, and a lightbox closes by the gestures the design promises.
 
@@ -221,6 +229,8 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Check the sent surface for format regressions. A plain text post where automated cards were established is a defect to repost as a card, not a completed notification.
 
+- Send every reminder as a card showing its date. A plain line with no date and no card is a failed reminder format, and reconcile a daily work report that shows zero against the work actually done that day before reporting it, backfilling the same day rather than letting the zero stand.
+
 - Name anything still unconfirmed, such as a check that only the user's phone can settle, and ask for that check instead of presenting the work as fully done.
 
 - Present every pending decision and every phone confirmation as tappable options the user can answer in one tap, placed below and outside any display card. A text list of decisions the user must type answers to is a failed report format, and an unanswered decision stays listed until it is handled.
@@ -255,11 +265,11 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 ## Reference files
 
-- `references/updates-and-handoffs.md`：更新與交接建置的完整檢查（技能新鮮度、build read test、證據門檻、素材與問卷、截圖範本、語言等同、面板假通過與假失敗、排程雙向驗證、先發布後測試、移除清單、接收端同步路徑與通知位置確認、派工給連結不丟問卷、學技能前先學安全）。套用更新、發布規格或把建置交給別人之前，用 `muse.read` 開啟。
+- `references/updates-and-handoffs.md`：更新與交接建置的完整檢查（技能新鮮度、build read test、證據門檻、素材與問卷、截圖範本、語言等同、面板假通過與假失敗、排程雙向驗證、先發布後測試、移除清單、接收端同步路徑與通知位置確認、派工給連結不丟問卷、學技能前先學安全、大量資料進倉庫不傳整包、幫手能力先探一筆）。套用更新、發布規格或把建置交給別人之前，用 `muse.read` 開啟。
 
-- `references/entry-points-and-layout.md`：入口與版面的完整檢查（分頁與按鈕覆蓋、手機寬度與短高度、捲動提示、觸控拖曳抽屜、導覽可見性、彈窗位置、載入狀態、連結、篩選控制、重複入口、欄位對齊、批次依請求分組、完成度面板可發現性、貼上與點按範圍、返回捲動位置、多來源清單去重、改版後全畫面複查、複刻與原卡一致、篩選順序與標籤長度、選擇器改高後滑動、場景成員全員可見）。交付任何有介面的成果之前，用 `muse.read` 開啟。
+- `references/entry-points-and-layout.md`：入口與版面的完整檢查（分頁與按鈕覆蓋、手機寬度與短高度、捲動提示、觸控拖曳抽屜、導覽可見性、彈窗位置、載入狀態、連結、篩選控制、重複入口、欄位對齊、批次依請求分組、完成度面板可發現性、貼上與點按範圍、返回捲動位置、多來源清單去重、改版後全畫面複查、複刻與原卡一致、篩選順序與標籤長度、選擇器改高後滑動、場景成員全員可見、座位標籤地圖逐一修、3D 比例與縮放雙狀態）。交付任何有介面的成果之前，用 `muse.read` 開啟。
 
-- `references/scheduled-actions.md`：排程與背景工作的完整檢查（真實運行讀回、確切觸發路徑、參數合約、運行紀錄稽核、相同失敗停用、直接排程的配對稽核、交付報告稽核清單、同意與背景核准實測、呼叫經濟、中斷進度與續跑、登入 session、錯開、限流、任務切分、續傳驗證、看門狗、相對日期提醒絕對化、巡邏未完成要改切分）。建立、修改或依賴任何排程之前，用 `muse.read` 開啟。
+- `references/scheduled-actions.md`：排程與背景工作的完整檢查（真實運行讀回、確切觸發路徑、參數合約、運行紀錄稽核、相同失敗停用、直接排程的配對稽核、交付報告稽核清單、同意與背景核准實測、呼叫經濟、中斷進度與續跑、登入 session、錯開、限流、任務切分、續傳驗證、看門狗、相對日期提醒絕對化、巡邏未完成要改切分、路徑預檢與失效排程、設定連動排程、重置取樣校準、腳本巡邏雙跑對照、限流退避拉長、固定呼叫參數合約）。建立、修改或依賴任何排程之前，用 `muse.read` 開啟。
 
 - `references/metrics-and-classification.md`：指標與分類的完整檢查（成本口徑與單位、異常門檻下限與近零基線測試、分類在消費系統內端到端驗證、比率分母、特徵適用子群、標籤邊界樣本驗證、單位進位邊界、來源回傳順序與候選優先抓取、跨頁同名數字口徑一致、量測本身成本與間隔、數值來源表）。報告成本或用量總額、異常標記、分類或判定結果之前，用 `muse.read` 開啟。
 
