@@ -1,0 +1,186 @@
+<!-- 聊天室狀態卡定版範本（2026-12-26 定版）
+用法：把 {{...}} 換成當下查到的真實數字，存成 html 後用聊天卡片貼出，卡片下方外面加 /compact 與 /clear 兩個虛線選項按鈕。
+欄位：{{PERCENT}} 上文已用百分比（整數）；{{USED}} 已用詞元；{{REMAINING}} 還剩詞元；{{TO_TRIGGER}} 距自動壓縮詞元；{{COMPACTIONS}} 壓縮次數（clear 後重算）；{{RING_OFFSET}}=326.7*(1-已用/上限)；{{LEVEL}} 等級字；{{LEVEL_COLOR}}/{{LEVEL_TEXT_COLOR}} 等級標籤色；{{USED_LABEL_COLOR}} 已用詞元標籤色；{{ADVICE_CLASS}} ok/warn/clear/danger；{{ADVICE}} 建議文字。
+分級：<50% 正常（綠 #35d07f，標籤文字 #06351d，已用標籤高亮綠 #4ade80，advice ok）；50-64% 注意（黃，advice warn）；65-77% 該壓縮了（橘，建議 /compact，advice clear）；>=78% 接近自動壓縮（紅，建議 /clear，advice danger）。已用詞元標籤色跟等級色同步變；距自動壓縮標籤固定橘 #ff8c42，跟圓環橘刻度同色。
+硬規則：外層 .flow 背景透明＋clip-path:inset(0 round 27px) 圓角裁切，四角不得有深色銳角；.flow 不可加 overflow:hidden（會讓卡片高度量測變短、底部被切）。圓環底軌 rgba(255,255,255,.30)，12 點鐘白刻度＝0% 起點，橘刻度＝78% 自動壓縮線。
+-->
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聊天室狀態卡</title>
+<style>
+  html,body{overflow-x:hidden;background:transparent}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent!important}
+  body{margin:0;padding:30px 16px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:transparent;color:#eef4ff;overflow-x:hidden}
+  /* 版 B：動態-013 極光流動（背景光帶真的流）+ 動態-001 粒子重力場（canvas 星點粒子緩落）
+     進度改環形光環＋底部波形光帶，不用直條。卡面只留等級標籤、百分比、已用、還剩、距壓縮、壓縮次數、建議；無次數警告列，分級規則不寫卡面。 */
+  .card{position:relative;max-width:560px;margin:0 auto;border-radius:24px;padding:18px 16px;overflow:hidden;color:#fff;
+    clip-path:inset(0 round 24px);transform:translateZ(0);isolation:isolate;
+    background:linear-gradient(165deg,#131332,#1b1040 52%,#0c2438);box-shadow:0 14px 36px rgba(20,16,64,.45)}
+  .aurora{position:absolute;inset:-35% -15% auto -15%;height:80%;pointer-events:none;filter:blur(16px);opacity:.85;
+    background:linear-gradient(100deg,transparent 4%,rgba(26,191,158,.60) 28%,rgba(122,92,255,.50) 52%,rgba(242,107,158,.40) 76%,transparent 96%);
+    transform:rotate(-7deg);}
+  .aurora.b{inset:auto -20% -45% -20%;height:65%;opacity:.5;background:linear-gradient(95deg,transparent 8%,rgba(56,189,248,.45) 38%,rgba(26,191,158,.40) 66%,transparent 94%)}
+  @keyframes sway{from{transform:rotate(-7deg) translateX(-16px)}to{transform:rotate(-3deg) translateX(16px)}}
+  #stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:24px;clip-path:inset(0 round 24px)}
+  .inner{position:relative;z-index:1}
+  .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .title{font-size:18px;font-weight:800;line-height:1.3;min-width:0}
+  .sub{font-size:12px;color:#c9d4ff;margin-top:3px;line-height:1.45}
+  .tag{flex:0 0 auto;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;background:#35d07f;color:#06351d;line-height:1.35}
+  .main{display:flex;gap:14px;margin-top:14px;align-items:center}
+  .ringwrap{flex:0 0 auto;position:relative;width:clamp(118px,36vw,152px);aspect-ratio:1}
+  .ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring-bg{fill:none;stroke:rgba(255,255,255,.30);stroke-width:11}
+  .ring-fg{fill:none;stroke:url(#ringgrad);stroke-width:11;stroke-linecap:round;
+    stroke-dasharray:326.7;stroke-dashoffset:{{RING_OFFSET}};filter:drop-shadow(0 0 7px rgba(53,208,127,.85));
+}
+  @keyframes ringpulse{0%,100%{filter:drop-shadow(0 0 5px rgba(53,208,127,.65))}50%{filter:drop-shadow(0 0 11px rgba(53,208,127,1))}}
+  .ring-tick{stroke:#ff8c42;stroke-width:4;stroke-linecap:round}
+  .ring-start{stroke:#fff;stroke-width:2;stroke-linecap:round;opacity:.92}
+  .ringnum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .ringnum .n{font-size:clamp(30px,9vw,40px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+  .ringnum .k{font-size:11.5px;color:#c9d4ff;margin-top:4px;line-height:1.2}
+  .ringnum .cap{font-size:10px;color:rgba(201,212,255,.55);margin-top:2px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .side{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:9px}
+  .stat{min-width:0}
+  .stat .v{font-size:clamp(16px,5vw,21px);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .stat .k{font-size:11.5px;color:#aebcf5;margin-top:1px}
+  .stat .hist{display:block;font-size:11px;font-weight:600;color:#93a5e8;margin-top:1px}
+  .advice{margin-top:12px;border:1px solid;border-radius:12px;padding:11px 12px;font-size:14px;line-height:1.55}
+  .advice.ok{background:rgba(53,208,127,.14);border-color:rgba(120,240,170,.65);color:#d8ffe9}
+  .advice.warn{background:rgba(245,200,60,.14);border-color:rgba(250,215,110,.65);color:#fff3c9}
+  .advice.clear{background:rgba(255,140,66,.15);border-color:rgba(255,170,100,.7);color:#ffe3cd}
+  .advice.danger{background:rgba(255,80,80,.16);border-color:rgba(255,130,130,.75);color:#ffd9d9}
+  /* 介面-011 流光邊框 + 動態-017 霓虹光暈：粉霓虹管+青光段2.8秒繞，照版A參數 */
+  .flow{position:relative;max-width:560px;margin:0 auto;border-radius:27px;padding:3px;background:transparent;clip-path:inset(0 round 27px)}
+  #neon{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);pointer-events:none;z-index:3}
+  .flow .card{max-width:none}
+  @media (prefers-reduced-motion:reduce){.aurora,.ring-fg{animation:none}}
+</style>
+</head>
+<body>
+<div class="flow"><div class="card">
+  <div class="aurora"></div>
+  <div class="aurora b"></div>
+  <canvas id="stars"></canvas>
+  <div class="inner">
+    <div class="head">
+      <div style="min-width:0">
+        <div class="title">聊天室狀態</div>
+      </div>
+      <span class="tag" style="background:{{LEVEL_COLOR}};color:{{LEVEL_TEXT_COLOR}}">{{LEVEL}}</span>
+    </div>
+    <div class="main">
+      <div class="ringwrap">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringgrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1abf9e"/><stop offset=".55" stop-color="#35d07f"/><stop offset="1" stop-color="#a3e635"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="ring-fg" cx="60" cy="60" r="52"/>
+          <!-- 橘刻度＝自動壓縮線 78%：視覺自頂端順時針 280.8°（約9點鐘略上）；svg已CSS rotate(-90deg)，內部補償 rotate(10.8) -->
+          <line class="ring-tick" x1="60" y1="2" x2="60" y2="14" transform="rotate(10.8 60 60)"/>
+          <!-- 白刻度＝0% 起點，視覺 12 點鐘；svg CSS rotate(-90deg)，內部補償 rotate(90) -->
+          <line class="ring-start" x1="60" y1="1" x2="60" y2="15" transform="rotate(90 60 60)"/>
+        </svg>
+        <div class="ringnum"><div class="n">{{PERCENT}}%</div><div class="k">上文已用</div><div class="cap">/ 350K</div></div>
+      </div>
+      <div class="side">
+        <div class="stat"><div class="v">{{USED}}</div><!-- 已用詞元標籤色跟圓環等級色同步：正常 #4ade80（高亮綠，比圓環再亮一階）／注意黃／該壓縮橘／接近自動壓縮紅 --><div class="k" style="color:{{USED_LABEL_COLOR}};font-weight:700">已用詞元</div></div>
+        <div class="stat"><div class="v">{{REMAINING}}</div><div class="k">還剩詞元</div></div>
+        <div class="stat"><div class="v">{{TO_TRIGGER}}</div><div class="k" style="color:#ff8c42;font-weight:700">距自動壓縮</div></div>
+        <div class="stat"><div class="v">{{COMPACTIONS}} 次</div><div class="k">壓縮次數</div></div>
+      </div>
+    </div>
+    <div class="advice {{ADVICE_CLASS}}">{{ADVICE}}</div>
+  </div>
+</div><canvas id="neon" aria-hidden="true"></canvas></div>
+<script>
+(function(){
+  // 動態-001 粒子重力場：星點粒子緩落＋微漂，離屏自動停
+  var c=document.getElementById('stars'),x=c.getContext('2d'),W,H,ps=[],run=true;
+  function size(){var r=c.parentElement.getBoundingClientRect();W=c.width=r.width;H=c.height=r.height;}
+  function seed(){ps=[];for(var i=0;i<70;i++)ps.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,s:Math.random()*.35+.08,ph:Math.random()*6.28});}
+  size();seed();addEventListener('resize',function(){size();seed();});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){run=e[0].isIntersecting;if(run)requestAnimationFrame(tick);}).observe(c);
+  var t=0;
+  function tick(){if(!run)return;t+=.016;x.clearRect(0,0,W,H);
+    for(var i=0;i<ps.length;i++){var p=ps[i];p.y+=p.s;p.x+=Math.sin(t+p.ph)*.12;
+      if(p.y>H+3){p.y=-3;p.x=Math.random()*W;}
+      x.globalAlpha=.45+.4*Math.sin(t*2+p.ph);x.fillStyle='#e6f4ff';
+      x.beginPath();x.arc(p.x,p.y,p.r,0,6.29);x.fill();}
+    x.globalAlpha=1;requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+  var cv=document.getElementById('neon'), gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:false});
+  if(!gl) return;
+  var vs='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  var fs=[
+   'precision highp float;',
+   'uniform vec2 R;uniform vec2 C;uniform vec2 H;uniform float T;',
+   'float sdRB(vec2 p,vec2 b,float r){vec2 q=abs(p)-(b-r);return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}',
+   'float hash(float n){return fract(sin(n)*43758.5453);}',
+   'void main(){',
+   ' vec2 p=gl_FragCoord.xy-C;',
+   ' float d=abs(sdRB(p,H,25.5));',
+   ' float dn=d/R.y;',
+   ' float flick=0.94+0.06*hash(floor(T*24.));',
+   ' flick*=1.0-0.35*step(0.985,hash(floor(T*7.)+13.));',
+   ' vec3 pink=vec3(0.949,0.420,0.620);',
+   ' vec3 cyan=vec3(0.10,0.85,0.95);',
+   ' float fade=1.0-smoothstep(4.0,19.0,d);',
+   ' vec3 col=pink*(0.012/(dn+0.012))*flick*fade;',
+   ' col+=pink*(1.0-smoothstep(1.2,3.2,d))*1.1*flick;',
+   ' col+=vec3(1.,0.92,0.96)*(1.0-smoothstep(0.4,1.6,d))*flick;',
+   ' float ang=atan(p.y,p.x);',
+   ' float cen=1.5708-T*6.28318/2.8;',
+   ' float dif=atan(sin(ang-cen),cos(ang-cen));',
+   ' float seg=exp(-dif*dif/(2.*0.42*0.42));',
+   ' col+=cyan*(0.010/(dn+0.010))*seg*1.4*fade;',
+   ' col+=cyan*(1.0-smoothstep(1.0,3.6,d))*seg*1.3;',
+   ' col+=vec3(0.9,1.,1.)*(1.0-smoothstep(0.4,1.8,d))*seg;',
+   ' float a=clamp(max(col.r,max(col.g,col.b)),0.,1.);',
+   ' gl_FragColor=vec4(min(col,vec3(1.)),a);',
+   '}'].join('\n');
+  function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}
+  var pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));
+  gl.linkProgram(pr);gl.useProgram(pr);
+  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  var uR=gl.getUniformLocation(pr,'R'),uC=gl.getUniformLocation(pr,'C'),
+      uH=gl.getUniformLocation(pr,'H'),uT=gl.getUniformLocation(pr,'T');
+  var flow=cv.parentElement;
+  function size(){
+    var dpr=Math.min(window.devicePixelRatio||1,1.25);
+    var r=cv.getBoundingClientRect();
+    cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
+    gl.viewport(0,0,cv.width,cv.height);
+    var fr=flow.getBoundingClientRect();
+    gl.uniform2f(uR,cv.width,cv.height);
+    gl.uniform2f(uC,cv.width/2,cv.height/2);
+    gl.uniform2f(uH,(fr.width/2-1.5)*dpr,(fr.height/2-1.5)*dpr);
+  }
+  size();window.addEventListener('resize',size);
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var t0=performance.now(),running=true;
+  new IntersectionObserver(function(e){running=e[0].isIntersecting;if(running&&!reduce)requestAnimationFrame(frame);}).observe(flow);
+  function frame(now){
+    gl.uniform1f(uT,(now-t0)/1000);
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    if(running&&!reduce)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
