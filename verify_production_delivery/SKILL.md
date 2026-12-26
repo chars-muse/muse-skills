@@ -1,11 +1,11 @@
 ---
 name: verify_production_delivery
-description: "Use when 工作做完要交付或宣稱完成前，驗證真的在生產環境生效：空間、公開連結、檔案、更新套用、交給別人建置的規格與排程的實際狀態檢查——完整性、篩選、入口、手機版面與短高度、按下與動畫狀態、點按回應時間、動畫與卡片時序、媒體音軌、跨副本同步、排程運行紀錄與稽核強制進交付報告、欄位覆蓋與正向對照、刪除不復活、欄位對齊與重複入口、問卷逐題讀回、公開連結實測、動態方向推導與抽幀驗證、截圖範本對照、語言條件等同、統計口徑一致、成本口徑與異常門檻、分類端到端驗證、跨副本申請生命週期、指紋多副本同步、技能新鮮度檢查、抓取順序與候選優先、貼上與點按範圍、示範截圖組完整性、量測式打碼、改版後全畫面複查、複刻卡與原卡一致。交付驗證、上線檢查、完成確認、更新有沒有真的套用、技能版本有沒有更新、分類判定對不對、異常門檻、抽屜滑不滑、已決定的不要再問、貼上不能用、截圖有重複、單位沒有進位、截圖打碼沒碼乾淨、單個字跑出來、通知卡跟原卡不一樣、篩選排序錯誤、圖示在抖、兩頁同名數字不一樣、通知卡還沒同步、字幕沒檢查全部、明細沒有、明細沒補完、光bar滑不動、公寓少人、人物變另一隻、量測太吃算力、1730沒提醒、流程圖先檢查、通知卡沒更新、點a跑到d、椅子一起呼吸、小人變巨人、排程沒跟著改、免費額度重置了、傳整包算力、vm不要留照片、沒日期沒卡片、今天回報又是0、空間是透過api還是直接連結。"
+description: "Use when 工作做完要交付或宣稱完成前，驗證真的在生產環境生效：空間、公開連結、檔案、更新套用、交給別人建置的規格與排程的實際狀態檢查——完整性、篩選、入口、手機版面與短高度、按下與動畫狀態、點按回應時間、動畫與卡片時序、媒體音軌、跨副本同步、排程運行紀錄與稽核強制進交付報告、欄位覆蓋與正向對照、刪除不復活、欄位對齊與重複入口、問卷逐題讀回、公開連結實測、動態方向推導與抽幀驗證、截圖範本對照、語言條件等同、統計口徑一致、成本口徑與異常門檻、分類端到端驗證、跨副本申請生命週期、指紋多副本同步、技能新鮮度檢查、抓取順序與候選優先、貼上與點按範圍、示範截圖組完整性、量測式打碼、改版後全畫面複查、複刻卡與原卡一致。交付驗證、上線檢查、完成確認、更新有沒有真的套用、技能版本有沒有更新、分類判定對不對、異常門檻、抽屜滑不滑、已決定的不要再問、貼上不能用、截圖有重複、單位沒有進位、截圖打碼沒碼乾淨、單個字跑出來、通知卡跟原卡不一樣、篩選排序錯誤、圖示在抖、兩頁同名數字不一樣、通知卡還沒同步、字幕沒檢查全部、明細沒有、明細沒補完、光bar滑不動、公寓少人、人物變另一隻、量測太吃算力、1730沒提醒、流程圖先檢查、通知卡沒更新、點a跑到d、椅子一起呼吸、小人變巨人、排程沒跟著改、免費額度重置了、傳整包算力、vm不要留照片、沒日期沒卡片、今天回報又是0、空間是透過api還是直接連結、說在查卻沒交辦、主聊天死機、確認卡過期、限流中是假的、數字要程式跑、空屋貼傢俱、邊緣模糊、坐姿懸空、點留言板跑到別層、沒說話不用字幕、字幕語言錯、字跑出底色框、新舊不明顯、這是卡片不是圖、箭頭太細、技巧不是素材、分類名稱不對、檔案不知道做好沒。"
 ---
 
 # Verify Production Delivery
 
-> 技能版本：2026-12-25（流程圖、座位回歸與媒體外存版）｜版本指紋：`be0a1585`（算法見文末「版本指紋」，更新檢查流程見參考檔）
+> 技能版本：2026-12-26（交辦證據、程式數字與傢俱原圖版）｜版本指紋：`9bf55360`（算法見文末「版本指紋」，更新檢查流程見參考檔）
 
 ## Define done before you build
 
@@ -49,6 +49,8 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Audit storage footprint by category before media accumulates. When collected media belongs in remote storage, write it there directly, replace links only after the destination count and hash verify and the rendered link loads, then delete the local copy and re-measure free space. A patrol that keeps landing photos and video on the local disk grows without bound however correct each item is.
 
+- Close the file lifecycle on every delivery. Mark intermediates and finished outputs so their state is readable from name or location, delete superseded screenshots, card shots and processed media once the destination verifies, and audit the workspace by category on a cadence, because unlabelled finished and unfinished files accumulate until nobody can tell which are safe to delete and the disk fills.
+
 - Answer an architecture route question in the first sentence in plain words. Name whether the surface reads a direct link, an API or a proxy, who can see the address or key, and what the sharing setting exposes, because circling the route leaves the user unable to judge the risk they asked about.
 
 - Treat each store as separate until you prove otherwise. The space preview, the internal database, an exported data file, a hosted copy and the public link can each hold a different state, so check every store your claim names.
@@ -71,11 +73,15 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Run one positive control through the exact ingestion path before you trust its output. Pick an entity whose value is already known and confirm the pipeline returns that value, because a scan that returns hundreds of empty locations while a known case also comes back empty used the wrong source or tool.
 
+- Derive every displayed status and number by program from its live source at open or refresh time, never from a value the assistant typed or cached earlier. A rate limit banner, connector state or count the assistant maintains by hand goes stale while looking authoritative, so wire the surface to detect its own state, verify it flips when the source flips, and audit sibling surfaces for the same hand maintained pattern in the same pass.
+
 - Recompute reported counters from their source records on a schedule and before any report that cites them. Accumulated counters drift from the records they count, so reconcile usage, improvement and similar totals against the underlying log, exclude version markers, fingerprint only patches and batch metadata changes, classify batch fixes and trigger fixes as corrections, and count as an improvement only a verified error found through actual use and then fixed. Report the reconciled value and the source you recomputed it from.
 
 - Verify a deletion stays deleted across the next sync, backfill or reimport. Delete one item, run the ingestion path that could bring it back, and confirm the item stays gone, with a tombstone or exclusion record the ingestion checks before inserting. A deleted item that reappears after the next run was never deleted from the pipeline, only from the screen.
 
 - Verify category and filter semantics against their stated definition with edge cases. A category named not X must include everything except X, including unknown and unshared values, unless the definition says otherwise in plain words. Test one record from each edge, unknown, unshared and clearly inside X, and confirm each lands where the definition puts it.
+
+- Classify catalogue items by what they are for, and verify the batch name, category labels and examples match that use. A reusable material, a technique explanation and an interface example are different kinds: an item whose label promises one kind while its content is another fails however good the content is, and each kind needs an example of its own kind or the user cannot judge it.
 
 - Name counts and tags in words a first time reader understands and give every tag a one line explanation. Document each tag detection method in the specification, because a label the user has to ask about and a method the specification never recorded both fail at handoff.
 
@@ -149,6 +155,8 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Fix scene seats one at a time against a labelled seat map, with facing and anchor owned by the seat, confirmed seats snapshotted and diffed, taps landing on the named seat at once, and idle animation never moving furniture. Set 3D scale from a reference figure and capture both the zoomed out exterior and zoomed in cutaway. Detail in `references/entry-points-and-layout.md`.
 
+- Furnish a scene from the furnished original and cut out only interactive pieces with sharp, unblurred edges, checking each piece one at a time for seat contact, layer order, interaction destination and tap target. Detail in `references/entry-points-and-layout.md`.
+
 - Exercise the middle of each gesture, not only its end state. Confirm swipe paging follows the finger, the page indicator moves continuously instead of jumping, drag moves the item, and a lightbox closes by the gestures the design promises.
 
 - Play every animation in motion at its real display size and inspect frames during transitions such as a jump, a swing or a cast. A clean contact sheet does not prove clean motion, so confirm the figure stays whole, keeps one scale across frames and rows, and keeps its dark parts after background removal. For an animated chat card, capture two moments and confirm the scene actually painted and changed, because a card whose animation never renders still looks finished in code. Animated icons and selector images must move smoothly at display size, not jitter in place, freeze on one frame or move only for some options, compared against the reference motion they copy.
@@ -159,27 +167,17 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Clip weather and effect overlays to the surface they belong to. Confirm rain, snow or similar effects appear only on the window glass with mask edges flush to the glass boundary, never inside the room or vehicle interior, and check overlay position, scale and density at phone size against a reference image when one exists. An effect the viewer cannot feel, or one falling indoors, fails at the mask rather than at the effect.
 
-- Test each sound layer alone and combined before delivery. Confirm every layer is audible at its intended level, categories such as light rain, heavy rain and thunder are distinguishable from each other, no layer bleeds into a scene or weather state it does not belong to, intermittent sounds such as birdsong, insects and wind chimes sound intermittently rather than continuously, and timed events such as thunder arrive on their stated schedule with other layers ducking under them.
-
-- Exercise every audio control and confirm it changes its layer audibly. Turn background music and each effect off and on and listen for the change, because a mute or volume control that changes nothing on the audible layer is a broken control however correct its state looks.
+- Run the full sound, fullscreen and multi client checks in `references/interactive-motion-media.md` whenever the work has sound layers, fullscreen playback, room codes, shared state across copies or a membership lifecycle. Open it with `muse.read` before delivery. It holds sound layer separation and controls, fullscreen rotation and subtitle defaults, two client join and shared field checks, automated custody cards, membership lifecycle in both directions and invite code checks, and a skipped check there is a failed delivery.
 
 - Exercise leaving and returning. Start the audio and animation, leave the page or space, and confirm every sound stops instead of playing on in the background. Switch tabs or pages several times and confirm animated images keep moving after each switch and switching to a GIF does not freeze its frame.
-
-- Enter and exit fullscreen on the phone layout. Confirm fullscreen does not crash, a landscape video rotates or offers a rotate control, the promised exit gesture works, subtitles default to the language the user set without a manual switch, and any subtitle hint stays small or outside the video instead of covering it.
-
-- Test multi client flows with two independent clients or copies. Confirm a second player can join by room code from the other copy, the game can start at the minimum player count, and a host leaving or reconnecting does not silently end the room for everyone. Play at least two full rounds across the copies and confirm the shared fields stay identical on both sides, including names, avatars, money, positions and turn sequence, so an ended turn on one side is never still waiting on the other. Leave mid game and confirm a return entry appears in the lobby without a manual refresh, then clear stored state and confirm the return path still restores the seat or says plainly why it cannot. Re-entering the same room code must reclaim the seat, and leaving for good must clear the room and presence on the other client. Copies built separately must exchange one identical data format for every shared field.
-
-- Exercise the automated custody path end to end. When an AI or system actor takes over a seat, it must emit the same visible cards and events a human turn emits, confirmed on the other client, because a custody turn that settles silently looks like nothing happened.
-
-- Exercise the full membership lifecycle in both directions with two clients. Apply with the required fields filled and with them empty, confirm the captain side shows the application with a visible notice, accept it and confirm the member side leaves the applying state and shows joined, including after leaving and re-entering. Cancel an application and confirm it disappears on the captain side, leave a team and confirm the member disappears on the captain side, and tap apply repeatedly to confirm exactly one application per person reaches the shared store. A lifecycle verified from one side only hides every failure the other side sees.
-
-- Verify invite and room codes against their specification on both copies. Confirm the code format and length match, the entry control accepts the code at phone width, and the lobby keeps usable room for the roster and the code entry together. A code one copy issues and the other copy rejects is a failed join however correct each copy looks alone.
 
 - Map every completion panel item to a named feature in the specification before you trust the panel. List the user facing features and options the specification promises, including secondary options such as handing control to an AI or returning to a room, and confirm each one has a panel item measured from the live surface. A feature with no panel item is a panel defect, and a panel that passes while a promised option is missing has verified nothing about that option.
 
 - Compare an edited image or asset against its reference at real display size before you claim the edit. Confirm the background is actually removed, the angle or shape actually changed and the detail the user named is actually present. An edit reported from code or from a thumbnail can leave the visible asset unchanged.
 
 - Verify a delivered video or audio file by its tracks, not by a successful render. Probe or listen to the final file and confirm each expected voice and music segment is present, any segment the user supplied as the main point is intact and uncut, and the duration matches the expectation you stated.
+
+- Verify subtitles against the speech itself before delivery. Subtitle only segments where someone actually speaks, confirm the language and speaker attribution match what is heard, count how many finished subtitled items are actually visible against the batch total, and finish the surrounding input and playback controls in the same pass, because a subtitle on a silent clip, a wrong language label or one visible item out of a batch reads as broken however good the translation is.
 
 - Verify a downloaded or generated file exists where the user can reach it before you say it is ready. List the destination folder, confirm each expected file by name and size, and probe media files there. A download complete notice, a generation success message or a file in a folder only you can see is not delivery, and reporting files the user then cannot find on phone or computer fails the handoff.
 
@@ -196,6 +194,8 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 - Seed demonstration data for screenshots that leave the user's hands, and scan each screenshot before it goes out. A shareable screenshot shows demo records rather than the user's real schedules, accounts or totals, so no masking is needed and no real identifier rides along. Copy promoting a shareable artifact carries its access or blueprint link.
 
 - Inventory a shareable screenshot set before sending it. List the intended images by section and order, confirm each one is distinct, shows the page its slot names and still contains every chart that page carries, and recheck the whole set after any regeneration, because a redo can drop a chart or swap in a neighbouring page while fixing one image.
+
+- Check an infographic or chart image at phone size before sending it. Every text block sits inside its background panel with margin, the title names the content the chart actually shows, compared series such as old against new are visually unmistakable, and arrows and connectors are thick enough to read at that size. Deliver the format asked for: an image when an image was asked for, not an interactive card, and split a long chart into parts before text shrinks below reading size.
 
 - Keep demonstration proportions plausible and crops clean. Demo shares and totals stay near the measured real proportions instead of an alarming invented split, phone status bars are cropped out without cutting into headings.
 
@@ -214,6 +214,8 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 ## Report what you verified
 
 - State the production count, source mix and date coverage you actually read back, in plain numbers.
+
+- Back every in progress claim with dispatch evidence from the same turn. Saying checking or fixing without a named task actually started, a worker dispatched or a check visibly run is not progress, and repeating it across turns while nothing runs is the failure itself. When a fix is asked for, start or dispatch it in that turn and name where it went; if the current conversation is no longer acting on instructions, route the work to a fresh conversation or worker and say so plainly instead of answering around it. Recheck pending decision and confirmation cards against current state before resending them: an expired card, or a new card for an item already handled, is a defect to withdraw and reissue corrected, not to leave standing.
 
 - Report each store separately when more than one is involved, such as the internal count, the exported file count and the public link sync time you saw on the public link itself.
 
@@ -267,7 +269,9 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - `references/updates-and-handoffs.md`：更新與交接建置的完整檢查（技能新鮮度、build read test、證據門檻、素材與問卷、截圖範本、語言等同、面板假通過與假失敗、排程雙向驗證、先發布後測試、移除清單、接收端同步路徑與通知位置確認、派工給連結不丟問卷、學技能前先學安全、大量資料進倉庫不傳整包、幫手能力先探一筆）。套用更新、發布規格或把建置交給別人之前，用 `muse.read` 開啟。
 
-- `references/entry-points-and-layout.md`：入口與版面的完整檢查（分頁與按鈕覆蓋、手機寬度與短高度、捲動提示、觸控拖曳抽屜、導覽可見性、彈窗位置、載入狀態、連結、篩選控制、重複入口、欄位對齊、批次依請求分組、完成度面板可發現性、貼上與點按範圍、返回捲動位置、多來源清單去重、改版後全畫面複查、複刻與原卡一致、篩選順序與標籤長度、選擇器改高後滑動、場景成員全員可見、座位標籤地圖逐一修、3D 比例與縮放雙狀態）。交付任何有介面的成果之前，用 `muse.read` 開啟。
+- `references/entry-points-and-layout.md`：入口與版面的完整檢查（分頁與按鈕覆蓋、手機寬度與短高度、捲動提示、觸控拖曳抽屜、導覽可見性、彈窗位置、載入狀態、連結、篩選控制、重複入口、欄位對齊、批次依請求分組、完成度面板可發現性、貼上與點按範圍、返回捲動位置、多來源清單去重、改版後全畫面複查、複刻與原卡一致、篩選順序與標籤長度、選擇器改高後滑動、場景成員全員可見、座位標籤地圖逐一修、傢俱原圖銳利剪裁逐件檢查、3D 比例與縮放雙狀態）。交付任何有介面的成果之前，用 `muse.read` 開啟。
+
+- `references/interactive-motion-media.md`：聲音、全螢幕與多客戶端完整檢查（聲音分層與控制、全螢幕旋轉與字幕預設、雙客戶端加入與共享欄位、自動託管卡片、申請生命週期雙向、邀請碼）。交付有聲音、全螢幕、房號或跨副本共享的成果之前，用 `muse.read` 開啟。
 
 - `references/scheduled-actions.md`：排程與背景工作的完整檢查（真實運行讀回、確切觸發路徑、參數合約、運行紀錄稽核、相同失敗停用、直接排程的配對稽核、交付報告稽核清單、同意與背景核准實測、呼叫經濟、中斷進度與續跑、登入 session、錯開、限流、任務切分、續傳驗證、看門狗、相對日期提醒絕對化、巡邏未完成要改切分、路徑預檢與失效排程、設定連動排程、重置取樣校準、腳本巡邏雙跑對照、限流退避拉長、固定呼叫參數合約）。建立、修改或依賴任何排程之前，用 `muse.read` 開啟。
 
