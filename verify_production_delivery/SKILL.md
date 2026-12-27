@@ -1,11 +1,11 @@
 ---
 name: verify_production_delivery
-description: "Use when 工作做完要交付或宣稱完成前，驗證真的在生產環境生效：空間、公開連結、檔案、更新套用、交給別人建置的規格與排程的實際狀態檢查——完整性、篩選、入口、手機版面與短高度、按下與動畫狀態、點按回應時間、動畫與卡片時序、媒體音軌、跨副本同步、排程運行紀錄與稽核強制進交付報告、欄位覆蓋與正向對照、刪除不復活、欄位對齊與重複入口、問卷逐題讀回、公開連結實測、動態方向推導與抽幀驗證、截圖範本對照、語言條件等同、統計口徑一致、成本口徑與異常門檻、分類端到端驗證、跨副本申請生命週期、指紋多副本同步、技能新鮮度檢查、抓取順序與候選優先、貼上與點按範圍、示範截圖組完整性、量測式打碼、改版後全畫面複查、複刻卡與原卡一致。交付驗證、上線檢查、完成確認、更新有沒有真的套用、技能版本有沒有更新、分類判定對不對、異常門檻、抽屜滑不滑、已決定的不要再問、貼上不能用、截圖有重複、單位沒有進位、截圖打碼沒碼乾淨、單個字跑出來、通知卡跟原卡不一樣、篩選排序錯誤、圖示在抖、兩頁同名數字不一樣、通知卡還沒同步、字幕沒檢查全部、明細沒有、明細沒補完、光bar滑不動、公寓少人、人物變另一隻、量測太吃算力、1730沒提醒、流程圖先檢查、通知卡沒更新、點a跑到d、椅子一起呼吸、小人變巨人、排程沒跟著改、免費額度重置了、傳整包算力、vm不要留照片、沒日期沒卡片、今天回報又是0、空間是透過api還是直接連結、說在查卻沒交辦、主聊天死機、確認卡過期、限流中是假的、數字要程式跑、空屋貼傢俱、邊緣模糊、坐姿懸空、點留言板跑到別層、沒說話不用字幕、字幕語言錯、字跑出底色框、新舊不明顯、這是卡片不是圖、箭頭太細、技巧不是素材、分類名稱不對、檔案不知道做好沒。"
+description: "Use when 工作做完要交付或宣稱完成前，驗證真的在生產環境生效：空間、公開連結、檔案、更新套用、交給別人建置的規格與排程的實際狀態檢查——完整性、篩選、入口、手機版面與短高度、按下與動畫狀態、點按回應時間、動畫與卡片時序、媒體音軌、跨副本同步、排程運行紀錄與稽核強制進交付報告、欄位覆蓋與正向對照、刪除不復活、欄位對齊與重複入口、問卷逐題讀回、公開連結實測、動態方向推導與抽幀驗證、截圖範本對照、語言條件等同、統計口徑一致、成本口徑與異常門檻、分類端到端驗證、跨副本申請生命週期、指紋多副本同步、技能新鮮度檢查、抓取順序與候選優先、貼上與點按範圍、示範截圖組完整性、量測式打碼、改版後全畫面複查、複刻卡與原卡一致。交付驗證、上線檢查、完成確認、更新有沒有真的套用、技能版本有沒有更新、分類判定對不對、異常門檻、抽屜滑不滑、已決定的不要再問、貼上不能用、截圖有重複、單位沒有進位、截圖打碼沒碼乾淨、單個字跑出來、通知卡跟原卡不一樣、篩選排序錯誤、圖示在抖、兩頁同名數字不一樣、通知卡還沒同步、字幕沒檢查全部、明細沒有、明細沒補完、光bar滑不動、公寓少人、人物變另一隻、量測太吃算力、1730沒提醒、流程圖先檢查、通知卡沒更新、點a跑到d、椅子一起呼吸、小人變巨人、排程沒跟著改、免費額度重置了、傳整包算力、vm不要留照片、沒日期沒卡片、今天回報又是0、空間是透過api還是直接連結、說在查卻沒交辦、主聊天死機、確認卡過期、限流中是假的、數字要程式跑、空屋貼傢俱、邊緣模糊、坐姿懸空、點留言板跑到別層、沒說話不用字幕、字幕語言錯、字跑出底色框、新舊不明顯、這是卡片不是圖、箭頭太細、技巧不是素材、分類名稱不對、檔案不知道做好沒、修好就不要再改、同一則跑兩次、排程偷偷跑沒在工作台、算力歸屬重複算、說做不到、截圖牆沒圖、刪除沒確認、gif太快被切邊。"
 ---
 
 # Verify Production Delivery
 
-> 技能版本：2026-12-26（交辦證據、程式數字與傢俱原圖版）｜版本指紋：`9bf55360`（算法見文末「版本指紋」，更新檢查流程見參考檔）
+> 技能版本：2026-12-27（修好就停、seed先標記與排程盤點版）｜版本指紋：`46fde452`（算法見文末「版本指紋」，更新檢查流程見參考檔）
 
 ## Define done before you build
 
@@ -53,6 +53,10 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Answer an architecture route question in the first sentence in plain words. Name whether the surface reads a direct link, an API or a proxy, who can see the address or key, and what the sharing setting exposes, because circling the route leaves the user unable to judge the risk they asked about.
 
+- Never call a route impossible before checking the shared places: a common readable store such as an app created file in shared cloud storage, the local machine or a small realtime database, plus memory and handover notes for a route already established. Name the routes checked.
+
+- Take names and avatars from the source system that owns them, not from what the user once told you, and show only the field the user named.
+
 - Treat each store as separate until you prove otherwise. The space preview, the internal database, an exported data file, a hosted copy and the public link can each hold a different state, so check every store your claim names.
 
 - Sample the new items for filter precision and remove anything outside the requested subject, type or date range before you report success.
@@ -93,7 +97,7 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Show the derivation behind every percentage, estimate and measured total you report. Name the numerator, the denominator, the source and the window, adjust a measurement series for additions made mid window such as a top up, and state the resolution limit of the measurement. A percentage with no derivation is a guess presented as a measurement.
 
-- Run the full metric and classification checks in `references/metrics-and-classification.md` whenever the work reports cost or usage totals, anomaly flags, or classification and scoring results. Open it with `muse.read` before delivery. It holds the cost basis and unit checks, anomaly floors with near zero baseline tests, and the end to end classification checks inside the consuming system, and a skipped check there is a failed delivery.
+- Run the full metric and classification checks in `references/metrics-and-classification.md` whenever the work reports cost or usage totals, anomaly flags, or classification and scoring results. Open it with `muse.read` before delivery. A skipped check there is a failed delivery.
 
 ## Verify the effective surface
 
@@ -131,11 +135,11 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 ## Verify updates and handed over builds
 
-- Run the full update and handoff checks in `references/updates-and-handoffs.md` whenever the work applies an update, publishes a specification or hands a build to another builder. Open it with `muse.read` before the handoff. It holds the required skill freshness check, the build read test, evidence gating, asset and questionnaire checks, screenshot templates, language invariance, completion panel false pass and false fail checks, publish before test ordering, schedule creation and removal checks, and a skipped check there is a failed delivery.
+- Run the full update and handoff checks in `references/updates-and-handoffs.md` whenever the work applies an update, publishes a specification or hands a build to another builder. Open it with `muse.read` before the handoff. A skipped check there is a failed delivery.
 
 ## Exercise every entry point
 
-- Run the full entry point and layout checks in `references/entry-points-and-layout.md` whenever the work has a user interface. Open it with `muse.read` before delivery. It holds the tab and button coverage, phone layout at real and reduced heights, scroll affordances, touch drag sheet scrolling, navigation visibility, popup placement, loading states, link checks, filter controls, duplicate entry points, column alignment, batch grouping by request and completion panel discoverability checks, and a skipped check there is a failed delivery.
+- Run the full entry point and layout checks in `references/entry-points-and-layout.md` whenever the work has a user interface. Open it with `muse.read` before delivery. A skipped check there is a failed delivery.
 
 ## Exercise interactive, motion and media states
 
@@ -146,6 +150,8 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 - Tap every card option and button and confirm a visible response. A tap that changes nothing on screen fails, and an in card selection is not a submission until a working submit path carries the choice to the agent. When taps inside a card cannot notify the agent, put the decision controls in the platform option controls below and outside the card and keep the card for display only. Verify the path by tapping, reading back the choice the agent received in the same turn and stating it, and confirm the controls hold their position across states instead of drifting when selected.
 
 - Tap the primary actions under real latency, with the backend round trip in the path, and measure the time from tap to first visible response and from tap to settled effect. One tap must produce one effect. Show optimistic feedback on the first tap at once, queue taps made while an action is pending or lock the stage visibly until it settles, and never drop a tap silently, because an action that needs many presses before anything happens reads as broken even when the logic eventually runs. Report the measured times with the delivery.
+
+- Guard destructive controls against an accidental tap: a delete mark needs a confirmation naming what will go, or an undo, verified by tapping once and confirming nothing is gone yet.
 
 - Sequence dependent interface on animation completion, and verify the sequence with timestamps. A control for the next stage lights only after the current movement finishes, and an event card appears only after the movement it belongs to ends, as a large readable card rather than a message flash. Record when the animation ended, when the control enabled and when the card showed, state the card dwell time, and confirm the card stays readable at real size for its full dwell and the movement runs at a pace a person can follow. A card that flashes past unread, or a control that enables mid movement, fails even when every state renders correctly.
 
@@ -167,7 +173,7 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Clip weather and effect overlays to the surface they belong to. Confirm rain, snow or similar effects appear only on the window glass with mask edges flush to the glass boundary, never inside the room or vehicle interior, and check overlay position, scale and density at phone size against a reference image when one exists. An effect the viewer cannot feel, or one falling indoors, fails at the mask rather than at the effect.
 
-- Run the full sound, fullscreen and multi client checks in `references/interactive-motion-media.md` whenever the work has sound layers, fullscreen playback, room codes, shared state across copies or a membership lifecycle. Open it with `muse.read` before delivery. It holds sound layer separation and controls, fullscreen rotation and subtitle defaults, two client join and shared field checks, automated custody cards, membership lifecycle in both directions and invite code checks, and a skipped check there is a failed delivery.
+- Run the full sound, fullscreen and multi client checks in `references/interactive-motion-media.md` whenever the work has sound layers, fullscreen playback, room codes, shared state across copies or a membership lifecycle. Open it with `muse.read` before delivery. A skipped check there is a failed delivery.
 
 - Exercise leaving and returning. Start the audio and animation, leave the page or space, and confirm every sound stops instead of playing on in the background. Switch tabs or pages several times and confirm animated images keep moving after each switch and switching to a GIF does not freeze its frame.
 
@@ -185,7 +191,7 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 ## Verify scheduled and background actions
 
-- Run the full scheduled action checks in `references/scheduled-actions.md` whenever the work creates, changes or relies on a schedule, keepalive or background action. Open it with `muse.read` before reporting anything set. It holds the real run read back, exact invocation path, argument contract, run history audit, identical failure disable, paired audit for direct action schedules, delivery report audit list, consent, invocation economy, interrupted run progress and resume, sign in session checks, staggering, rate limit, job sizing, resumable transfers and watchdog checks, and a skipped check there is a failed delivery.
+- Run the full scheduled action checks in `references/scheduled-actions.md` whenever the work creates, changes or relies on a schedule, keepalive or background action. Open it with `muse.read` before reporting anything set. It holds those checks including the seed claim before wake, schedule inventory and compute attribution, and a skipped check there is a failed delivery.
 
 ## Publish a public mirror
 
@@ -195,7 +201,7 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Inventory a shareable screenshot set before sending it. List the intended images by section and order, confirm each one is distinct, shows the page its slot names and still contains every chart that page carries, and recheck the whole set after any regeneration, because a redo can drop a chart or swap in a neighbouring page while fixing one image.
 
-- Check an infographic or chart image at phone size before sending it. Every text block sits inside its background panel with margin, the title names the content the chart actually shows, compared series such as old against new are visually unmistakable, and arrows and connectors are thick enough to read at that size. Deliver the format asked for: an image when an image was asked for, not an interactive card, and split a long chart into parts before text shrinks below reading size.
+- Check an infographic or chart image at phone size before sending it. Every text block sits inside its background panel with margin, the title names the content the chart actually shows, compared series such as old against new are visually unmistakable, and arrows and connectors are thick enough to read at that size. Deliver the format asked for: an image when an image was asked for, not an interactive card, and split a long chart into parts before text shrinks below reading size. Place proportional marks at their true value, such as a threshold tick at its real ring angle, highlight exactly the label named, check corners and bottom edge inside the chat bubble, and export animated images at source speed and full frame, played beside the source.
 
 - Keep demonstration proportions plausible and crops clean. Demo shares and totals stay near the measured real proportions instead of an alarming invented split, phone status bars are cropped out without cutting into headings.
 
@@ -231,7 +237,11 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Check the sent surface for format regressions. A plain text post where automated cards were established is a defect to repost as a card, not a completed notification.
 
-- Send every reminder as a card showing its date. A plain line with no date and no card is a failed reminder format, and reconcile a daily work report that shows zero against the work actually done that day before reporting it, backfilling the same day rather than letting the zero stand.
+- Send every reminder as a card showing its date. A plain line with no date and no card is a failed reminder format, and reconcile a daily work report that shows zero against the work actually done that day before reporting it, backfilling the same day rather than letting the zero stand. Completion logging needs a trigger that fires when work finishes or the day ends, not the assistant remembering.
+
+- Verify a checker surface from the checker's side: posted screenshots render for the helpers, show the current state rather than a future one, and a helper check counts only when they could see the image.
+
+- Stop when it is fixed. Snapshot the confirmed good version, send no unasked extra version after a fix lands, and restore that snapshot if a later edit breaks it instead of iterating on the broken one.
 
 - Name anything still unconfirmed, such as a check that only the user's phone can settle, and ask for that check instead of presenting the work as fully done.
 
@@ -269,11 +279,11 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - `references/updates-and-handoffs.md`：更新與交接建置的完整檢查（技能新鮮度、build read test、證據門檻、素材與問卷、截圖範本、語言等同、面板假通過與假失敗、排程雙向驗證、先發布後測試、移除清單、接收端同步路徑與通知位置確認、派工給連結不丟問卷、學技能前先學安全、大量資料進倉庫不傳整包、幫手能力先探一筆）。套用更新、發布規格或把建置交給別人之前，用 `muse.read` 開啟。
 
-- `references/entry-points-and-layout.md`：入口與版面的完整檢查（分頁與按鈕覆蓋、手機寬度與短高度、捲動提示、觸控拖曳抽屜、導覽可見性、彈窗位置、載入狀態、連結、篩選控制、重複入口、欄位對齊、批次依請求分組、完成度面板可發現性、貼上與點按範圍、返回捲動位置、多來源清單去重、改版後全畫面複查、複刻與原卡一致、篩選順序與標籤長度、選擇器改高後滑動、場景成員全員可見、座位標籤地圖逐一修、傢俱原圖銳利剪裁逐件檢查、3D 比例與縮放雙狀態）。交付任何有介面的成果之前，用 `muse.read` 開啟。
+- `references/entry-points-and-layout.md`：入口與版面的完整檢查（分頁與按鈕覆蓋、手機寬度與短高度、捲動提示、觸控拖曳抽屜、導覽可見性、彈窗位置、載入狀態、連結、篩選控制、重複入口、欄位對齊、批次依請求分組、完成度面板可發現性、貼上與點按範圍、返回捲動位置、多來源清單去重、改版後全畫面複查、複刻與原卡一致、篩選順序與標籤長度、選擇器改高後滑動、場景成員全員可見、座位標籤地圖逐一修、傢俱原圖銳利剪裁逐件檢查、3D 比例與縮放雙狀態、分頁後總覽聚合仍準、檢查牆截圖對檢查者可見）。交付任何有介面的成果之前，用 `muse.read` 開啟。
 
 - `references/interactive-motion-media.md`：聲音、全螢幕與多客戶端完整檢查（聲音分層與控制、全螢幕旋轉與字幕預設、雙客戶端加入與共享欄位、自動託管卡片、申請生命週期雙向、邀請碼）。交付有聲音、全螢幕、房號或跨副本共享的成果之前，用 `muse.read` 開啟。
 
-- `references/scheduled-actions.md`：排程與背景工作的完整檢查（真實運行讀回、確切觸發路徑、參數合約、運行紀錄稽核、相同失敗停用、直接排程的配對稽核、交付報告稽核清單、同意與背景核准實測、呼叫經濟、中斷進度與續跑、登入 session、錯開、限流、任務切分、續傳驗證、看門狗、相對日期提醒絕對化、巡邏未完成要改切分、路徑預檢與失效排程、設定連動排程、重置取樣校準、腳本巡邏雙跑對照、限流退避拉長、固定呼叫參數合約）。建立、修改或依賴任何排程之前，用 `muse.read` 開啟。
+- `references/scheduled-actions.md`：排程與背景工作的完整檢查（真實運行讀回、確切觸發路徑、參數合約、運行紀錄稽核、相同失敗停用、直接排程的配對稽核、交付報告稽核清單、同意與背景核准實測、呼叫經濟、中斷進度與續跑、登入 session、錯開、限流、任務切分、續傳驗證、看門狗、相對日期提醒絕對化、巡邏未完成要改切分、路徑預檢與失效排程、設定連動排程、重置取樣校準、腳本巡邏雙跑對照、限流退避拉長、固定呼叫參數合約、seed先標記再叫醒防重複、同鏈合併不同平台分開、排程全盤點含空間排程、算力歸屬不重複算、待處理佇列真的派工）。建立、修改或依賴任何排程之前，用 `muse.read` 開啟。
 
 - `references/metrics-and-classification.md`：指標與分類的完整檢查（成本口徑與單位、異常門檻下限與近零基線測試、分類在消費系統內端到端驗證、比率分母、特徵適用子群、標籤邊界樣本驗證、單位進位邊界、來源回傳順序與候選優先抓取、跨頁同名數字口徑一致、量測本身成本與間隔、數值來源表）。報告成本或用量總額、異常標記、分類或判定結果之前，用 `muse.read` 開啟。
 
