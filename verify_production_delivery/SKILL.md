@@ -1,11 +1,11 @@
 ---
 name: verify_production_delivery
-description: "Use when 工作做完要交付或宣稱完成前，驗證真的在生產環境生效：空間、公開連結、檔案、更新套用、交給別人建置的規格與排程的實際狀態檢查——完整性、篩選、入口、手機版面與短高度、按下與動畫狀態、點按回應時間、動畫與卡片時序、媒體音軌、跨副本同步、排程運行紀錄與稽核強制進交付報告、欄位覆蓋與正向對照、刪除不復活、欄位對齊與重複入口、問卷逐題讀回、公開連結實測、動態方向推導與抽幀驗證、截圖範本對照、語言條件等同、統計口徑一致、成本口徑與異常門檻、分類端到端驗證、跨副本申請生命週期、指紋多副本同步、技能新鮮度檢查、抓取順序與候選優先、貼上與點按範圍、示範截圖組完整性、量測式打碼、改版後全畫面複查、複刻卡與原卡一致。交付驗證、上線檢查、完成確認、更新有沒有真的套用、技能版本有沒有更新、分類判定對不對、異常門檻、抽屜滑不滑、已決定的不要再問、貼上不能用、截圖有重複、單位沒有進位、截圖打碼沒碼乾淨、單個字跑出來、通知卡跟原卡不一樣、篩選排序錯誤、圖示在抖、兩頁同名數字不一樣、通知卡還沒同步、字幕沒檢查全部、明細沒有、明細沒補完、光bar滑不動、公寓少人、人物變另一隻、量測太吃算力、1730沒提醒、流程圖先檢查、通知卡沒更新、點a跑到d、椅子一起呼吸、小人變巨人、排程沒跟著改、免費額度重置了、傳整包算力、vm不要留照片、沒日期沒卡片、今天回報又是0、空間是透過api還是直接連結、說在查卻沒交辦、主聊天死機、確認卡過期、限流中是假的、數字要程式跑、空屋貼傢俱、邊緣模糊、坐姿懸空、點留言板跑到別層、沒說話不用字幕、字幕語言錯、字跑出底色框、新舊不明顯、這是卡片不是圖、箭頭太細、技巧不是素材、分類名稱不對、檔案不知道做好沒、修好就不要再改、同一則跑兩次、排程偷偷跑沒在工作台、算力歸屬重複算、說做不到、截圖牆沒圖、刪除沒確認、gif太快被切邊。"
+description: "Use when 工作做完要交付或宣稱完成前，驗證真的在生產環境生效：空間、公開連結、檔案、更新套用、交給別人建置的規格與排程的實際狀態檢查——完整性、篩選、入口、手機版面與短高度、按下與動畫狀態、點按回應時間、動畫與卡片時序、媒體音軌、跨副本同步、排程運行紀錄與稽核強制進交付報告、欄位覆蓋與正向對照、刪除不復活、欄位對齊與重複入口、問卷逐題讀回、公開連結實測、動態方向推導與抽幀驗證、截圖範本對照、語言條件等同、統計口徑一致、成本口徑與異常門檻、分類端到端驗證、跨副本申請生命週期、指紋多副本同步、技能新鮮度檢查、抓取順序與候選優先、貼上與點按範圍、示範截圖組完整性、量測式打碼、改版後全畫面複查、複刻卡與原卡一致。交付驗證、上線檢查、完成確認、更新有沒有真的套用、技能版本有沒有更新、分類判定對不對、異常門檻、抽屜滑不滑、已決定的不要再問、貼上不能用、截圖有重複、單位沒有進位、截圖打碼沒碼乾淨、單個字跑出來、通知卡跟原卡不一樣、篩選排序錯誤、圖示在抖、兩頁同名數字不一樣、通知卡還沒同步、字幕沒檢查全部、明細沒有、明細沒補完、光bar滑不動、公寓少人、人物變另一隻、量測太吃算力、1730沒提醒、流程圖先檢查、通知卡沒更新、點a跑到d、椅子一起呼吸、小人變巨人、排程沒跟著改、免費額度重置了、傳整包算力、vm不要留照片、沒日期沒卡片、今天回報又是0、空間是透過api還是直接連結、說在查卻沒交辦、主聊天死機、確認卡過期、限流中是假的、數字要程式跑、空屋貼傢俱、邊緣模糊、坐姿懸空、點留言板跑到別層、沒說話不用字幕、字幕語言錯、字跑出底色框、新舊不明顯、這是卡片不是圖、箭頭太細、技巧不是素材、分類名稱不對、檔案不知道做好沒、修好就不要再改、同一則跑兩次、排程偷偷跑沒在工作台、算力歸屬重複算、說做不到、截圖牆沒圖、刪除沒確認、gif太快被切邊、連接器沒研究透徹、流程圖憑想像、429放錯位置、圖不是卡、光點跳動不流動、腳本能跑不要浪費算力、原文不要摘要、對話缺少、暫停按了沒寫暫停也無法回復、算力測量口徑錯、停掉隔日移除、停了還在上傳、舊文修改抓不到、標籤先模擬再盲測、連續被擋加冷卻、重新進入還是慢。"
 ---
 
 # Verify Production Delivery
 
-> 技能版本：2026-12-27（修好就停、seed先標記與排程盤點版）｜版本指紋：`46fde452`（算法見文末「版本指紋」，更新檢查流程見參考檔）
+> 技能版本：2026-12-28（連接器研究透徹、流程圖照實際跑動與腳本優先版）｜版本指紋：`05b6a4d6`（算法見文末「版本指紋」，更新檢查流程見參考檔）
 
 ## Define done before you build
 
@@ -31,7 +31,9 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - State the denominator before an audit or backfill and audit the whole named set, queueing every failing item. Report total, covered, queued and failed counts summing to the denominator, because a subset audit leaves most gaps undiscovered.
 
-- Draw the pipeline before you build or change one. Show source, processing and destination as a flowchart with each step's schedule and compute cost, and get the user's check before implementing. Verify each hop reads the nearest authoritative source, because a mirror syncing from a distant public copy while the source sits beside it lags and drops media the source already holds, and surfaces fed from one source must show the same items.
+- Draw the pipeline before you build or change one. Show source, processing and destination as a flowchart with each step's schedule and compute cost, and get the user's check before implementing. Derive every box, edge, order and condition from the actual scripts, schedules and logs running on the machine, never from conversation memory: a rate limit belongs at the reader that receives it, a reservoir sits after the diff that can flood, a content fingerprint sits at the comparison step, and the wake follows the reservoir. Verify each hop reads the nearest authoritative source, because a mirror syncing from a distant public copy while the source sits beside it lags and drops media the source already holds, and surfaces fed from one source must show the same items. A diagram is not a card: when an animated flow is asked for, dots move continuously along every lane at a readable speed instead of jumping or moving on one lane only, boxes carry short plain labels with foreign names removed, and no footer line or box edge effect competes with the flow.
+
+- Research a connector before you answer what it can do. Read its connector document whole, list its command help, and state from that evidence which data it returns, whether it needs a credential, and whether a local script can call it directly, with a harmless read to prove the route when one exists. Never say a connector needs credentials, lacks a trending or similar feed, or cannot be scripted from impression, because the user then has to supply the capability you should have found.
 
 - Treat a test run, a local preview and a successful background task as evidence about that environment only. None of them proves the production result changed.
 
@@ -87,6 +89,8 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Classify catalogue items by what they are for, and verify the batch name, category labels and examples match that use. A reusable material, a technique explanation and an interface example are different kinds: an item whose label promises one kind while its content is another fails however good the content is, and each kind needs an example of its own kind or the user cannot judge it.
 
+- Mirror verbatim when verbatim is the requirement. Transfer the exact text with no summary, compare source and mirror counts per conversation or member, and use only the agreed category set with no invented category. When a member or source is added, update every registry in the same pass, such as tabs, sync sources and the notification list, and read each one back, because updating one registry leaves the newcomer missing from the others.
+
 - Name counts and tags in words a first time reader understands and give every tag a one line explanation. Document each tag detection method in the specification, because a label the user has to ask about and a method the specification never recorded both fail at handoff.
 
 - Verify every statistics field shares the scope its label states. Recompute each field independently from the source records, confirm fields presented together use one scope such as the selected batch, keep cumulative totals in separately labeled fields, and test each field definition on edge values such as zero. A field computed on a different scope or a different condition than its neighbours reports a number no source supports.
@@ -105,9 +109,7 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Read back the remote or published copy after a push or share update. Confirm the change landed there before you report it, and name the revision or sync time you saw on that copy. When the copy carries a fingerprint or version marker, fetch the pushed copy and confirm its fingerprint equals the local one before you report either value, and report both values with the revision you fetched. A fingerprint read only from the local file proves nothing about the copy the receiver will open.
 
-- Update every copy of a fingerprint in the same pass as the sync that changes it, and read the value back from the display itself. Enumerate the copies first, such as the registered settings value, the frontend expected fingerprint constant, the displayed panel value and the published copy, because updating the registration alone leaves the panel comparing against a stale constant and reporting a false mismatch.
-
-- Confirm the fingerprint line itself renders on the panel before you report a sync. Open that surface, read its value and probe the panel to a full pass, because a panel still showing the old fingerprint or no fingerprint after a correct push reads to the user as a failed update.
+- Update every copy of a fingerprint in the same pass as the sync that changes it, and read the value back from the display itself. Enumerate the copies first, such as the registered settings value, the frontend expected fingerprint constant, the displayed panel value and the published copy, confirm the fingerprint line renders on the panel, and probe the panel to a full pass, because updating the registration alone leaves the panel comparing against a stale constant, showing the old fingerprint or none, and reporting a false mismatch or a failed update.
 
 - Confirm the client is not serving a cached old build after an update. Reopen the surface fresh, read its displayed version or fingerprint, and confirm it equals the new build before you report the update visible. A screen the user calls old or stuck is evidence about the served build, not about the user.
 
@@ -151,27 +153,23 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Tap the primary actions under real latency, with the backend round trip in the path, and measure the time from tap to first visible response and from tap to settled effect. One tap must produce one effect. Show optimistic feedback on the first tap at once, queue taps made while an action is pending or lock the stage visibly until it settles, and never drop a tap silently, because an action that needs many presses before anything happens reads as broken even when the logic eventually runs. Report the measured times with the delivery.
 
+- Exercise every pause, resume and toggle control in both directions. Pressing pause shows the paused state in words, the consuming schedule or job actually stops, resume is reachable from that state and restarts it, verified by tapping through the full cycle. A pause that shows no state and cannot be undone strands the user however correct the backend flag is.
+
 - Guard destructive controls against an accidental tap: a delete mark needs a confirmation naming what will go, or an undo, verified by tapping once and confirming nothing is gone yet.
 
-- Sequence dependent interface on animation completion, and verify the sequence with timestamps. A control for the next stage lights only after the current movement finishes, and an event card appears only after the movement it belongs to ends, as a large readable card rather than a message flash. Record when the animation ended, when the control enabled and when the card showed, state the card dwell time, and confirm the card stays readable at real size for its full dwell and the movement runs at a pace a person can follow. A card that flashes past unread, or a control that enables mid movement, fails even when every state renders correctly.
+- Sequence dependent interface on animation completion, verified with timestamps. The next stage control lights only after the movement finishes, and its event card appears after the movement ends as a large readable card with a stated dwell time at a pace a person can follow. A card that flashes past unread, or a control that enables mid movement, fails even when every state renders correctly.
 
 - Retest the core interaction after resizing a selector or sheet, capped at the original height when adaptation would break sliding, snapping or tap to select. Verify by dragging at phone size, not layout alone.
 
 - Count every scene roster member on the rendered surface: none clipped or duplicated, scale and seat contact correct, every promised facing present, walking frames keeping the same character, and any notice board visible where the user looks.
 
-- Fix scene seats one at a time against a labelled seat map, with facing and anchor owned by the seat, confirmed seats snapshotted and diffed, taps landing on the named seat at once, and idle animation never moving furniture. Set 3D scale from a reference figure and capture both the zoomed out exterior and zoomed in cutaway. Detail in `references/entry-points-and-layout.md`.
-
-- Furnish a scene from the furnished original and cut out only interactive pieces with sharp, unblurred edges, checking each piece one at a time for seat contact, layer order, interaction destination and tap target. Detail in `references/entry-points-and-layout.md`.
+- Fix scene seats and furnish scenes from the furnished original one piece at a time against a labelled map, with confirmed pieces snapshotted and diffed. Detail in `references/entry-points-and-layout.md`.
 
 - Exercise the middle of each gesture, not only its end state. Confirm swipe paging follows the finger, the page indicator moves continuously instead of jumping, drag moves the item, and a lightbox closes by the gestures the design promises.
 
 - Play every animation in motion at its real display size and inspect frames during transitions such as a jump, a swing or a cast. A clean contact sheet does not prove clean motion, so confirm the figure stays whole, keeps one scale across frames and rows, and keeps its dark parts after background removal. For an animated chat card, capture two moments and confirm the scene actually painted and changed, because a card whose animation never renders still looks finished in code. Animated icons and selector images must move smoothly at display size, not jitter in place, freeze on one frame or move only for some options, compared against the reference motion they copy.
 
-- Derive the motion physically before you generate or accept it, and verify the derivation in extracted frames. Write down the subject direction, the background direction opposite it and the camera position, then extract frames at the start, middle and end and confirm the background moves against the subject, the loop seam shows no break, and blinks are present with a duration that fits the scene. An animation whose scenery runs the wrong way or whose loop breaks reads as broken however clean each frame looks.
-
-- Verify character invariants on enlarged frames, including side and back views. Confirm no extra tail, limb or part the reference does not have, the face identity stays locked to the reference, ears and eyes stay intact, the body stays inside the frame, clothing and texture match the approved still, and between variants only the intended layer changed. A variant that changes the character while changing the weather fails both changes.
-
-- Clip weather and effect overlays to the surface they belong to. Confirm rain, snow or similar effects appear only on the window glass with mask edges flush to the glass boundary, never inside the room or vehicle interior, and check overlay position, scale and density at phone size against a reference image when one exists. An effect the viewer cannot feel, or one falling indoors, fails at the mask rather than at the effect.
+- Derive motion physically, verify character invariants on enlarged frames, and clip weather and effect overlays to their surface. Detail in `references/interactive-motion-media.md`.
 
 - Run the full sound, fullscreen and multi client checks in `references/interactive-motion-media.md` whenever the work has sound layers, fullscreen playback, room codes, shared state across copies or a membership lifecycle. Open it with `muse.read` before delivery. A skipped check there is a failed delivery.
 
@@ -201,7 +199,7 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Inventory a shareable screenshot set before sending it. List the intended images by section and order, confirm each one is distinct, shows the page its slot names and still contains every chart that page carries, and recheck the whole set after any regeneration, because a redo can drop a chart or swap in a neighbouring page while fixing one image.
 
-- Check an infographic or chart image at phone size before sending it. Every text block sits inside its background panel with margin, the title names the content the chart actually shows, compared series such as old against new are visually unmistakable, and arrows and connectors are thick enough to read at that size. Deliver the format asked for: an image when an image was asked for, not an interactive card, and split a long chart into parts before text shrinks below reading size. Place proportional marks at their true value, such as a threshold tick at its real ring angle, highlight exactly the label named, check corners and bottom edge inside the chat bubble, and export animated images at source speed and full frame, played beside the source.
+- Check an infographic or chart image at phone size before sending it. Every text block sits inside its background panel with margin, the title names the content shown, compared series are unmistakable, and arrows are thick enough to read. Deliver the format asked for, an image when an image was asked for rather than an interactive card, split a long chart before text shrinks below reading size, place proportional marks at their true value, highlight exactly the label named, check corners and bottom edge inside the chat bubble, and export animated images at source speed and full frame beside the source.
 
 - Keep demonstration proportions plausible and crops clean. Demo shares and totals stay near the measured real proportions instead of an alarming invented split, phone status bars are cropped out without cutting into headings.
 
@@ -212,6 +210,8 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 - Open the actual public link in a fresh check after sharing and compare its title, counts and sync time against the internal state. A shared page can serve a snapshot taken at share time and can block outside data fetches, so internal freshness never proves public freshness.
 
 - Bake the current data and its sync time into the mirror at share time when the public page cannot fetch live data. Claim an automatic public update only after you watch one full cycle change the public link end to end.
+
+- Prove a stopped pipeline stopped every side effect. Stopping updates is not stopping uploads, syncs or notifications, so after disabling, watch one full cycle in the logs and at the destination and confirm no new file, record or message lands there. Media belongs in its one agreed home, and a frozen mirror that keeps receiving uploads is still running.
 
 - Stop after a platform review block. Make at most one diagnostic attempt to confirm the cause, then report the blocker with clear options and ask the user how to proceed before any further share attempt.
 
@@ -279,12 +279,12 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - `references/updates-and-handoffs.md`：更新與交接建置的完整檢查（技能新鮮度、build read test、證據門檻、素材與問卷、截圖範本、語言等同、面板假通過與假失敗、排程雙向驗證、先發布後測試、移除清單、接收端同步路徑與通知位置確認、派工給連結不丟問卷、學技能前先學安全、大量資料進倉庫不傳整包、幫手能力先探一筆）。套用更新、發布規格或把建置交給別人之前，用 `muse.read` 開啟。
 
-- `references/entry-points-and-layout.md`：入口與版面的完整檢查（分頁與按鈕覆蓋、手機寬度與短高度、捲動提示、觸控拖曳抽屜、導覽可見性、彈窗位置、載入狀態、連結、篩選控制、重複入口、欄位對齊、批次依請求分組、完成度面板可發現性、貼上與點按範圍、返回捲動位置、多來源清單去重、改版後全畫面複查、複刻與原卡一致、篩選順序與標籤長度、選擇器改高後滑動、場景成員全員可見、座位標籤地圖逐一修、傢俱原圖銳利剪裁逐件檢查、3D 比例與縮放雙狀態、分頁後總覽聚合仍準、檢查牆截圖對檢查者可見）。交付任何有介面的成果之前，用 `muse.read` 開啟。
+- `references/entry-points-and-layout.md`：入口與版面的完整檢查（分頁與按鈕覆蓋、手機寬度與短高度、捲動提示、觸控拖曳抽屜、導覽可見性、彈窗位置、載入狀態、連結、篩選控制、重複入口、欄位對齊、批次依請求分組、完成度面板可發現性、貼上與點按範圍、返回捲動位置、多來源清單去重、改版後全畫面複查、複刻與原卡一致、篩選順序與標籤長度、選擇器改高後滑動、場景成員全員可見、座位標籤地圖逐一修、傢俱原圖銳利剪裁逐件檢查、3D 比例與縮放雙狀態、分頁後總覽聚合仍準、檢查牆截圖對檢查者可見、重新進入時間實測）。交付任何有介面的成果之前，用 `muse.read` 開啟。
 
-- `references/interactive-motion-media.md`：聲音、全螢幕與多客戶端完整檢查（聲音分層與控制、全螢幕旋轉與字幕預設、雙客戶端加入與共享欄位、自動託管卡片、申請生命週期雙向、邀請碼）。交付有聲音、全螢幕、房號或跨副本共享的成果之前，用 `muse.read` 開啟。
+- `references/interactive-motion-media.md`：聲音、全螢幕與多客戶端完整檢查（聲音分層與控制、全螢幕旋轉與字幕預設、雙客戶端加入與共享欄位、自動託管卡片、申請生命週期雙向、邀請碼、動態方向推導與抽幀、角色不變量、特效遮罩裁切）。交付有聲音、全螢幕、房號或跨副本共享的成果之前，用 `muse.read` 開啟。
 
-- `references/scheduled-actions.md`：排程與背景工作的完整檢查（真實運行讀回、確切觸發路徑、參數合約、運行紀錄稽核、相同失敗停用、直接排程的配對稽核、交付報告稽核清單、同意與背景核准實測、呼叫經濟、中斷進度與續跑、登入 session、錯開、限流、任務切分、續傳驗證、看門狗、相對日期提醒絕對化、巡邏未完成要改切分、路徑預檢與失效排程、設定連動排程、重置取樣校準、腳本巡邏雙跑對照、限流退避拉長、固定呼叫參數合約、seed先標記再叫醒防重複、同鏈合併不同平台分開、排程全盤點含空間排程、算力歸屬不重複算、待處理佇列真的派工）。建立、修改或依賴任何排程之前，用 `muse.read` 開啟。
+- `references/scheduled-actions.md`：排程與背景工作的完整檢查（真實運行讀回、確切觸發路徑、參數合約、運行紀錄稽核、相同失敗停用、直接排程的配對稽核、交付報告稽核清單、同意與背景核准實測、呼叫經濟、中斷進度與續跑、登入 session、錯開、限流、任務切分、續傳驗證、看門狗、相對日期提醒絕對化、巡邏未完成要改切分、路徑預檢與失效排程、設定連動排程、重置取樣校準、腳本巡邏雙跑對照、限流退避拉長、固定呼叫參數合約、seed先標記再叫醒防重複、同鏈合併不同平台分開、排程全盤點含空間排程、算力歸屬不重複算、待處理佇列真的派工、內容指紋抓舊文修改、腳本優先薄派工與失敗接手、連續被擋冷卻與自動切換）。建立、修改或依賴任何排程之前，用 `muse.read` 開啟。
 
-- `references/metrics-and-classification.md`：指標與分類的完整檢查（成本口徑與單位、異常門檻下限與近零基線測試、分類在消費系統內端到端驗證、比率分母、特徵適用子群、標籤邊界樣本驗證、單位進位邊界、來源回傳順序與候選優先抓取、跨頁同名數字口徑一致、量測本身成本與間隔、數值來源表）。報告成本或用量總額、異常標記、分類或判定結果之前，用 `muse.read` 開啟。
+- `references/metrics-and-classification.md`：指標與分類的完整檢查（成本口徑與單位、異常門檻下限與近零基線測試、分類在消費系統內端到端驗證、比率分母、特徵適用子群、標籤邊界樣本驗證、單位進位邊界、來源回傳順序與候選優先抓取、跨頁同名數字口徑一致、量測本身成本與間隔、數值來源表、排行榜窗口與停掉隔日移除、新標籤先模擬再盲測）。報告成本或用量總額、異常標記、分類或判定結果之前，用 `muse.read` 開啟。
 
 - `references/fingerprint-update-check.md`：版本指紋算法與更新檢查流程（用 GitHub API 取 commit、抓固定連結原文、回報證據、套用差異）。當需要驗證技能副本是否最新或套用新版時，用 `muse.read` 開啟。
