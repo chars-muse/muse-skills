@@ -1,11 +1,11 @@
 ---
 name: verify_production_delivery
-description: "Use when 工作做完要交付或宣稱完成前，驗證真的在生產環境生效：空間、公開連結、檔案、更新套用、交給別人建置的規格與排程的實際狀態檢查——完整性、篩選、入口、手機版面與短高度、按下與動畫狀態、點按回應時間、動畫與卡片時序、媒體音軌、跨副本同步、排程運行紀錄與稽核強制進交付報告、欄位覆蓋與正向對照、刪除不復活、欄位對齊與重複入口、問卷逐題讀回、公開連結實測、動態方向推導與抽幀驗證、截圖範本對照、語言條件等同、統計口徑一致、成本口徑與異常門檻、分類端到端驗證、跨副本申請生命週期、指紋多副本同步、技能新鮮度檢查、抓取順序與候選優先、貼上與點按範圍、示範截圖組完整性、量測式打碼、改版後全畫面複查、複刻卡與原卡一致。交付驗證、上線檢查、完成確認、更新有沒有真的套用、技能版本有沒有更新、分類判定對不對、異常門檻、抽屜滑不滑、已決定的不要再問、貼上不能用、截圖有重複、單位沒有進位、截圖打碼沒碼乾淨、單個字跑出來、通知卡跟原卡不一樣、篩選排序錯誤、圖示在抖、兩頁同名數字不一樣、通知卡還沒同步、字幕沒檢查全部、明細沒有、明細沒補完、光bar滑不動、公寓少人、人物變另一隻、量測太吃算力、1730沒提醒、流程圖先檢查、通知卡沒更新、點a跑到d、椅子一起呼吸、小人變巨人、排程沒跟著改、免費額度重置了、傳整包算力、vm不要留照片、沒日期沒卡片、今天回報又是0、空間是透過api還是直接連結、說在查卻沒交辦、主聊天死機、確認卡過期、限流中是假的、數字要程式跑、空屋貼傢俱、邊緣模糊、坐姿懸空、點留言板跑到別層、沒說話不用字幕、字幕語言錯、字跑出底色框、新舊不明顯、這是卡片不是圖、箭頭太細、技巧不是素材、分類名稱不對、檔案不知道做好沒、修好就不要再改、同一則跑兩次、排程偷偷跑沒在工作台、算力歸屬重複算、說做不到、截圖牆沒圖、刪除沒確認、gif太快被切邊、連接器沒研究透徹、流程圖憑想像、429放錯位置、圖不是卡、光點跳動不流動、腳本能跑不要浪費算力、原文不要摘要、對話缺少、暫停按了沒寫暫停也無法回復、算力測量口徑錯、停掉隔日移除、停了還在上傳、舊文修改抓不到、標籤先模擬再盲測、連續被擋加冷卻、重新進入還是慢。"
+description: "Use when 工作做完要交付或宣稱完成前，驗證真的在生產環境生效：空間、公開連結、檔案、更新套用、交給別人建置的規格與排程的實際狀態檢查——完整性、篩選、入口、手機版面與短高度、按下與動畫狀態、點按回應時間、動畫與卡片時序、媒體音軌、跨副本同步、排程運行紀錄與稽核強制進交付報告、欄位覆蓋與正向對照、刪除不復活、欄位對齊與重複入口、問卷逐題讀回、公開連結實測、動態方向推導與抽幀驗證、截圖範本對照、語言條件等同、統計口徑一致、成本口徑與異常門檻、分類端到端驗證、跨副本申請生命週期、指紋多副本同步、技能新鮮度檢查、抓取順序與候選優先、貼上與點按範圍、示範截圖組完整性、量測式打碼、改版後全畫面複查、複刻卡與原卡一致。交付驗證、上線檢查、完成確認、更新有沒有真的套用、技能版本有沒有更新、分類判定對不對、異常門檻、抽屜滑不滑、已決定的不要再問、貼上不能用、截圖有重複、單位沒有進位、截圖打碼沒碼乾淨、單個字跑出來、通知卡跟原卡不一樣、篩選排序錯誤、圖示在抖、兩頁同名數字不一樣、通知卡還沒同步、字幕沒檢查全部、明細沒有、明細沒補完、光bar滑不動、公寓少人、人物變另一隻、量測太吃算力、1730沒提醒、流程圖先檢查、通知卡沒更新、點a跑到d、椅子一起呼吸、小人變巨人、排程沒跟著改、免費額度重置了、傳整包算力、vm不要留照片、沒日期沒卡片、今天回報又是0、空間是透過api還是直接連結、說在查卻沒交辦、主聊天死機、確認卡過期、限流中是假的、數字要程式跑、空屋貼傢俱、邊緣模糊、坐姿懸空、點留言板跑到別層、沒說話不用字幕、字幕語言錯、字跑出底色框、新舊不明顯、這是卡片不是圖、箭頭太細、技巧不是素材、分類名稱不對、檔案不知道做好沒、修好就不要再改、同一則跑兩次、排程偷偷跑沒在工作台、算力歸屬重複算、說做不到、截圖牆沒圖、刪除沒確認、gif太快被切邊、連接器沒研究透徹、流程圖憑想像、429放錯位置、圖不是卡、光點跳動不流動、腳本能跑不要浪費算力、原文不要摘要、對話缺少、暫停按了沒寫暫停也無法回復、算力測量口徑錯、停掉隔日移除、停了還在上傳、舊文修改抓不到、標籤先模擬再盲測、連續被擋加冷卻、重新進入還是慢、掃描一直跳許可、通知卡排序用原文時間、篩選跑出別人、監控數字對不合、不要自己亂加數字、決定卡沒有不要、腳本反而更耗算力、資料走中繼、工具明明有裝、標籤欄位新舊混在一起。"
 ---
 
 # Verify Production Delivery
 
-> 技能版本：2026-12-28（連接器研究透徹、流程圖照實際跑動與腳本優先版）｜版本指紋：`05b6a4d6`（算法見文末「版本指紋」，更新檢查流程見參考檔）
+> 技能版本：2026-12-29（授權派工路徑、指紋欄位盤點與中繼更新版）｜版本指紋：`71dbd263`（算法見文末「版本指紋」，更新檢查流程見參考檔）
 
 ## Define done before you build
 
@@ -17,9 +17,7 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Write the interactive states into the definition of done when the work has them. Name the pressed state, the selected state, the mid gesture state, the animation in motion, each expected audio segment and the lifecycle states of leaving, returning, switching pages and entering or exiting fullscreen, so verification later checks those states and not only the resting page.
 
-- Approve the still before you animate when the work generates media. Show the keyframe or still first, discuss style and composition, and animate only after the user approves that still, because animating an unapproved still spends the whole generation on the wrong image.
-
-- State the metered balance and the cost before a paid or credit based generation batch, and verify the first output before the batch continues. A batch that runs to completion on a wrong first clip wastes every credit after it.
+- Approve the still before you animate generated media, and state the metered balance and cost before a paid batch, verifying the first output before the batch continues. Animating an unapproved still or finishing a batch on a wrong first clip wastes every credit after it.
 
 - Treat a pasted link as content to read, not as an action request. Read and report what it contains, and run a scan, purchase or other action on it only when the user names that action.
 
@@ -34,6 +32,8 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 - Draw the pipeline before you build or change one. Show source, processing and destination as a flowchart with each step's schedule and compute cost, and get the user's check before implementing. Derive every box, edge, order and condition from the actual scripts, schedules and logs running on the machine, never from conversation memory: a rate limit belongs at the reader that receives it, a reservoir sits after the diff that can flood, a content fingerprint sits at the comparison step, and the wake follows the reservoir. Verify each hop reads the nearest authoritative source, because a mirror syncing from a distant public copy while the source sits beside it lags and drops media the source already holds, and surfaces fed from one source must show the same items. A diagram is not a card: when an animated flow is asked for, dots move continuously along every lane at a readable speed instead of jumping or moving on one lane only, boxes carry short plain labels with foreign names removed, and no footer line or box edge effect competes with the flow.
 
 - Research a connector before you answer what it can do. Read its connector document whole, list its command help, and state from that evidence which data it returns, whether it needs a credential, and whether a local script can call it directly, with a harmless read to prove the route when one exists. Never say a connector needs credentials, lacks a trending or similar feed, or cannot be scripted from impression, because the user then has to supply the capability you should have found.
+
+- Check the installed tool inventory before you claim a tool is missing or propose installing one, and update that inventory in the same turn as any install or removal, with the full path when the tool is not on the path. A waking session that does not know what is already installed reinstalls tools it has and misses routes it could have used.
 
 - Treat a test run, a local preview and a successful background task as evidence about that environment only. None of them proves the production result changed.
 
@@ -109,7 +109,7 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Read back the remote or published copy after a push or share update. Confirm the change landed there before you report it, and name the revision or sync time you saw on that copy. When the copy carries a fingerprint or version marker, fetch the pushed copy and confirm its fingerprint equals the local one before you report either value, and report both values with the revision you fetched. A fingerprint read only from the local file proves nothing about the copy the receiver will open.
 
-- Update every copy of a fingerprint in the same pass as the sync that changes it, and read the value back from the display itself. Enumerate the copies first, such as the registered settings value, the frontend expected fingerprint constant, the displayed panel value and the published copy, confirm the fingerprint line renders on the panel, and probe the panel to a full pass, because updating the registration alone leaves the panel comparing against a stale constant, showing the old fingerprint or none, and reporting a false mismatch or a failed update.
+- Update every copy of a fingerprint in the same pass as the sync that changes it, and read the value back from the display itself. Enumerate the copies first, such as the registered settings value, the frontend expected constant, the displayed panel value and the published copy, confirm the line renders, and probe the panel to a full pass, because updating the registration alone leaves a stale constant reporting a false mismatch.
 
 - Confirm the client is not serving a cached old build after an update. Reopen the surface fresh, read its displayed version or fingerprint, and confirm it equals the new build before you report the update visible. A screen the user calls old or stuck is evidence about the served build, not about the user.
 
@@ -161,9 +161,7 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Retest the core interaction after resizing a selector or sheet, capped at the original height when adaptation would break sliding, snapping or tap to select. Verify by dragging at phone size, not layout alone.
 
-- Count every scene roster member on the rendered surface: none clipped or duplicated, scale and seat contact correct, every promised facing present, walking frames keeping the same character, and any notice board visible where the user looks.
-
-- Fix scene seats and furnish scenes from the furnished original one piece at a time against a labelled map, with confirmed pieces snapshotted and diffed. Detail in `references/entry-points-and-layout.md`.
+- Count every scene roster member on the rendered surface and fix seats and furnishing from the furnished original one piece at a time against a labelled map. Detail in `references/entry-points-and-layout.md`.
 
 - Exercise the middle of each gesture, not only its end state. Confirm swipe paging follows the finger, the page indicator moves continuously instead of jumping, drag moves the item, and a lightbox closes by the gestures the design promises.
 
@@ -227,9 +225,7 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Name the exact surface you verified for every claim, such as the live build version, the file revision you re-read, the tap capture you took, the frames you inspected, the tracks you probed, the scheduled run result you read, the link target you opened, the measured times and counts, or the schedule audit list you produced. A claim without a named verified surface is not ready to report, and a resting screenshot does not support a claim about a tap, an animation or a soundtrack.
 
-- Report an update with its evidence attached. Name the fingerprint or version applied as the local and pushed values you compared, each changed part with its old and new hash, the verification artifacts collected and the surface where the fixed defect was re-checked. A completion report without those items leaves the user unable to tell an applied update from a claimed one.
-
-- Emit the report for every specification publish or update in the same turn, unprompted. Name the specification, its new fingerprint, what changed and the verification result, in the channel the user reads for that work. A publish the user has to ask about, or discovers days later, is an unreported delivery however correct the sync was.
+- Report every update and specification publish in the same turn, unprompted, with its evidence attached: the fingerprint or version as local and pushed values compared, each changed part with its old and new hash, what changed, the verification artifacts and the surface where the fixed defect was re-checked, in the channel the user reads for that work. A publish the user has to ask about is an unreported delivery however correct the sync was.
 
 - Send each stream report to the channel designated for that stream. When the user has given a stream its own chat or channel, deliver its cards and detail there and keep other channels to the agreed one line, because a correct report in the wrong channel buries the channel the user actually reads.
 
@@ -245,7 +241,7 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Name anything still unconfirmed, such as a check that only the user's phone can settle, and ask for that check instead of presenting the work as fully done.
 
-- Present every pending decision and every phone confirmation as tappable options the user can answer in one tap, placed below and outside any display card. A text list of decisions the user must type answers to is a failed report format, and an unanswered decision stays listed until it is handled.
+- Present every pending decision and every phone confirmation as tappable options the user can answer in one tap, placed below and outside any display card, reconciled against current state and the other chats before sending so no expired or already handled item is resent. Every decision offers do it, do not do it, and later, and a card missing the do not option is not sent. Choosing do not removes the item permanently and it is never listed again, while no selection means leave it alone and it stays listed.
 
 - Say queued, running or landed in plain words after any overload or failed build, and repost the corrected version for the user to see instead of only saying it is fixed.
 
@@ -279,12 +275,12 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - `references/updates-and-handoffs.md`：更新與交接建置的完整檢查（技能新鮮度、build read test、證據門檻、素材與問卷、截圖範本、語言等同、面板假通過與假失敗、排程雙向驗證、先發布後測試、移除清單、接收端同步路徑與通知位置確認、派工給連結不丟問卷、學技能前先學安全、大量資料進倉庫不傳整包、幫手能力先探一筆）。套用更新、發布規格或把建置交給別人之前，用 `muse.read` 開啟。
 
-- `references/entry-points-and-layout.md`：入口與版面的完整檢查（分頁與按鈕覆蓋、手機寬度與短高度、捲動提示、觸控拖曳抽屜、導覽可見性、彈窗位置、載入狀態、連結、篩選控制、重複入口、欄位對齊、批次依請求分組、完成度面板可發現性、貼上與點按範圍、返回捲動位置、多來源清單去重、改版後全畫面複查、複刻與原卡一致、篩選順序與標籤長度、選擇器改高後滑動、場景成員全員可見、座位標籤地圖逐一修、傢俱原圖銳利剪裁逐件檢查、3D 比例與縮放雙狀態、分頁後總覽聚合仍準、檢查牆截圖對檢查者可見、重新進入時間實測）。交付任何有介面的成果之前，用 `muse.read` 開啟。
+- `references/entry-points-and-layout.md`：入口與版面的完整檢查（分頁與按鈕覆蓋、手機寬度與短高度、捲動提示、觸控拖曳抽屜、導覽可見性、彈窗位置、載入狀態、連結、篩選控制、重複入口、欄位對齊、批次依請求分組、完成度面板可發現性、貼上與點按範圍、返回捲動位置、多來源清單去重、改版後全畫面複查、複刻與原卡一致、篩選順序與標籤長度、選擇器改高後滑動、場景成員全員可見、座位標籤地圖逐一修、傢俱原圖銳利剪裁逐件檢查、3D 比例與縮放雙狀態、分頁後總覽聚合仍準、檢查牆截圖對檢查者可見、重新進入時間實測、不亂加數字標籤按鈕、光輪預設位置）。交付任何有介面的成果之前，用 `muse.read` 開啟。
 
 - `references/interactive-motion-media.md`：聲音、全螢幕與多客戶端完整檢查（聲音分層與控制、全螢幕旋轉與字幕預設、雙客戶端加入與共享欄位、自動託管卡片、申請生命週期雙向、邀請碼、動態方向推導與抽幀、角色不變量、特效遮罩裁切）。交付有聲音、全螢幕、房號或跨副本共享的成果之前，用 `muse.read` 開啟。
 
-- `references/scheduled-actions.md`：排程與背景工作的完整檢查（真實運行讀回、確切觸發路徑、參數合約、運行紀錄稽核、相同失敗停用、直接排程的配對稽核、交付報告稽核清單、同意與背景核准實測、呼叫經濟、中斷進度與續跑、登入 session、錯開、限流、任務切分、續傳驗證、看門狗、相對日期提醒絕對化、巡邏未完成要改切分、路徑預檢與失效排程、設定連動排程、重置取樣校準、腳本巡邏雙跑對照、限流退避拉長、固定呼叫參數合約、seed先標記再叫醒防重複、同鏈合併不同平台分開、排程全盤點含空間排程、算力歸屬不重複算、待處理佇列真的派工、內容指紋抓舊文修改、腳本優先薄派工與失敗接手、連續被擋冷卻與自動切換）。建立、修改或依賴任何排程之前，用 `muse.read` 開啟。
+- `references/scheduled-actions.md`：排程與背景工作的完整檢查（真實運行讀回、確切觸發路徑、參數合約、運行紀錄稽核、相同失敗停用、直接排程的配對稽核、交付報告稽核清單、同意與背景核准實測、呼叫經濟、中斷進度與續跑、登入 session、錯開、限流、任務切分、續傳驗證、看門狗、相對日期提醒絕對化、巡邏未完成要改切分、路徑預檢與失效排程、設定連動排程、重置取樣校準、腳本巡邏雙跑對照、限流退避拉長、固定呼叫參數合約、seed先標記再叫醒防重複、同鏈合併不同平台分開、排程全盤點含空間排程、算力歸屬不重複算、待處理佇列真的派工、內容指紋抓舊文修改、腳本優先薄派工與失敗接手、連續被擋冷卻與自動切換、授權派工路徑、指紋欄位盤點、中繼更新與新鮮度）。建立、修改或依賴任何排程之前，用 `muse.read` 開啟。
 
-- `references/metrics-and-classification.md`：指標與分類的完整檢查（成本口徑與單位、異常門檻下限與近零基線測試、分類在消費系統內端到端驗證、比率分母、特徵適用子群、標籤邊界樣本驗證、單位進位邊界、來源回傳順序與候選優先抓取、跨頁同名數字口徑一致、量測本身成本與間隔、數值來源表、排行榜窗口與停掉隔日移除、新標籤先模擬再盲測）。報告成本或用量總額、異常標記、分類或判定結果之前，用 `muse.read` 開啟。
+- `references/metrics-and-classification.md`：指標與分類的完整檢查（成本口徑與單位、異常門檻下限與近零基線測試、分類在消費系統內端到端驗證、比率分母、特徵適用子群、標籤邊界樣本驗證、單位進位邊界、來源回傳順序與候選優先抓取、跨頁同名數字口徑一致、量測本身成本與間隔、數值來源表、排行榜窗口與停掉隔日移除、新標籤先模擬再盲測、監控數字對帳、欄位版本隔離、收錄時間排序、全集標籤稽核）。報告成本或用量總額、異常標記、分類或判定結果之前，用 `muse.read` 開啟。
 
 - `references/fingerprint-update-check.md`：版本指紋算法與更新檢查流程（用 GitHub API 取 commit、抓固定連結原文、回報證據、套用差異）。當需要驗證技能副本是否最新或套用新版時，用 `muse.read` 開啟。
