@@ -5,6 +5,7 @@ Usage:
   fill_card.py --used 124555 --limit 350000 --trigger 272000 --compactions 0 --out /tmp/status-card.html
 """
 import argparse
+import json
 import pathlib
 import sys
 
@@ -22,7 +23,10 @@ def main() -> int:
     ap.add_argument("--used", type=int, required=True, help="used context tokens")
     ap.add_argument("--limit", type=int, required=True, help="context window limit tokens")
     ap.add_argument("--trigger", type=int, required=True, help="auto-compaction trigger tokens")
-    ap.add_argument("--compactions", type=int, default=0, help="compactions since last /clear")
+    ap.add_argument("--compactions", type=int, default=None, help="compactions since last /clear (direct)")
+    ap.add_argument("--compactions-total", type=int, default=None, help="cumulative compaction total from agent.agent_compactions; needs --chat-id")
+    ap.add_argument("--chat-id", default=None, help="chat id for baseline lookup")
+    ap.add_argument("--baseline-file", default=str(pathlib.Path.home() / "workspace" / "card-shots" / "compaction-baselines.json"))
     ap.add_argument("--template", default=str(pathlib.Path(__file__).parent.parent / "assets" / "chat-status-card.html"))
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -31,10 +35,33 @@ def main() -> int:
         print("invalid used/limit", file=sys.stderr)
         return 2
 
+    # Compaction display: since-clear count when a clear baseline exists,
+    # otherwise the cumulative total labelled 累計 (never a fake 0).
+    compactions_display = None
+    compactions_for_level = 0
+    if args.compactions_total is not None:
+        baseline = None
+        bf = pathlib.Path(args.baseline_file)
+        if args.chat_id and bf.exists():
+            entry = json.loads(bf.read_text(encoding="utf-8")).get(args.chat_id) or {}
+            if isinstance(entry.get("baseline_total"), int):
+                baseline = entry["baseline_total"]
+        if baseline is not None and args.compactions_total >= baseline:
+            compactions_for_level = args.compactions_total - baseline
+            compactions_display = str(compactions_for_level)
+        else:
+            compactions_display = f"累計 {args.compactions_total}"
+    elif args.compactions is not None:
+        compactions_for_level = args.compactions
+        compactions_display = str(args.compactions)
+    else:
+        print("need --compactions or --compactions-total", file=sys.stderr)
+        return 2
+
     percent = round(args.used / args.limit * 100)
     level = next(lv for lv in LEVELS if percent < lv[0])
     # Compaction-count warning can raise the level: 0-2 normal, 3-4 watch, 5-7 clear, >=8 near limit.
-    count_level = 0 if args.compactions <= 2 else 1 if args.compactions <= 4 else 2 if args.compactions <= 7 else 3
+    count_level = 0 if compactions_for_level <= 2 else 1 if compactions_for_level <= 4 else 2 if compactions_for_level <= 7 else 3
     if count_level > LEVELS.index(level):
         level = LEVELS[count_level]
 
@@ -43,7 +70,7 @@ def main() -> int:
         "USED": f"{args.used:,}",
         "REMAINING": f"{args.limit - args.used:,}",
         "TO_TRIGGER": f"{max(args.trigger - args.used, 0):,}",
-        "COMPACTIONS": str(args.compactions),
+        "COMPACTIONS": compactions_display,
         "RING_OFFSET": f"{326.7 * (1 - args.used / args.limit):.1f}",
         "LEVEL": level[1],
         "LEVEL_COLOR": level[2],
