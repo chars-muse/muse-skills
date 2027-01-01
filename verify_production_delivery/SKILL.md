@@ -1,11 +1,11 @@
 ---
 name: verify_production_delivery
-description: "Use when 工作做完要交付或宣稱完成前，驗證真的在生產環境生效：空間、公開連結、檔案、更新套用、交給別人建置的規格與排程的實際狀態檢查——完整性、篩選、入口、手機版面與短高度、按下與動畫狀態、點按回應時間、動畫與卡片時序、媒體音軌、跨副本同步、排程運行紀錄與稽核強制進交付報告、欄位覆蓋與正向對照、刪除不復活、欄位對齊與重複入口、問卷逐題讀回、公開連結實測、動態方向推導與抽幀驗證、截圖範本對照、語言條件等同、統計口徑一致、成本口徑與異常門檻、分類端到端驗證、跨副本申請生命週期、指紋多副本同步、技能新鮮度檢查、抓取順序與候選優先、貼上與點按範圍、示範截圖組完整性、量測式打碼、改版後全畫面複查、複刻卡與原卡一致。交付驗證、上線檢查、完成確認、更新有沒有真的套用、技能版本有沒有更新、分類判定對不對、異常門檻、抽屜滑不滑、已決定的不要再問、貼上不能用、截圖有重複、單位沒有進位、截圖打碼沒碼乾淨、單個字跑出來、通知卡跟原卡不一樣、篩選排序錯誤、圖示在抖、兩頁同名數字不一樣、通知卡還沒同步、字幕沒檢查全部、明細沒有、明細沒補完、光bar滑不動、公寓少人、人物變另一隻、量測太吃算力、1730沒提醒、流程圖先檢查、通知卡沒更新、點a跑到d、椅子一起呼吸、小人變巨人、排程沒跟著改、免費額度重置了、傳整包算力、vm不要留照片、沒日期沒卡片、今天回報又是0、空間是透過api還是直接連結、說在查卻沒交辦、主聊天死機、確認卡過期、限流中是假的、數字要程式跑、空屋貼傢俱、邊緣模糊、坐姿懸空、點留言板跑到別層、沒說話不用字幕、字幕語言錯、字跑出底色框、新舊不明顯、這是卡片不是圖、箭頭太細、技巧不是素材、分類名稱不對、檔案不知道做好沒、修好就不要再改、同一則跑兩次、排程偷偷跑沒在工作台、算力歸屬重複算、說做不到、截圖牆沒圖、刪除沒確認、gif太快被切邊、連接器沒研究透徹、流程圖憑想像、429放錯位置、圖不是卡、光點跳動不流動、腳本能跑不要浪費算力、原文不要摘要、對話缺少、暫停按了沒寫暫停也無法回復、算力測量口徑錯、停掉隔日移除、停了還在上傳、舊文修改抓不到、標籤先模擬再盲測、連續被擋加冷卻、重新進入還是慢、掃描一直跳許可、通知卡排序用原文時間、監控數字對不合、不要自己亂加數字、決定卡沒有不要、腳本反而更耗算力、資料走中繼、公開版跟原版不一樣、每小時更新是假的、最後更新時間不對、每次醒來讀上文、茶水間喚醒、圖文不符、圖霧霧的、單次消耗不見、調度員名字一樣、空間一直重新載入、hook沒跑、心跳保不了活、算力看每則不看醒來、限流還叫醒、全部重讀、外部工具卡住沒人回答、訂閱灰色按不了、重裝通知失效、作圖差太多、像素退步。"
+description: "Use when 工作做完要交付或宣稱完成前，驗證真的在生產環境生效：空間、公開連結、檔案、更新套用、交給別人建置的規格與排程的實際狀態檢查——完整性、篩選、入口、手機版面與短高度、按下與動畫狀態、點按回應時間、動畫與卡片時序、媒體音軌、跨副本同步、排程運行紀錄與稽核強制進交付報告、欄位覆蓋與正向對照、刪除不復活、欄位對齊與重複入口、問卷逐題讀回、公開連結實測、動態方向推導與抽幀驗證、截圖範本對照、語言條件等同、統計口徑一致、成本口徑與異常門檻、分類端到端驗證、跨副本申請生命週期、指紋多副本同步、技能新鮮度檢查、抓取順序與候選優先、貼上與點按範圍、示範截圖組完整性、量測式打碼、改版後全畫面複查、複刻卡與原卡一致。交付驗證、上線檢查、完成確認、更新有沒有真的套用、技能版本有沒有更新、分類判定對不對、異常門檻、抽屜滑不滑、已決定的不要再問、貼上不能用、截圖有重複、單位沒有進位、截圖打碼沒碼乾淨、單個字跑出來、通知卡跟原卡不一樣、篩選排序錯誤、圖示在抖、兩頁同名數字不一樣、通知卡還沒同步、字幕沒檢查全部、明細沒有、明細沒補完、光bar滑不動、公寓少人、人物變另一隻、量測太吃算力、1730沒提醒、流程圖先檢查、通知卡沒更新、點a跑到d、椅子一起呼吸、小人變巨人、排程沒跟著改、免費額度重置了、傳整包算力、vm不要留照片、沒日期沒卡片、今天回報又是0、空間是透過api還是直接連結、說在查卻沒交辦、主聊天死機、確認卡過期、限流中是假的、數字要程式跑、空屋貼傢俱、邊緣模糊、坐姿懸空、點留言板跑到別層、沒說話不用字幕、字幕語言錯、字跑出底色框、新舊不明顯、這是卡片不是圖、箭頭太細、技巧不是素材、分類名稱不對、檔案不知道做好沒、修好就不要再改、同一則跑兩次、排程偷偷跑沒在工作台、算力歸屬重複算、說做不到、截圖牆沒圖、刪除沒確認、gif太快被切邊、連接器沒研究透徹、流程圖憑想像、429放錯位置、圖不是卡、光點跳動不流動、腳本能跑不要浪費算力、原文不要摘要、對話缺少、暫停按了沒寫暫停也無法回復、算力測量口徑錯、停掉隔日移除、停了還在上傳、舊文修改抓不到、標籤先模擬再盲測、連續被擋加冷卻、重新進入還是慢、掃描一直跳許可、通知卡排序用原文時間、監控數字對不合、不要自己亂加數字、決定卡沒有不要、腳本反而更耗算力、資料走中繼、公開版跟原版不一樣、每小時更新是假的、最後更新時間不對、每次醒來讀上文、茶水間喚醒、圖文不符、圖霧霧的、單次消耗不見、調度員名字一樣、空間一直重新載入、hook沒跑、心跳保不了活、算力看每則不看醒來、限流還叫醒、全部重讀、外部工具卡住沒人回答、訂閱灰色按不了、重裝通知失效、作圖差太多、像素退步、分頁開太多負載高、全部空間打不開、硬碟被預覽塞滿、多圖只抓第一張、限動沒圖、推播發兩次、自己先問Google討論、名單混入舊帳號、結算沒跑。"
 ---
 
 # Verify Production Delivery
 
-> 技能版本：2026-12-31（hook執行率、限流不叫醒與每則成本版）｜版本指紋：`ff81b1e2`（算法見文末「版本指紋」，更新檢查流程見參考檔）
+> 技能版本：2027-01-01（單瀏覽器慢掃、硬碟根因與多圖完整版）｜版本指紋：`f33afa1a`（算法見文末「版本指紋」，更新檢查流程見參考檔）
 
 ## Define done before you build
 
@@ -33,6 +33,8 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - Research a connector before you answer what it can do. Read its connector document whole, list its command help, and state from that evidence which data it returns, whether it needs a credential, and whether a local script can call it directly, with a harmless read to prove the route when one exists. Never say a connector needs credentials, lacks a trending or similar feed, or cannot be scripted from impression, because the user then has to supply the capability you should have found.
 
+- Research a load, lightweight fetching or blocked media problem yourself before the user has to suggest it. Ask an external search or AI discussion route and any helpers with their own access for candidate methods, small test one variable at a time against measured load, cost and capture completeness, take the measured result back for the next round, and keep only what the test proves. Applying a discussed scheme wholesale without a small test, or waiting for the user to name the research route each time, leaves the expensive first idea running.
+
 - Check the installed tool inventory before you claim a tool is missing or propose installing one, and update that inventory in the same turn as any install or removal, with the full path when the tool is not on the path. A waking session that does not know what is already installed reinstalls tools it has and misses routes it could have used.
 
 - A test run, local preview or successful background task proves only that environment, never the production result.
@@ -48,6 +50,8 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 - Verify an inserted item in the destination store by its record id or exact title before you say it was added. A notification about an item, a successful fetch and a rising total are not proof the item is stored and rendered.
 
 - Carry the media location in the source record handed to a mirror, so it never searches again for a photo the source already located. Verify the item present with media on the mirror before announcing it in chat, and state the measured worst lag when a lag is unavoidable.
+
+- Reconcile media completeness per item and per surface. For a multi image or multi video post, compare the attachment count the source reports against the count actually captured and stored, because capturing only the first image passes a has image check while losing the rest. An item with no captured media is not publishable on any surface fed by the pipeline, internal card, public site or album: hold it out, queue a refetch while the source still serves it, and remove it once expired instead of leaving a blank card. Fixing the photoless gate on one surface and not its siblings is the same defect half repaired, so recheck every surface the pipeline feeds in the same pass.
 
 - Audit storage footprint by category before media accumulates. When collected media belongs in remote storage, write it there directly, replace links only after the destination count and hash verify and the rendered link loads, then delete the local copy and re-measure free space. A patrol that keeps landing photos and video on the local disk grows without bound however correct each item is.
 
@@ -187,7 +191,7 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 ## Verify scheduled and background actions
 
-- Run the full scheduled action checks in `references/scheduled-actions.md` whenever the work creates, changes or relies on a schedule, keepalive or background action. Open it with `muse.read` before reporting anything set. It holds those checks including seed claim before wake, schedule inventory, compute attribution, actual hook execution rate, rate limits handled without waking, and watermark sync. A skipped check there is a failed delivery.
+- Run the full scheduled action checks in `references/scheduled-actions.md` whenever the work creates, changes or relies on a schedule, keepalive or background action. Open it with `muse.read` before reporting anything set. It holds those checks including seed claim before wake, schedule inventory, compute attribution, actual hook execution rate, rate limits handled without waking, watermark sync, one browser one tab patrol under a measured load cap, disk and load triage when every surface fails together, and source list freshness tiers. A skipped check there is a failed delivery.
 
 ## Publish a public mirror
 
@@ -275,12 +279,12 @@ description: "Use when 工作做完要交付或宣稱完成前，驗證真的在
 
 - `references/updates-and-handoffs.md`：更新與交接建置的完整檢查（技能新鮮度、build read test、證據門檻、素材與問卷、截圖範本、語言等同、面板假通過與假失敗、排程雙向驗證、先發布後測試、移除清單、接收端同步路徑與通知位置確認、派工給連結不丟問卷、學技能前先學安全、大量資料進倉庫不傳整包、幫手能力先探一筆、外部工具派工盯到完成與額度窗口）。套用更新或交接前用 `muse.read` 開啟。
 
-- `references/entry-points-and-layout.md`：入口與版面的完整檢查（分頁與按鈕覆蓋、手機寬度與短高度、捲動提示、觸控拖曳抽屜、導覽可見性、彈窗位置、載入狀態、連結、篩選控制、重複入口、欄位對齊、批次依請求分組、完成度面板可發現性、貼上與點按範圍、返回捲動位置、多來源清單去重、改版後全畫面複查不掉舊欄位、複刻逐頁籤與原版一致、篩選順序與標籤長度、選擇器改高後滑動、場景成員全員可見、座位標籤地圖逐一修、傢俱原圖銳利剪裁逐件檢查、3D 比例與縮放雙狀態、分頁後總覽聚合仍準、檢查牆截圖對檢查者可見、重新進入時間實測、不亂加數字標籤按鈕、光輪預設位置、推播訂閱生命週期）。交付介面成果前用 `muse.read` 開啟。
+- `references/entry-points-and-layout.md`：入口與版面的完整檢查（分頁與按鈕覆蓋、手機寬度與短高度、捲動提示、觸控拖曳抽屜、導覽可見性、彈窗位置、載入狀態、連結、篩選控制、重複入口、欄位對齊、批次依請求分組、完成度面板可發現性、貼上與點按範圍、返回捲動位置、多來源清單去重、改版後全畫面複查不掉舊欄位、複刻逐頁籤與原版一致、篩選順序與標籤長度、選擇器改高後滑動、場景成員全員可見、座位標籤地圖逐一修、傢俱原圖銳利剪裁逐件檢查、3D 比例與縮放雙狀態、分頁後總覽聚合仍準、檢查牆截圖對檢查者可見、重新進入時間實測、不亂加數字標籤按鈕、光輪預設位置、推播訂閱生命週期與跨通道去重複）。交付介面成果前用 `muse.read` 開啟。
 
 - `references/interactive-motion-media.md`：聲音、全螢幕與多客戶端完整檢查（聲音分層與控制、全螢幕旋轉與字幕預設、雙客戶端加入與共享欄位、自動託管卡片、申請生命週期雙向、邀請碼、動態方向推導與抽幀、角色不變量、特效遮罩裁切、原圖參考改圖與像素品質對照）。交付聲音、全螢幕、房號或共享成果前用 `muse.read` 開啟。
 
-- `references/scheduled-actions.md`：排程與背景工作的完整檢查（真實運行讀回、確切觸發路徑、參數合約、運行紀錄稽核、相同失敗停用、直接排程的配對稽核、交付報告稽核清單、同意與背景核准實測、呼叫經濟、中斷進度與續跑、登入 session、錯開、限流、任務切分、續傳驗證、看門狗、相對日期提醒絕對化、巡邏未完成要改切分、路徑預檢與失效排程、設定連動排程、重置取樣校準、腳本巡邏雙跑對照、限流退避拉長、固定呼叫參數合約、seed先標記再叫醒防重複、同鏈合併不同平台分開、排程全盤點含空間排程、算力歸屬不重複算、待處理佇列真的派工、內容指紋抓舊文修改、腳本優先薄派工與失敗接手、連續被擋冷卻與自動切換、授權派工路徑、指紋欄位盤點、中繼更新與新鮮度、喚醒脈絡成本與低脈絡喚醒、調度員去重複與冷卻、中繼格式驗證與排程身分、保溫排程負載、交辦改動讀回、hook執行率與保活實測、限流偵測不叫醒、水位增量同步與全鏈盤點）。建立、修改或依賴排程前用 `muse.read` 開啟。
+- `references/scheduled-actions.md`：排程與背景工作的完整檢查（真實運行讀回、確切觸發路徑、參數合約、運行紀錄稽核、相同失敗停用、直接排程的配對稽核、交付報告稽核清單、同意與背景核准實測、呼叫經濟、中斷進度與續跑、登入 session、錯開、限流、任務切分、續傳驗證、看門狗、相對日期提醒絕對化、巡邏未完成要改切分、路徑預檢與失效排程、設定連動排程、重置取樣校準、腳本巡邏雙跑對照、限流退避拉長、固定呼叫參數合約、seed先標記再叫醒防重複、同鏈合併不同平台分開、排程全盤點含空間排程、算力歸屬不重複算、待處理佇列真的派工、內容指紋抓舊文修改、腳本優先薄派工與失敗接手、連續被擋冷卻與自動切換、授權派工路徑、指紋欄位盤點、中繼更新與新鮮度、喚醒脈絡成本與低脈絡喚醒、調度員去重複與冷卻、中繼格式驗證與排程身分、保溫排程負載、交辦改動讀回、hook執行率與保活實測、限流偵測不叫醒、水位增量同步與全鏈盤點、單瀏覽器單分頁慢掃與負載上限、全空間故障先查硬碟與負載、來源名單新鮮度分級）。建立、修改或依賴排程前用 `muse.read` 開啟。
 
-- `references/metrics-and-classification.md`：指標與分類的完整檢查（成本口徑與單位、異常門檻下限與近零基線測試、分類在消費系統內端到端驗證、比率分母、特徵適用子群、標籤邊界樣本驗證、單位進位邊界、來源回傳順序與候選優先抓取、跨頁同名數字口徑一致、量測本身成本與間隔、數值來源表、排行榜窗口與停掉隔日移除、新標籤先模擬再盲測、監控數字對帳、同職務不同名與喚醒執行分開、欄位版本隔離、收錄時間排序、全集標籤稽核、每則成本與全管線診斷、基線污染重置）。報告成本、異常或分類前用 `muse.read` 開啟。
+- `references/metrics-and-classification.md`：指標與分類的完整檢查（成本口徑與單位、異常門檻下限與近零基線測試、分類在消費系統內端到端驗證、比率分母、特徵適用子群、標籤邊界樣本驗證、單位進位邊界、來源回傳順序與候選優先抓取、跨頁同名數字口徑一致、量測本身成本與間隔、數值來源表、排行榜窗口與停掉隔日移除、新標籤先模擬再盲測、監控數字對帳、同職務不同名與喚醒執行分開、欄位版本隔離、收錄時間排序、全集標籤稽核、每則成本與全管線診斷、基線污染重置、結算新鮮度監控）。報告成本、異常或分類前用 `muse.read` 開啟。
 
 - `references/fingerprint-update-check.md`：版本指紋算法與更新檢查流程（用 GitHub API 取 commit、抓固定連結原文、回報證據、套用差異）。當需要驗證技能副本是否最新或套用新版時，用 `muse.read` 開啟。
